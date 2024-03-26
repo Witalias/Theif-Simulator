@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4966142251630730671}
   - component: {fileID: 4966142251634154895}
   - component: {fileID: 4966142251633155919}
-  - component: {fileID: 4310842877536798807}
+  - component: {fileID: 7598073474029090223}
   m_Layer: 0
   m_Name: Pot_08
   m_TagString: Untagged
@@ -32,7 +32,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &4966142251634154895
 MeshFilter:
@@ -84,8 +84,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &4310842877536798807
-MeshCollider:
+--- !u!136 &7598073474029090223
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -102,7 +102,8 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: e31aaea6bd7aac04884a88c5f79b51e2, type: 3}
+  serializedVersion: 2
+  m_Radius: 0.19332945
+  m_Height: 1.277618
+  m_Direction: 1
+  m_Center: {x: 0.005509436, y: 0.638809, z: -0.003236413}

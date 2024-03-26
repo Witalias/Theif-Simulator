@@ -75,10 +75,20 @@ public class PathTrajectory : Pathfinder
         if (_reverse)
         {
             if (_currentIndex == 0)
-                _reverse = false;
+            {
+                if (_loop)
+                    _currentIndex = _path.Length;
+                else
+                    _reverse = false;
+            }
         }
         else if (_currentIndex == _path.Length - 1)
-            _reverse = true;
+        {
+            if (_loop)
+                _currentIndex = -1;
+            else
+                _reverse = true;
+        }
         _currentIndex += _reverse ? -1 : 1;
         FollowTrajectory();
     }
