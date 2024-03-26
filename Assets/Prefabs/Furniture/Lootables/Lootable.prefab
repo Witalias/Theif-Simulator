@@ -193,9 +193,14 @@ MonoBehaviour:
   _enabled: 1
   _regenerative: 0
   _valuable: 0
+  _hackingType: 0
+  _tapTimer: 10
   sound: 26
   _moneyValues: 
   _containedResources: []
+  _mesh: {fileID: 0}
+  _outlineWidth: 5
+  _valuableOutlineColor: {r: 1, g: 0.9849733, b: 0.645283, a: 1}
   _movingFurnitureElements: {fileID: 69158987011318595}
   _hackingZone: {fileID: 7036749340248130102}
   _appearHackingZone: {fileID: 590386165918674197}
@@ -451,6 +456,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f1dbd044230d044681525c74bb186d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _offset: {x: 0, y: 0, z: 0}
 --- !u!1001 &853460782876089005
 PrefabInstance:
   m_ObjectHideFlags: 0

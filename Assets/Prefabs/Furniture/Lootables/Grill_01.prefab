@@ -25,6 +25,10 @@ PrefabInstance:
       value: -95
       objectReference: {fileID: 0}
     - target: {fileID: 3051792635313686642, guid: 78e6670a7af76234ca6b1630ea73a6cb, type: 3}
+      propertyPath: _mesh
+      value: 
+      objectReference: {fileID: 8419355871345949703}
+    - target: {fileID: 3051792635313686642, guid: 78e6670a7af76234ca6b1630ea73a6cb, type: 3}
       propertyPath: _containedResources.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -34,7 +38,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: e94fb9997d1ce544fb3a940c66910844, type: 2}
     - target: {fileID: 4845876165754412170, guid: 78e6670a7af76234ca6b1630ea73a6cb, type: 3}
       propertyPath: m_Name
-      value: Grill_01 Variant
+      value: Grill_01
       objectReference: {fileID: 0}
     - target: {fileID: 5182261704613213563, guid: 78e6670a7af76234ca6b1630ea73a6cb, type: 3}
       propertyPath: m_RootOrder
@@ -162,5 +166,10 @@ Transform:
 --- !u!4 &8419355871345844263 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 92674772976581087, guid: c0c2273c94dd4484ba4a7acae0378d3e, type: 3}
+  m_PrefabInstance: {fileID: 8475405860187904504}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8419355871345949703 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 92674772977001983, guid: c0c2273c94dd4484ba4a7acae0378d3e, type: 3}
   m_PrefabInstance: {fileID: 8475405860187904504}
   m_PrefabAsset: {fileID: 0}

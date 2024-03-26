@@ -13,6 +13,10 @@ PrefabInstance:
       value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 3051792635313686642, guid: 78e6670a7af76234ca6b1630ea73a6cb, type: 3}
+      propertyPath: _mesh
+      value: 
+      objectReference: {fileID: 768023018034250757}
+    - target: {fileID: 3051792635313686642, guid: 78e6670a7af76234ca6b1630ea73a6cb, type: 3}
       propertyPath: _moneyValues.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -22,7 +26,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4845876165754412170, guid: 78e6670a7af76234ca6b1630ea73a6cb, type: 3}
       propertyPath: m_Name
-      value: Parking_01 Variant
+      value: Parking_01
       objectReference: {fileID: 0}
     - target: {fileID: 5182261704613213563, guid: 78e6670a7af76234ca6b1630ea73a6cb, type: 3}
       propertyPath: m_RootOrder
@@ -158,6 +162,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fefd3f3dcdef27845966e6649d6e20a9, type: 3}
+--- !u!1 &768023018034250757 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7920402298005423482, guid: fefd3f3dcdef27845966e6649d6e20a9, type: 3}
+  m_PrefabInstance: {fileID: 7440644983336223103}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &768023018034616357 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7920402298005264730, guid: fefd3f3dcdef27845966e6649d6e20a9, type: 3}

@@ -54,6 +54,9 @@ public class MovingFurnitureElements : MonoBehaviour
 
     private void Move(MovingObject[] moves)
     {
+        if (moves == null)
+            return;
+
         foreach (var movable in moves)
         {
             if (movable.ChangePosition)

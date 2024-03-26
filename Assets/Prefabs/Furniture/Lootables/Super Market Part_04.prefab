@@ -13,6 +13,10 @@ PrefabInstance:
       value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 3051792635313686642, guid: 78e6670a7af76234ca6b1630ea73a6cb, type: 3}
+      propertyPath: _mesh
+      value: 
+      objectReference: {fileID: 52975682180129222}
+    - target: {fileID: 3051792635313686642, guid: 78e6670a7af76234ca6b1630ea73a6cb, type: 3}
       propertyPath: sound
       value: 24
       objectReference: {fileID: 0}
@@ -26,7 +30,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: e94fb9997d1ce544fb3a940c66910844, type: 2}
     - target: {fileID: 4845876165754412170, guid: 78e6670a7af76234ca6b1630ea73a6cb, type: 3}
       propertyPath: m_Name
-      value: Super Market Part_04 Variant
+      value: Super Market Part_04
       objectReference: {fileID: 0}
     - target: {fileID: 5182261704613213563, guid: 78e6670a7af76234ca6b1630ea73a6cb, type: 3}
       propertyPath: m_RootOrder
@@ -165,5 +169,10 @@ PrefabInstance:
 --- !u!4 &52975682180038118 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2928966250980238070, guid: 416c001a2922342438f26cf2c1ed42e5, type: 3}
+  m_PrefabInstance: {fileID: 2889607075755450128}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &52975682180129222 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2928966250980671190, guid: 416c001a2922342438f26cf2c1ed42e5, type: 3}
   m_PrefabInstance: {fileID: 2889607075755450128}
   m_PrefabAsset: {fileID: 0}

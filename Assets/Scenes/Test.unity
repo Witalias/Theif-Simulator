@@ -463,6 +463,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lootable
       objectReference: {fileID: 0}
+    - target: {fileID: 4845876165754412170, guid: 78e6670a7af76234ca6b1630ea73a6cb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5182261704613213563, guid: 78e6670a7af76234ca6b1630ea73a6cb, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -644,7 +648,7 @@ Light:
   m_Type: 1
   m_Shape: 0
   m_Color: {r: 0.48490566, g: 0.5385941, b: 1, a: 1}
-  m_Intensity: 1
+  m_Intensity: 0.9
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208

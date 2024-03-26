@@ -1748,13 +1748,39 @@ PrefabInstance:
     - {fileID: 5417070136688299440, guid: 53af00f786cd9c44b8d88ea812255bdf, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1703753897915425870, guid: 53af00f786cd9c44b8d88ea812255bdf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5627613064581140142}
   m_SourcePrefab: {fileID: 100100000, guid: 53af00f786cd9c44b8d88ea812255bdf, type: 3}
 --- !u!4 &2673459202305737908 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1137597547013488437, guid: 53af00f786cd9c44b8d88ea812255bdf, type: 3}
   m_PrefabInstance: {fileID: 3085957554937199489}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4429137604878360527 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1703753897915425870, guid: 53af00f786cd9c44b8d88ea812255bdf, type: 3}
+  m_PrefabInstance: {fileID: 3085957554937199489}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5627613064581140142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4429137604878360527}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!65 &8212388285335575771 stripped
 BoxCollider:
   m_CorrespondingSourceObject: {fileID: 6569561813857822554, guid: 53af00f786cd9c44b8d88ea812255bdf, type: 3}

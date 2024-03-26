@@ -417,7 +417,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: c63a0f262481f1841881031595ba98cb, type: 3}
       propertyPath: m_RootOrder
-      value: -1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: c63a0f262481f1841881031595ba98cb, type: 3}
       propertyPath: m_LocalScale.x
@@ -517,7 +517,33 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100000, guid: c63a0f262481f1841881031595ba98cb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2102709877019701420}
+    - targetCorrespondingSourceObject: {fileID: 100002, guid: c63a0f262481f1841881031595ba98cb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5934754282812112465}
   m_SourcePrefab: {fileID: 100100000, guid: c63a0f262481f1841881031595ba98cb, type: 3}
+--- !u!1 &6080330519454834317 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100002, guid: c63a0f262481f1841881031595ba98cb, type: 3}
+  m_PrefabInstance: {fileID: 6080330519454930991}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5934754282812112465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6080330519454834317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 0, b: 0, a: 1}
+  outlineWidth: 5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &6080330519454834319 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100000, guid: c63a0f262481f1841881031595ba98cb, type: 3}
@@ -546,7 +572,6 @@ MonoBehaviour:
   _calmOnTimer: 0
   _followSpeed: 20
   _caughtDuration: 2
-  _yAngleWhenSleep: 0
   _activityTime: 0
   _visibilityArea: {fileID: 0}
   _detectViewMaterial: {fileID: 2100000, guid: 6558b1b068334334d9f3844422515b17, type: 2}

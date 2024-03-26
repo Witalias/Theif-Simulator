@@ -66,6 +66,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5231080284134274576, guid: 3d976466a18a5584db7581889fd0ae59, type: 3}
   m_PrefabInstance: {fileID: 1436366692746629760}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6590587218283559088 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5231080284133845552, guid: 3d976466a18a5584db7581889fd0ae59, type: 3}
+  m_PrefabInstance: {fileID: 1436366692746629760}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5201425788190391212
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -95,6 +100,10 @@ PrefabInstance:
       value: -4.0000005
       objectReference: {fileID: 0}
     - target: {fileID: 3051792635313686642, guid: 78e6670a7af76234ca6b1630ea73a6cb, type: 3}
+      propertyPath: _mesh
+      value: 
+      objectReference: {fileID: 6590587218283559088}
+    - target: {fileID: 3051792635313686642, guid: 78e6670a7af76234ca6b1630ea73a6cb, type: 3}
       propertyPath: sound
       value: 24
       objectReference: {fileID: 0}
@@ -112,7 +121,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5182261704613213563, guid: 78e6670a7af76234ca6b1630ea73a6cb, type: 3}
       propertyPath: m_RootOrder
-      value: -1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5182261704613213563, guid: 78e6670a7af76234ca6b1630ea73a6cb, type: 3}
       propertyPath: m_LocalPosition.x

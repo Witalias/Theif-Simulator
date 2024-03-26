@@ -22,7 +22,10 @@ public class Lootable : MonoBehaviour, IIdentifiable
     [SerializeField, Tooltip("Количество открытий: индекс + 1\nПри превышении лимита берётся последнее значение.")]
     private int[] _moneyValues;
     [SerializeField] private ContainedResource[] _containedResources;
+    [SerializeField] private GameObject _mesh;
     [Space(30)]
+    [SerializeField] private float _outlineWidth;
+    [SerializeField] private Color _valuableOutlineColor;
     [SerializeField] private MovingFurnitureElements _movingFurnitureElements;
     [SerializeField] private TriggerZone _hackingZone;
     [SerializeField] private TriggerZone _appearHackingZone;
@@ -33,6 +36,7 @@ public class Lootable : MonoBehaviour, IIdentifiable
     [SerializeField] private UnityEvent _onLooted;
 
     private readonly SavedData _savedData = new();
+    private Outline _outline;
     private Queue<int> _moneyValuesQueue;
     private Action _afterLootingAction;
     private bool _isLooting;
@@ -49,6 +53,10 @@ public class Lootable : MonoBehaviour, IIdentifiable
     private void Awake()
     {
         _moneyValuesQueue = new(_moneyValues);
+        _outline = _mesh.AddComponent<Outline>();
+        _outline.OutlineWidth = _enabled ? _outlineWidth : 0.0f;
+        if (_valuable)
+            _outline.OutlineColor = _valuableOutlineColor;
     }
 
     private void OnEnable()
@@ -111,6 +119,7 @@ public class Lootable : MonoBehaviour, IIdentifiable
             return;
 
         _isEmpty = value;
+        _outline.OutlineWidth = value == true ? 0.0f : _outlineWidth;
         _appearHackingZone.GetComponent<AppearHackingZoneTrigger>().Enabled = !value;
 
         if (_valuable)

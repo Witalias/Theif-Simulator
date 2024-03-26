@@ -30,7 +30,7 @@ Transform:
   m_Children:
   - {fileID: 7256062350566447082}
   m_Father: {fileID: 0}
-  m_RootOrder: 1
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &7149481167532863489
 PrefabInstance:
@@ -107,10 +107,36 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f17073837cd6bb84787ee7cae6fd5212, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5402527808785521429}
   m_SourcePrefab: {fileID: 100100000, guid: f17073837cd6bb84787ee7cae6fd5212, type: 3}
 --- !u!4 &7256062350566447082 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f17073837cd6bb84787ee7cae6fd5212, type: 3}
   m_PrefabInstance: {fileID: 7149481167532863489}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8068593387905289552 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f17073837cd6bb84787ee7cae6fd5212, type: 3}
+  m_PrefabInstance: {fileID: 7149481167532863489}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5402527808785521429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8068593387905289552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 0.69411767, g: 1, b: 0.70980394, a: 1}
+  outlineWidth: 5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
