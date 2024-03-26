@@ -61,7 +61,7 @@ public class AudioManager : MonoBehaviour
         if (source == null)
             source = loopAudioSource;
 
-        _currentLoopSounds.Add(sound, source);
+        //_currentLoopSounds.Add(sound, source);
         source.PlayOneShot(GetRandomClip(sound));
     }
 
@@ -71,13 +71,18 @@ public class AudioManager : MonoBehaviour
         musicAudioSource.Play();
     }
 
-    public void Stop(AudioType sound)
+    public void StopLoop(AudioSource source = null)
     {
-        if (!_currentLoopSounds.ContainsKey(sound))
-            return;
+        if (source == null)
+            source = loopAudioSource;
 
-        _currentLoopSounds[sound].Stop();
-        _currentLoopSounds.Remove(sound);
+        source.Stop();
+
+        //if (!_currentLoopSounds.ContainsKey(sound))
+        //    return;
+
+        //_currentLoopSounds[sound].Stop();
+        //_currentLoopSounds.Remove(sound);
     }
 
     private AudioClip GetRandomClip(AudioType sound) => _sounds[sound][Random.Range(0, _sounds[sound].Length)];

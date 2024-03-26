@@ -231,7 +231,7 @@ public class HumanAI : PathTrajectory
         {
             _animatorController.StopSleepTrigger();
             _visibilityArea.SetActiveVisibilityBar(false);
-            AudioManager.Instanse.Stop(AudioType.Snore);
+            AudioManager.Instanse.StopLoop(_audioSource);
         }
 
         transform.DORotate(value ? _visibilityArea.LocationPoint.localEulerAngles : new Vector3(0.0f, transform.rotation.y, 0.0f), 0.25f);

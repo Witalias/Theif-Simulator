@@ -23,7 +23,6 @@ public class TapTapAction : MonoBehaviour
     private float _reachedTime = 1.0f;
     private float _currentTime = 0.0f;
     private bool _playSound = false;
-    private AudioType _sound;
     private Action _actionDone;
     private Action _actionAbort;
 
@@ -86,9 +85,8 @@ public class TapTapAction : MonoBehaviour
         _taskPanel.SetActive(false);
     }
     
-    public void RunTimerAndExecuteWithSound(float reachedTime, Action actionDone, Action actionAbort, AudioType sound, float currentTime = 0.0f)
+    public void RunTimerAndExecuteWithSound(float reachedTime, Action actionDone, Action actionAbort, float currentTime = 0.0f)
     {
-        _sound = sound;
         _playSound = true;
         RunTimerAndExecute(reachedTime, actionDone, actionAbort, currentTime);
     }
@@ -123,7 +121,7 @@ public class TapTapAction : MonoBehaviour
         if (_playSound)
         {
             _playSound = false;
-            AudioManager.Instanse.Stop(_sound);
+            AudioManager.Instanse.StopLoop();
         }
         _content.SetActive(false);
         GTimerActived?.Invoke(false);
