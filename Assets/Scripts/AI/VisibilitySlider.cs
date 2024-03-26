@@ -17,14 +17,14 @@ public class VisibilitySlider : MonoBehaviour
     private event Action<MovementController> OnPlayerEnterTrigger;
     private event Action<MovementController> OnPlayerExitTrigger;
     private float _currentValue;
-    private bool _lockedBar;
+    private bool _lockedBar = true;
 
     public Transform EntrancePoint => _entrancePoint;
     public Transform LocationPoint => _locationPoint;
 
     private void Awake()
     {
-        _visibilityBar.gameObject.SetActive(false);
+        SetActiveVisibilityBar(false);
     }
 
     private void OnTriggerEnter(Collider other)

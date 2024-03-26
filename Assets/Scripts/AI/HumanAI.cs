@@ -50,7 +50,6 @@ public class HumanAI : PathTrajectory
 
         if (_visibilityArea != null)
         {
-            _visibilityArea.SetLockBar(true);
             if (_activityTime != ActivityPhase.Always)
             {
                 DayCycle.Instance.SubscribeOnPhaseChanged(CheckActivity);
@@ -199,11 +198,12 @@ public class HumanAI : PathTrajectory
             (dayPhase == DayCycleType.Day && _activityTime == ActivityPhase.Day) ||
             (dayPhase == DayCycleType.Night && _activityTime == ActivityPhase.Night))
         {
-            if (_isSleeping)
-                SetSleepState(false);
             _isGoingSleeping = false;
-            FollowTrajectory();
             SetActivePath(true);
+            if (_isSleeping)
+                SetSleepState(false, FollowTrajectory);
+            else
+                FollowTrajectory();
         }
         else if (!_isSleeping)
         {
@@ -211,7 +211,7 @@ public class HumanAI : PathTrajectory
         }
     }
 
-    private void SetSleepState(bool value)
+    private void SetSleepState(bool value, Action onEndWakeUp = null)
     {
         _isSleeping = value;
         _goNextPointAfterStopping = !value;
@@ -239,7 +239,10 @@ public class HumanAI : PathTrajectory
             .OnComplete(() =>
             {
                 if (!value)
+                {
                     _agent.enabled = true;
+                    onEndWakeUp?.Invoke();
+                }
             });
     }
 
