@@ -53,10 +53,13 @@ public class Lootable : MonoBehaviour, IIdentifiable
     private void Awake()
     {
         _moneyValuesQueue = new(_moneyValues);
-        _outline = _mesh.AddComponent<Outline>();
-        _outline.OutlineWidth = _enabled ? _outlineWidth : 0.0f;
-        if (_valuable)
-            _outline.OutlineColor = _valuableOutlineColor;
+        if (_enabled)
+        {
+            _outline = _mesh.AddComponent<Outline>();
+            _outline.OutlineWidth = _outlineWidth;
+            if (_valuable)
+                _outline.OutlineColor = _valuableOutlineColor;
+        }
     }
 
     private void OnEnable()

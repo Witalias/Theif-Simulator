@@ -15,7 +15,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioData[] _audioData;
 
     private Dictionary<AudioType, AudioClip[]> _sounds;
-    private readonly Dictionary<AudioType, AudioSource> _currentLoopSounds = new Dictionary<AudioType, AudioSource>();
+    //private readonly Dictionary<AudioType, AudioSource> _currentLoopSounds = new Dictionary<AudioType, AudioSource>();
 
     private void Awake()
     {
@@ -23,16 +23,16 @@ public class AudioManager : MonoBehaviour
         _sounds = _audioData.ToDictionary(audio => audio.Type, audio => audio.Clips);
     }
 
-    private void Update()
-    {
-        foreach (var element in _currentLoopSounds)
-        {
-            if (element.Value.isPlaying)
-                continue;
+    //private void Update()
+    //{
+    //    foreach (var element in _currentLoopSounds)
+    //    {
+    //        if (element.Value.isPlaying)
+    //            continue;
 
-            element.Value.PlayOneShot(GetRandomClip(element.Key));
-        }
-    }
+    //        element.Value.PlayOneShot(GetRandomClip(element.Key));
+    //    }
+    //}
 
     public void Play(AudioType sound, AudioSource source = null)
     {
@@ -60,9 +60,11 @@ public class AudioManager : MonoBehaviour
     {
         if (source == null)
             source = loopAudioSource;
+        else
+            source.loop = true;
 
-        //_currentLoopSounds.Add(sound, source);
-        source.PlayOneShot(GetRandomClip(sound));
+        source.clip = GetRandomClip(sound);
+        source.Play();
     }
 
     public void PlayMusic(AudioType sound)
@@ -75,14 +77,10 @@ public class AudioManager : MonoBehaviour
     {
         if (source == null)
             source = loopAudioSource;
+        else
+            source.loop = false;
 
         source.Stop();
-
-        //if (!_currentLoopSounds.ContainsKey(sound))
-        //    return;
-
-        //_currentLoopSounds[sound].Stop();
-        //_currentLoopSounds.Remove(sound);
     }
 
     private AudioClip GetRandomClip(AudioType sound) => _sounds[sound][Random.Range(0, _sounds[sound].Length)];

@@ -16,7 +16,7 @@ public class HumanAI : PathTrajectory
     [SerializeField] private float _caughtDuration;
     [SerializeField] private ActivityPhase _activityTime;
     [SerializeField] private VisibilitySlider _visibilityArea;
-    [SerializeField] private Material _detectViewMaterial;
+    [SerializeField] private Color _detectViewColor;
     [SerializeField] private DrawFieldOfView _visionCone;
     [SerializeField] private FieldOfView _fieldOfView;
     [SerializeField] private HumanAnimatorController _animatorController;
@@ -24,7 +24,7 @@ public class HumanAI : PathTrajectory
     [SerializeField] private GameObject _ZZZParticle;
 
     private MovementController _player;
-    private Material _defaultViewMaterial;
+    private Color _defaultViewColor;
     private Building _building;
     private Tween _detectTween;
     private float _defaultSpeed;
@@ -45,7 +45,7 @@ public class HumanAI : PathTrajectory
     protected override void Start()
     {
         base.Start();
-        _defaultViewMaterial = _visionCone.Material;
+        _defaultViewColor = _visionCone.Material.color;
         _player = GameObject.FindGameObjectWithTag(Tags.Player.ToString()).GetComponent<MovementController>();
 
         if (_visibilityArea != null)
@@ -112,7 +112,7 @@ public class HumanAI : PathTrajectory
         _followed = false;
         _worried = false;
         _agent.speed = _defaultSpeed;
-        _visionCone.SetMaterial(_defaultViewMaterial);
+        _visionCone.SetColor(_defaultViewColor, Color.white);
         _animatorController.ScaryTrigger();
         PlayNotFindSound();
         DOVirtual.DelayedCall(2.0f, () =>
@@ -177,7 +177,7 @@ public class HumanAI : PathTrajectory
         _worried = true;
         _agent.speed = _followSpeed;
         _animatorController.ScaryTrigger();
-        _visionCone.SetMaterial(_detectViewMaterial);
+        _visionCone.SetColor(_detectViewColor, Color.red);
         PlayScreamSound();
         GPlayerIsNoticed?.Invoke();
         ShowQuickMessage?.Invoke($"{Translation.GetNoticedName()}!", 1.0f, true);
@@ -194,6 +194,9 @@ public class HumanAI : PathTrajectory
 
     private void CheckActivity(DayCycleType dayPhase)
     {
+        if (_worried)
+            return;
+
         if (_activityTime == ActivityPhase.Always || _visibilityArea == null ||
             (dayPhase == DayCycleType.Day && _activityTime == ActivityPhase.Day) ||
             (dayPhase == DayCycleType.Night && _activityTime == ActivityPhase.Night))

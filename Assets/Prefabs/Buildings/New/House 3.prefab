@@ -700,7 +700,6 @@ Transform:
   m_Children:
   - {fileID: 3001025913689560340}
   - {fileID: 3770370609171972549}
-  - {fileID: 2534131980816418431}
   m_Father: {fileID: 9125580539578385450}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1345,100 +1344,6 @@ Transform:
   m_Father: {fileID: 3019994283655941414}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &14124865384328540
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 5846713703624702238}
-    m_Modifications:
-    - target: {fileID: 2282143912498524029, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2529094315339066147, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-      propertyPath: m_RootOrder
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2529094315339066147, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 25.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2529094315339066147, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2529094315339066147, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 2529094315339066147, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 2529094315339066147, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2529094315339066147, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 2529094315339066147, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2529094315339066147, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2529094315339066147, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 90
-      objectReference: {fileID: 0}
-    - target: {fileID: 2529094315339066147, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2860402330446643922, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-      propertyPath: m_Name
-      value: Safe
-      objectReference: {fileID: 0}
-    - target: {fileID: 3987746345023827692, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5667805740286121514, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-      propertyPath: _valuable
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5667805740286121514, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-      propertyPath: _moneyValues.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 5667805740286121514, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-      propertyPath: _moneyValues.Array.data[0]
-      value: 40
-      objectReference: {fileID: 0}
-    - target: {fileID: 5667805740286121514, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-      propertyPath: _moneyValues.Array.data[1]
-      value: 50
-      objectReference: {fileID: 0}
-    - target: {fileID: 5667805740286121514, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-      propertyPath: _moneyValues.Array.data[2]
-      value: 60
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 0ee35013a438a784785b322507aa146d, type: 3}
---- !u!4 &2534131980816418431 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2529094315339066147, guid: 0ee35013a438a784785b322507aa146d, type: 3}
-  m_PrefabInstance: {fileID: 14124865384328540}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &47257411774549002
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2811,6 +2716,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5846713703624702238}
     m_Modifications:
+    - target: {fileID: 345693325317050413, guid: 033b9ffa08ddd2545b84db5ed81dd77b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184249305119953340, guid: 033b9ffa08ddd2545b84db5ed81dd77b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4070917690754782323, guid: 033b9ffa08ddd2545b84db5ed81dd77b, type: 3}
       propertyPath: m_RootOrder
       value: -1
@@ -2858,6 +2771,30 @@ PrefabInstance:
     - target: {fileID: 4383650814918180226, guid: 033b9ffa08ddd2545b84db5ed81dd77b, type: 3}
       propertyPath: m_Name
       value: Kitchen Cabinet Drawer
+      objectReference: {fileID: 0}
+    - target: {fileID: 6183438688724773242, guid: 033b9ffa08ddd2545b84db5ed81dd77b, type: 3}
+      propertyPath: _valuable
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6183438688724773242, guid: 033b9ffa08ddd2545b84db5ed81dd77b, type: 3}
+      propertyPath: _moneyValues.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6183438688724773242, guid: 033b9ffa08ddd2545b84db5ed81dd77b, type: 3}
+      propertyPath: _moneyValues.Array.data[0]
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6183438688724773242, guid: 033b9ffa08ddd2545b84db5ed81dd77b, type: 3}
+      propertyPath: _moneyValues.Array.data[1]
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 6183438688724773242, guid: 033b9ffa08ddd2545b84db5ed81dd77b, type: 3}
+      propertyPath: _moneyValues.Array.data[2]
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6183438688724773242, guid: 033b9ffa08ddd2545b84db5ed81dd77b, type: 3}
+      propertyPath: _containedResources.Array.size
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

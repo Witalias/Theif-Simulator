@@ -37,7 +37,11 @@ public class DrawFieldOfView : MonoBehaviour
         DrawVisionCone();
     }
 
-    public void SetMaterial(Material material) => _meshRenderer.material = material;
+    public void SetColor(Color color, Color emissionColor)
+    {
+        _meshRenderer.material.color = color;
+        _meshRenderer.material.SetColor("_EmissionColor", emissionColor);
+    }
 
     private void DrawVisionCone()
     {

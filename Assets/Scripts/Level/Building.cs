@@ -22,8 +22,8 @@ public class Building : MonoBehaviour, IIdentifiable
     private int _level = 1;
     private int _currentXp;
     private int _requiredXp;
+    private int _intersecredTriggersCount;
     private bool _triggered;
-    private bool _isIntersectTriggers;
     private bool _shouldBeRefreshed;
     private RefreshBuildingTimer _refreshTimer;
     private readonly SavedData _savedData = new();
@@ -115,11 +115,10 @@ public class Building : MonoBehaviour, IIdentifiable
 
     public void OnPlayerEnter(MovementController player)
     {
-        if (_triggered)
-        {
-            _isIntersectTriggers = true;
+        ++_intersecredTriggersCount;
+        if (_intersecredTriggersCount > 1)
             return;
-        }
+
         _triggered = true;
 
         GPlayerInBuilding?.Invoke(true, this);
@@ -133,15 +132,12 @@ public class Building : MonoBehaviour, IIdentifiable
 
     public void OnPlayerExit(MovementController player)
     {
-        if (_isIntersectTriggers)
-        {
-            _isIntersectTriggers = false;
+        --_intersecredTriggersCount;
+        if (_intersecredTriggersCount > 0)
             return;
-        }
+
         _triggered = false;
-
         GPlayerInBuilding?.Invoke(false, this);
-
 
         var doorsLocked = false;
         foreach (var enemy in _enemies)
