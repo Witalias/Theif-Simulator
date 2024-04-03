@@ -34,6 +34,9 @@ public class DogAI : Pathfinder
 
     private void Start()
     {
+        if (_activityTime is not ActivityPhase.Never)
+            _visibilityArea.SetLockBar(false);
+
         if (_activityTime is not ActivityPhase.Always)
         {
             DayCycle.Instance.SubscribeOnPhaseChanged(CheckActivity);
