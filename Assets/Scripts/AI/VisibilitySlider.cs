@@ -19,6 +19,8 @@ public class VisibilitySlider : MonoBehaviour
     private float _currentValue;
     private bool _lockedBar = true;
 
+    public float IncreaseSpeed { get => _increaseSpeed; set => _increaseSpeed = value; }
+    public float DecreaseSpeed { get => _decreaseSpeed; set => _decreaseSpeed = value; }
     public Transform EntrancePoint => _entrancePoint;
     public Transform LocationPoint => _locationPoint;
 
@@ -71,10 +73,21 @@ public class VisibilitySlider : MonoBehaviour
 
     public void SetLockBar(bool value) => _lockedBar = value;
 
+    /// <summary>
+    /// Сбросить до 0 и разблокировать.
+    /// </summary>
     public void Refresh()
     {
         SetValue(0.0f);
         SetLockBar(false);
+    }
+
+    /// <summary>
+    /// Запустить процесс опустошения шкалы, не дожидаясь старта движения игрока.
+    /// </summary>
+    public void DecreaseImmediately()
+    {
+        OnPlayerMove(false);
     }
 
     private void OnPlayerMove(bool value)
@@ -91,7 +104,7 @@ public class VisibilitySlider : MonoBehaviour
 
     private IEnumerator ProcessIncreaseVisibility()
     {
-        if (_currentValue >= 1.0f)
+        if (_currentValue >= 0.99f)
             yield break;
 
         if (!_lockedBar)
@@ -100,7 +113,7 @@ public class VisibilitySlider : MonoBehaviour
             _visibilityAnimation.Play();
         }
         var wait = new WaitForEndOfFrame();
-        while (_currentValue <= 1.0f)
+        while (_currentValue <= 0.99f)
         {
             if (_lockedBar)
             {
@@ -117,28 +130,29 @@ public class VisibilitySlider : MonoBehaviour
 
     private IEnumerator ProcessDecreaseVisibility()
     {
-        if (_currentValue <= 0.0f)
+        if (_currentValue <= 0.01f)
             yield break;
 
         //_visibilityAnimation.Stop();
-        var wait = new WaitForEndOfFrame();
-        while (_currentValue > 0)
+        var waitFrame = new WaitForEndOfFrame();
+        var waitTwoSeconds = new WaitForSeconds(2.0f);
+        while (_currentValue > 0.01f)
         {
             if (_lockedBar)
             {
-                yield return new WaitForSeconds(2.0f);
+                yield return waitTwoSeconds;
                 continue;
             }
             SetValue(_currentValue - Time.deltaTime * _decreaseSpeed);
-            yield return wait;
+            yield return waitFrame;
         }
         _visibilityBar.gameObject.SetActive(false);
     }
 
     private void SetValue(float value)
     {
-        _currentValue = value;
-        _visibilityBar.SetValue(value, 1.0f);
+        _currentValue = Mathf.Clamp01(value);
+        _visibilityBar.SetValue(_currentValue, 1.0f);
     }
 
     private void DetectPlayer()

@@ -10380,6 +10380,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7515520620340300707, guid: 513e14d0d9743f34fb3503e0dfe6ae6d, type: 3}
+      propertyPath: m_Size.x
+      value: 37.073257
+      objectReference: {fileID: 0}
+    - target: {fileID: 7515520620340300707, guid: 513e14d0d9743f34fb3503e0dfe6ae6d, type: 3}
+      propertyPath: m_Size.z
+      value: 28.100067
+      objectReference: {fileID: 0}
+    - target: {fileID: 7515520620340300707, guid: 513e14d0d9743f34fb3503e0dfe6ae6d, type: 3}
+      propertyPath: m_Center.x
+      value: -1.6020737
+      objectReference: {fileID: 0}
+    - target: {fileID: 7515520620340300707, guid: 513e14d0d9743f34fb3503e0dfe6ae6d, type: 3}
+      propertyPath: m_Center.z
+      value: -8.96347
+      objectReference: {fileID: 0}
     - target: {fileID: 8630079445627837810, guid: 513e14d0d9743f34fb3503e0dfe6ae6d, type: 3}
       propertyPath: m_Size.x
       value: 50.931282
@@ -10399,7 +10415,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4748711099167414471, guid: 513e14d0d9743f34fb3503e0dfe6ae6d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5892516620340601184}
+    - targetCorrespondingSourceObject: {fileID: 4748711099167414471, guid: 513e14d0d9743f34fb3503e0dfe6ae6d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6239465274488167416}
   m_SourcePrefab: {fileID: 100100000, guid: 513e14d0d9743f34fb3503e0dfe6ae6d, type: 3}
 --- !u!114 &1100349276511850368 stripped
 MonoBehaviour:
@@ -10412,11 +10434,69 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af9cb43af7f6444498a689d06cdceeee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &3233060430007003805 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1738520122447848479, guid: 513e14d0d9743f34fb3503e0dfe6ae6d, type: 3}
+  m_PrefabInstance: {fileID: 3818583559458721410}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8437663322240390725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 740a92af7b85ed143a437a605364a614, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &7489220760640858178 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5985665546255181504, guid: 513e14d0d9743f34fb3503e0dfe6ae6d, type: 3}
   m_PrefabInstance: {fileID: 3818583559458721410}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8437663322240390725 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4748711099167414471, guid: 513e14d0d9743f34fb3503e0dfe6ae6d, type: 3}
+  m_PrefabInstance: {fileID: 3818583559458721410}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &5892516620340601184
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8437663322240390725}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 9.511742, y: 10, z: 21.279999}
+  m_Center: {x: -24.450756, y: 5, z: -12.373505}
+--- !u!65 &6239465274488167416
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8437663322240390725}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 7.688614, y: 10, z: 13.640305}
+  m_Center: {x: -32.831566, y: 5, z: -16.193352}
 --- !u!1001 &3825082034531106258
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13583,6 +13663,10 @@ PrefabInstance:
       propertyPath: _doghouse
       value: 
       objectReference: {fileID: 1100349276511850368}
+    - target: {fileID: 7608191435649314210, guid: 3106b6e31fd42cd45b4748e21705a0c1, type: 3}
+      propertyPath: _walkableArea
+      value: 
+      objectReference: {fileID: 3233060430007003805}
     - target: {fileID: 7608191435649314210, guid: 3106b6e31fd42cd45b4748e21705a0c1, type: 3}
       propertyPath: _visibilityArea
       value: 

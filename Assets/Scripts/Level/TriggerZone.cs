@@ -7,16 +7,24 @@ public class TriggerZone : MonoBehaviour
     private event Action<MovementController> OnExit;
     private event Action<MovementController> OnStay;
 
+    private int _intersectionCount;
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.TryGetComponent<MovementController>(out var player))
-            OnEnter?.Invoke(player);
+        {
+            if (_intersectionCount++ == 0)
+                OnEnter?.Invoke(player);
+        }
     }
 
     private void OnTriggerExit(Collider other)
     {
         if (other.TryGetComponent<MovementController>(out var player))
-            OnExit?.Invoke(player);
+        {
+            if (--_intersectionCount == 0)
+                OnExit?.Invoke(player);
+        }
     }
 
     private void OnTriggerStay(Collider other)

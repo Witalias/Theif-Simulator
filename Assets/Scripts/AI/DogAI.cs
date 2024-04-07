@@ -9,6 +9,7 @@ public class DogAI : Pathfinder
     [SerializeField] private float _caughtDuration;
     [SerializeField] private ActivityPhase _activityTime;
     [SerializeField] private VisibilitySlider _visibilityArea;
+    [SerializeField] private TriggerZone _walkableArea;
     [SerializeField] private GameObject _mesh;
     [SerializeField] private ParticleSystem _dustParticle;
     [SerializeField] private GameObject _ZZZParticle;
@@ -17,6 +18,7 @@ public class DogAI : Pathfinder
     private Tween _currentTween;
     private MovementController _player;
     private Vector3 _dustPosition;
+    private float _defaultVisibilityIncreaseSpeed;
     private bool _isWatching = true;
     private bool _isGoingToHouse;
     private bool _isGoingSleep;
@@ -29,6 +31,7 @@ public class DogAI : Pathfinder
     {
         transform.position = _visibilityArea.EntrancePoint.position;
         _dustPosition = _dustParticle.transform.localPosition;
+        _defaultVisibilityIncreaseSpeed = _visibilityArea.IncreaseSpeed;
         _mesh.SetActive(false);
     }
 
@@ -47,15 +50,15 @@ public class DogAI : Pathfinder
     private void OnEnable()
     {
         _visibilityArea.SubscribeOnBarFilled(ShowAndRun);
-        _visibilityArea.SubscribeOnPlayerEnterTrigger(OnPlayerEnterDoghouseTrigger);
-        _visibilityArea.SubscribeOnPlayerExitTrigger(OnPlayerExitDoghouseTrigger);
+        _walkableArea.SubscribeOnEnter(OnPlayerEnterWalkableTrigger);
+        _walkableArea.SubscribeOnExit(OnPlayerExitWalkableTrigger);
     }
 
     private void OnDisable()
     {
         _visibilityArea.UnsubscribeOnBarFilled(ShowAndRun);
-        _visibilityArea.UnsubscribeOnPlayerEnterTrigger(OnPlayerEnterDoghouseTrigger);
-        _visibilityArea.UnsubscribeOnPlayerExitTrigger(OnPlayerExitDoghouseTrigger);
+        _walkableArea.UnsubscribeOnEnter(OnPlayerEnterWalkableTrigger);
+        _walkableArea.UnsubscribeOnExit(OnPlayerExitWalkableTrigger);
     }
 
     protected override void Update()
@@ -98,22 +101,21 @@ public class DogAI : Pathfinder
         }
     }
 
-    private void OnPlayerEnterDoghouseTrigger(MovementController player)
+    private void OnPlayerEnterWalkableTrigger(MovementController player)
     {
         _player = player;
-        if (_isWatching || _isSleeping)
+        if (_isWatching)
             return;
 
         _currentTween.Kill();
         _isGoingToHouse = false;
-        //_isGoingSleep = false;
         Stop();
     }
 
-    private void OnPlayerExitDoghouseTrigger(MovementController player)
+    private void OnPlayerExitWalkableTrigger(MovementController player)
     {
         _player = null;
-        if (_isWatching || _isSleeping)
+        if (_isWatching && _lockedControls)
             return;
 
         Stop();
@@ -125,6 +127,7 @@ public class DogAI : Pathfinder
     {
         _mesh.SetActive(true);
         PlayDustParticle();
+        _ZZZParticle.SetActive(false);
         AudioManager.Instanse.Play(AudioType.DogBarking);
         GShowQuickMessage?.Invoke($"{Translation.GetAngryDogName()}!", 1.0f, true);
         _lockedControls = false;
@@ -137,10 +140,11 @@ public class DogAI : Pathfinder
         _isWatching = true;
         _lockedControls = true;
         _mesh.SetActive(false);
+        _ZZZParticle.SetActive(_isSleeping);
+        //if (!_isGoingSleep)
+        _visibilityArea.SetLockBar(false);
+        _visibilityArea.DecreaseImmediately();
         PlayDustParticle();
-
-        if (!_isGoingSleep)
-            _visibilityArea.SetLockBar(false);
     }
 
     private void GoToHouse()
@@ -202,7 +206,7 @@ public class DogAI : Pathfinder
         _isSleeping = value;
         _ZZZParticle.SetActive(value);
         _visibilityArea.Refresh();
-        _visibilityArea.SetLockBar(value);
+        _visibilityArea.IncreaseSpeed = value ? _defaultVisibilityIncreaseSpeed : _defaultVisibilityIncreaseSpeed * 100.0f;
 
         if (value)
             _visibilityArea.SetActiveVisibilityBar(false);

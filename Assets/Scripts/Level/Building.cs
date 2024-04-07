@@ -22,7 +22,6 @@ public class Building : MonoBehaviour, IIdentifiable
     private int _level = 1;
     private int _currentXp;
     private int _requiredXp;
-    private int _intersecredTriggersCount;
     private bool _triggered;
     private bool _shouldBeRefreshed;
     private RefreshBuildingTimer _refreshTimer;
@@ -115,10 +114,6 @@ public class Building : MonoBehaviour, IIdentifiable
 
     public void OnPlayerEnter(MovementController player)
     {
-        ++_intersecredTriggersCount;
-        if (_intersecredTriggersCount > 1)
-            return;
-
         _triggered = true;
 
         GPlayerInBuilding?.Invoke(true, this);
@@ -132,10 +127,6 @@ public class Building : MonoBehaviour, IIdentifiable
 
     public void OnPlayerExit(MovementController player)
     {
-        --_intersecredTriggersCount;
-        if (_intersecredTriggersCount > 0)
-            return;
-
         _triggered = false;
         GPlayerInBuilding?.Invoke(false, this);
 
