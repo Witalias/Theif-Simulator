@@ -198,14 +198,16 @@ public class Building : MonoBehaviour, IIdentifiable
     private void Refresh()
     {
         LockDoors(true);
-        FillContainers();
+        if (_enableUpdates)
+        {           
+            FillContainers();
 
-        if (_currentXp >= _requiredXp)
-            NextLevel();
+            if (_currentXp >= _requiredXp)
+                NextLevel();
 
-        if (_level > 1 && !_levelStates[_level - 2].ObjectsWasActived)
-            ApplyLevelChanges(_levelStates[_level - 2]);
-
+            if (_level > 1 && !_levelStates[_level - 2].ObjectsWasActived)
+                ApplyLevelChanges(_levelStates[_level - 2]);
+        }
         _shouldBeRefreshed = false;
         StatsChanged?.Invoke();
     }

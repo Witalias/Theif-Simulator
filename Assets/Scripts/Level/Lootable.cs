@@ -118,7 +118,7 @@ public class Lootable : MonoBehaviour, IIdentifiable
 
     public void SetEmpty(bool value)
     {
-        if (!gameObject.activeSelf)
+        if (!gameObject.activeSelf || !_enabled)
             return;
 
         _isEmpty = value;

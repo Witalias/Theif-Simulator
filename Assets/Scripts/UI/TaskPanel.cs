@@ -31,7 +31,7 @@ public class TaskPanel : MonoBehaviour
         if (_panel.localScale == Vector3.one)
         {
             DOTween.Sequence()
-            .Append(_panel.DOScale(Vector3.one + new Vector3(0.25f, 0.25f, 0.25f), 0.1f))
+            .Append(_panel.DOScale(1.25f, 0.2f))
             .Append(_panel.DOScale(Vector3.zero, _animationDuration))
             .AppendCallback(Refresh)
             .Append(_panel.DOScale(Vector3.one, _animationDuration))

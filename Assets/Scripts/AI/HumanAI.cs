@@ -90,7 +90,7 @@ public class HumanAI : PathTrajectory
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (!_followed || !collision.gameObject.TryGetComponent<MovementController>(out MovementController player))
+        if (!_followed || !collision.gameObject.TryGetComponent<MovementController>(out MovementController player) || !player.Noticed)
             return;
 
         Catch(player);
