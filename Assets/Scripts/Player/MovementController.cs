@@ -10,8 +10,9 @@ public class MovementController : MonoBehaviour
     public static event Action GPlayerCaught;
 
     [SerializeField] private bool _controlsLocked;
-    [SerializeField] private float _gravityScale = 1.0f;
+    [SerializeField] private float _gravityValue = 1.0f;
     [SerializeField] private Rigidbody _rigidbody;
+    [SerializeField] private CharacterController _characterController;
     [SerializeField] private Stealth _stealth;
     [SerializeField] private HumanAnimatorController _animatorController;
     [SerializeField] private FloatingJoystick _joystick;
@@ -69,6 +70,14 @@ public class MovementController : MonoBehaviour
     private void FixedUpdate()
     {
         Move();
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.TryGetComponent<HumanAI>(out var human))
+            human.TryCatch(this);
+        else if (collision.gameObject.TryGetComponent<DogAI>(out var dog))
+            dog.Catch(this);
     }
 
     public void RotateTowards(Vector3 point)
@@ -135,18 +144,15 @@ public class MovementController : MonoBehaviour
         if (movementVector == Vector3.zero)
             movementVector = new Vector3(Input.GetAxis("Horizontal"), 0.0f, Input.GetAxis("Vertical"));
 
-        //var direction = new Vector3(movementVector.x, 0.0f, movementVector.z);
-        //if (direction.magnitude > 1)
-        //    direction.Normalize();
+        var direction = new Vector3(movementVector.x, _gravityValue, movementVector.z);
+        if (direction.magnitude > 1)
+            direction.Normalize();
 
-        //_rigidbody.MovePosition(transform.position + GameData.Instanse.PlayerMovingSpeed * Time.fixedDeltaTime * direction);
-        _rigidbody.AddForce(GameData.Instanse.PlayerMovingSpeed * movementVector.normalized - _rigidbody.velocity, ForceMode.VelocityChange);
-        _rigidbody.AddForce(-1.0f * _gravityScale * Vector3.up, ForceMode.Acceleration);
-        //_rigidbody.velocity = direction * GameData.Instanse.PlayerMovingSpeed;
+        _characterController.Move(GameData.Instanse.PlayerMovingSpeed * Time.fixedDeltaTime * direction);
 
         if (movementVector != Vector3.zero)
         {
-            _rigidbody.MoveRotation(Quaternion.LookRotation(movementVector));
+            _characterController.transform.rotation = Quaternion.LookRotation(movementVector);
 
             if (!_isMoving)
             {

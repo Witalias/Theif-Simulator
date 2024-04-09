@@ -8,6 +8,7 @@ public class Stealth : MonoBehaviour
     [SerializeField] private Transform _box;
     [SerializeField] private CapsuleCollider _collider;
     [SerializeField] private Rigidbody _rigidbody;
+    [SerializeField] private CharacterController _characterController;
 
     private Vector3 _defaultBodyScale;
     private Vector3 _defaultBoxScale;
@@ -26,8 +27,6 @@ public class Stealth : MonoBehaviour
     {
         _box.DOScale(Vector3.zero, _animationDuration);
         _body.DOScale(_defaultBodyScale, _animationDuration);
-        _collider.isTrigger = false;
-        _rigidbody.constraints ^= RigidbodyConstraints.FreezePositionY;
         Hided = false;
     }
 
@@ -35,8 +34,6 @@ public class Stealth : MonoBehaviour
     {
         _box.DOScale(_defaultBoxScale, _animationDuration);
         _body.DOScale(Vector3.zero, _animationDuration);
-        _collider.isTrigger = true;
-        _rigidbody.constraints |= RigidbodyConstraints.FreezePositionY;
         Hided = true;
     }
 }

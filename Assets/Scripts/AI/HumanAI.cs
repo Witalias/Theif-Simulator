@@ -22,6 +22,7 @@ public class HumanAI : PathTrajectory
     [SerializeField] private HumanAnimatorController _animatorController;
     [SerializeField] private AudioSource _audioSource;
     [SerializeField] private GameObject _ZZZParticle;
+    [SerializeField] private Rigidbody _rigidbody;
 
     private MovementController _player;
     private Color _defaultViewColor;
@@ -88,17 +89,17 @@ public class HumanAI : PathTrajectory
         TryFollow();
     }
 
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (!_followed || !collision.gameObject.TryGetComponent<MovementController>(out MovementController player) || !player.Noticed)
-            return;
-
-        Catch(player);
-    }
-
     public void Initialize(Building building)
     {
         _building = building;
+    }
+
+    public void TryCatch(MovementController player)
+    {
+        if (!_followed || !player.Noticed)
+            return;
+
+        Catch(player);
     }
 
     public void Calm()
@@ -148,12 +149,14 @@ public class HumanAI : PathTrajectory
     private void Catch(MovementController player)
     {
         Stop();
+        _agent.velocity = Vector3.zero;
         player.Caught(_caughtDuration);
         if (_building != null)
             _building.LockDoors(true);
         _lockedControls = true;
+        _rigidbody.isKinematic = true;
         _animatorController.TakeBoolean(true);
-        DOVirtual.DelayedCall(_caughtDuration + Time.deltaTime, () =>
+        DOVirtual.DelayedCall(_caughtDuration + 0.5f, () =>
         {
             _lockedControls = false;
             _animatorController.TakeBoolean(false);
@@ -175,6 +178,7 @@ public class HumanAI : PathTrajectory
         _isGoingSleeping = false;
         Stop();
         _worried = true;
+        _rigidbody.isKinematic = false;
         _agent.speed = _followSpeed;
         _animatorController.ScaryTrigger();
         _visionCone.SetColor(_detectViewColor, Color.red);

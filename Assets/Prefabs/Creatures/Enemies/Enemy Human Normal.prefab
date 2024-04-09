@@ -417,7 +417,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: c63a0f262481f1841881031595ba98cb, type: 3}
       propertyPath: m_RootOrder
-      value: 0
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: c63a0f262481f1841881031595ba98cb, type: 3}
       propertyPath: m_LocalScale.x
@@ -517,6 +517,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100000, guid: c63a0f262481f1841881031595ba98cb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2102709877019701420}
+    - targetCorrespondingSourceObject: {fileID: 100000, guid: c63a0f262481f1841881031595ba98cb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6838050350315645728}
     - targetCorrespondingSourceObject: {fileID: 100002, guid: c63a0f262481f1841881031595ba98cb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5934754282812112465}
@@ -580,6 +583,7 @@ MonoBehaviour:
   _animatorController: {fileID: 1925010577889161395}
   _audioSource: {fileID: 5128974705050743466}
   _ZZZParticle: {fileID: 2725621032335212039}
+  _rigidbody: {fileID: 6838050350315645728}
 --- !u!114 &2900446671098544216
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -768,6 +772,33 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!54 &6838050350315645728
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6080330519454834319}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 112
+  m_CollisionDetection: 0
 --- !u!4 &6080330519455056559 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: c63a0f262481f1841881031595ba98cb, type: 3}

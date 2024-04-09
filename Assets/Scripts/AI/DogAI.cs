@@ -14,6 +14,7 @@ public class DogAI : Pathfinder
     [SerializeField] private ParticleSystem _dustParticle;
     [SerializeField] private GameObject _ZZZParticle;
     [SerializeField] private MovableAnimatorController _animatorController;
+    [SerializeField] private Rigidbody _rigidbody;
 
     private Tween _currentTween;
     private MovementController _player;
@@ -67,12 +68,18 @@ public class DogAI : Pathfinder
         base.Update();
     }
 
-    private void OnCollisionEnter(Collision collision)
+    public void Catch(MovementController player)
     {
-        if (!collision.gameObject.TryGetComponent<MovementController>(out var player))
+        if (_isWatching)
             return;
 
-        Catch(player);
+        Stop();
+        player.Caught(_caughtDuration);
+        var targetAngle = Quaternion.LookRotation(player.transform.position - transform.position).eulerAngles;
+        transform.DORotate(new Vector3(0.0f, targetAngle.y, 0.0f), 0.5f);
+        _lockedControls = true;
+        _rigidbody.isKinematic = true;
+        DOVirtual.DelayedCall(_caughtDuration, () => _lockedControls = false);
     }
 
     protected override void GoTo(Vector3 position)
@@ -131,6 +138,7 @@ public class DogAI : Pathfinder
         AudioManager.Instanse.Play(AudioType.DogBarking);
         GShowQuickMessage?.Invoke($"{Translation.GetAngryDogName()}!", 1.0f, true);
         _lockedControls = false;
+        _rigidbody.isKinematic = false;
         _currentTween = DOVirtual.DelayedCall(0.5f, () => _isWatching = false);
     }
 
@@ -163,19 +171,6 @@ public class DogAI : Pathfinder
 
         GoTo(_player.transform.position);
         return true;
-    }
-
-    private void Catch(MovementController player)
-    {
-        if (_isWatching)
-            return;
-
-        Stop();
-        player.Caught(_caughtDuration);
-        var targetAngle = Quaternion.LookRotation(player.transform.position - transform.position).eulerAngles;
-        transform.DORotate(new Vector3(0.0f, targetAngle.y, 0.0f), 0.5f);
-        _lockedControls = true;
-        DOVirtual.DelayedCall(_caughtDuration, () => _lockedControls = false);
     }
 
     private void CheckActivity(DayCycleType dayPhase)

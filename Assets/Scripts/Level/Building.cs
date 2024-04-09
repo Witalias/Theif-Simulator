@@ -37,7 +37,7 @@ public class Building : MonoBehaviour, IIdentifiable
         if (TryGetComponent<RefreshBuildingTimer>(out _refreshTimer))
             _refreshTimer.Initialize(Refresh, UpdateTimerText);
 
-        _lootables = GetComponentsInChildren<Lootable>(true);
+        _lootables = GetComponentsInChildren<Lootable>(true).Where(lootable => lootable.Enabled).ToArray();
         _doors = GetComponentsInChildren<Door>(true);
         _enemies = GetComponentsInChildren<HumanAI>(true);
         _triggerZone = GetComponent<TriggerZone>();
