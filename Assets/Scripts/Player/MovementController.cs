@@ -10,6 +10,7 @@ public class MovementController : MonoBehaviour
     public static event Action GPlayerCaught;
 
     [SerializeField] private bool _controlsLocked;
+    [SerializeField] private float _gravityScale = 1.0f;
     [SerializeField] private Rigidbody _rigidbody;
     [SerializeField] private Stealth _stealth;
     [SerializeField] private HumanAnimatorController _animatorController;
@@ -134,11 +135,14 @@ public class MovementController : MonoBehaviour
         if (movementVector == Vector3.zero)
             movementVector = new Vector3(Input.GetAxis("Horizontal"), 0.0f, Input.GetAxis("Vertical"));
 
-        var direction = new Vector3(movementVector.x, 0.0f, movementVector.z);
-        if (direction.magnitude > 1)
-            direction.Normalize();
+        //var direction = new Vector3(movementVector.x, 0.0f, movementVector.z);
+        //if (direction.magnitude > 1)
+        //    direction.Normalize();
 
-        _rigidbody.velocity = direction * GameData.Instanse.PlayerMovingSpeed;
+        //_rigidbody.MovePosition(transform.position + GameData.Instanse.PlayerMovingSpeed * Time.fixedDeltaTime * direction);
+        _rigidbody.AddForce(GameData.Instanse.PlayerMovingSpeed * movementVector.normalized - _rigidbody.velocity, ForceMode.VelocityChange);
+        _rigidbody.AddForce(-1.0f * _gravityScale * Vector3.up, ForceMode.Acceleration);
+        //_rigidbody.velocity = direction * GameData.Instanse.PlayerMovingSpeed;
 
         if (movementVector != Vector3.zero)
         {
