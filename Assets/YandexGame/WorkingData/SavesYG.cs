@@ -30,6 +30,7 @@ namespace YG
         public List<string> UpgradeData = new();
         public List<string> BuildingData = new();
         public List<string> UnlockAreaData = new();
+        public List<int> ChestsIDs = new();
         public string PlayerPosition;
         public string DayPhase;
 

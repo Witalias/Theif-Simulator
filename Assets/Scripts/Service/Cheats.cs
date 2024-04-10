@@ -5,7 +5,7 @@ using YG;
 public class Cheats : MonoBehaviour
 {
     public static event Action GBuildingUpgraded;
-    public static event Action<string, float, bool> GShowQuickMessage;
+    public static event Action<QuickMessage.Data> GShowQuickMessage;
 
     private void Update()
     {
@@ -22,7 +22,7 @@ public class Cheats : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.F6))
         {
             DayCycle.Instance.NextPhase();
-            GShowQuickMessage?.Invoke(DayCycle.Instance.CurrentPhase.ToString(), 1.0f, false);
+            GShowQuickMessage?.Invoke(new(DayCycle.Instance.CurrentPhase.ToString(), 1.0f, false));
         }
     }
 }

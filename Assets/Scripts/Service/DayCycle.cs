@@ -15,7 +15,7 @@ public class DayCycle : MonoBehaviour
     private Dictionary<DayCycleType, DayCyclePhaseInfo> _phasesDict;
     private Tween _currentTween;
 
-    public event Action<DayCycleType> PhaseChanged;
+    public static event Action<DayCycleType> GPhaseChanged;
 
     public DayCycleType CurrentPhase { get; private set; } = DayCycleType.Day;
 
@@ -40,10 +40,6 @@ public class DayCycle : MonoBehaviour
         ProcessPhase(GetNextPhase(CurrentPhase));
     }
 
-    public void SubscribeOnPhaseChanged(Action<DayCycleType> action) => PhaseChanged += action;
-
-    public void UnsubscribeOnPhaseChanged(Action<DayCycleType> action) => PhaseChanged -= action;
-
     private void Load()
     {
         var phaseType = DayCycleType.Day;
@@ -66,7 +62,7 @@ public class DayCycle : MonoBehaviour
         _currentTween = _sun.DOColor(phase.SunColor, phase.TransitionDuration)
             .OnComplete(() =>
             {
-                PhaseChanged?.Invoke(phase.Type);
+                GPhaseChanged?.Invoke(phase.Type);
                 _currentTween = DOVirtual.DelayedCall(phase.PhaseDuration, () => ProcessPhase(GetNextPhase(phase.Type)));
             });
     }

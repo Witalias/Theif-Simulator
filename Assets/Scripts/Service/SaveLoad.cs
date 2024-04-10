@@ -12,6 +12,7 @@ public static class SaveLoad
     public static bool HasUpgradesSave => YandexGame.savesData.UpgradeData.Count > 0;
     public static bool HasBuildingsSave => YandexGame.savesData.BuildingData.Count > 0;
     public static bool HasUnlockAreasSave => YandexGame.savesData.UnlockAreaData.Count > 0;
+    public static bool HasChestsSave => YandexGame.savesData.ChestsIDs.Count > 0;
     public static bool HasPlayerPositionSave => YandexGame.savesData.PlayerPosition != "";
     public static bool HasTaskSave => YandexGame.savesData.TaskType != "";
     public static bool HasDayPhaseSave => YandexGame.savesData.DayPhase != "";
@@ -135,6 +136,12 @@ public static class SaveLoad
         YandexGame.savesData.UnlockAreaData.Clear();
         foreach (var unlockArea in unlockAreas)
             YandexGame.savesData.UnlockAreaData.Add(JsonUtility.ToJson(unlockArea));
+        YandexGame.SaveProgress();
+    }
+
+    public static void SaveChests(List<int> chestIds)
+    {
+        YandexGame.savesData.ChestsIDs = chestIds;
         YandexGame.SaveProgress();
     }
 

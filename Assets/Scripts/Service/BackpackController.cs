@@ -6,7 +6,7 @@ using YG;
 
 public class BackpackController
 {
-    public static event Action<string, float, bool> ShowQuickMessage;
+    public static event Action<QuickMessage.Data> ShowQuickMessage;
 
     private Dictionary<ResourceType, int> _resources = new();
     private ResourcesPanel _resourcesPanel;
@@ -95,6 +95,6 @@ public class BackpackController
     {
         _resourcesPanel.SetBackpackCapacity(Fullness, Capacity);
         if (IsFull)
-            ShowQuickMessage?.Invoke($"{Translation.GetFullBackpackName()}!", 1.0f, true);
+            ShowQuickMessage?.Invoke(new($"{Translation.GetFullBackpackName()}!", 1.0f, true));
     }
 }

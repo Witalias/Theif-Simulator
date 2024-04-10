@@ -442,6 +442,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _allowMaxText: 0
+  _smooth: 1
   bar: {fileID: 2275613342144488344}
   differenceBar: {fileID: 7117132414647207452}
   valueText: {fileID: 2691054155807698612}
@@ -1124,7 +1125,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -331}
+  m_AnchoredPosition: {x: 0, y: -339}
   m_SizeDelta: {x: 363.5026, y: 52.209595}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &3342437142429394575
@@ -2990,6 +2991,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _allowMaxText: 0
+  _smooth: 1
   bar: {fileID: 1877428687735596532}
   differenceBar: {fileID: 7602621870218117388}
   valueText: {fileID: 8211380815384724168}
@@ -3796,7 +3798,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 363.5026, y: 52.2096}
+  m_SizeDelta: {x: 458.1799, y: 52.2096}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6415379236489747812
 CanvasRenderer:

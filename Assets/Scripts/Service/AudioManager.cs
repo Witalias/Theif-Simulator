@@ -34,7 +34,7 @@ public class AudioManager : MonoBehaviour
     //    }
     //}
 
-    public void Play(AudioType sound, AudioSource source = null)
+    public void Play(AudioType sound, AudioSource source = null, float volume = 1.0f)
     {
         if (source == null)
             source = audioSource;
@@ -44,6 +44,7 @@ public class AudioManager : MonoBehaviour
             Debug.LogWarning("There is no audio clip " + sound.ToString());
             return;
         }
+        source.volume = volume;
         source.PlayOneShot(GetRandomClip(sound));
     }
 

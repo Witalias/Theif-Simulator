@@ -10,7 +10,7 @@ public class Lootable : MonoBehaviour, IIdentifiable
     public static event Action<Action, Action> GShowHoldButton;
     public static event Action<float, Action, Action, float> GShowTapAction;
     public static event Action<ResourceType, int, int, int> GPlayResourceAnimation;
-    public static event Action<string, float, bool> GShowQuickMessage;
+    public static event Action<QuickMessage.Data> GShowQuickMessage;
     public static event Action GOnLooted;
 
     [SerializeField] private bool _enabled = true;
@@ -122,7 +122,8 @@ public class Lootable : MonoBehaviour, IIdentifiable
             return;
 
         _isEmpty = value;
-        _outline.OutlineWidth = value == true ? 0.0f : _outlineWidth;
+        if (_outline != null)
+            _outline.OutlineWidth = value == true ? 0.0f : _outlineWidth;
         _appearHackingZone.GetComponent<AppearHackingZoneTrigger>().Enabled = !value;
 
         if (_valuable)
@@ -139,7 +140,7 @@ public class Lootable : MonoBehaviour, IIdentifiable
     private void OnHackingZoneEnter(MovementController player)
     {
         if (GameData.Instanse.Backpack.IsFull)
-            GShowQuickMessage?.Invoke($"{Translation.GetFullBackpackName()}!", 1.0f, true);
+            GShowQuickMessage?.Invoke(new($"{Translation.GetFullBackpackName()}!", 1.0f, true));
     }
 
     private void OnHackingZoneStay(MovementController player)
@@ -215,18 +216,17 @@ public class Lootable : MonoBehaviour, IIdentifiable
                 GameData.Instanse.Backpack.AddResource(containedResource.Type, count);
 
                 AudioManager.Instanse.Play(GameData.Instanse.GetResourceSound(containedResource.Type));
-
-                if (_regenerative)
-                {
-                    _refillTimer.SetContentActive(true);
-                    _refillTimer.Run();
-                }
             }
             if (_moneyValuesQueue.Count > 0)
             {
                 money = GetMoneyValue();
                 GameData.Instanse.AddMoney(money);
                 AudioManager.Instanse.Play(AudioType.GetMoney);
+            }
+            if (_regenerative)
+            {
+                _refillTimer.SetContentActive(true);
+                _refillTimer.Run();
             }
             GameData.Instanse.PlayerLevel.AddXP(xp);
             GPlayResourceAnimation?.Invoke(resource, count, xp, money);

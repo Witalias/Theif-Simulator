@@ -61,17 +61,19 @@ public class ResourcesPanel : MonoBehaviour
     private void OnEnable()
     {
         Lootable.GPlayResourceAnimation += PlayResourceAnimationUniversal;
-        Door.PlayResourceAnimationXp += PlayResourceAnimationXp;
-        TaskManager.PlayResourceAnimationMoney += PlayResourceAnimationMoney;
-        Safe.PlayResourceAnimationItem += PlayResourceAnimationItem;
+        Door.GPlayResourceAnimationXp += PlayResourceAnimationXp;
+        TaskManager.GPlayResourceAnimationMoney += PlayResourceAnimationMoney;
+        Safe.GPlayResourceAnimationItem += PlayResourceAnimationItem;
+        Chest.GPlayResourceAnimation += PlayResourceAnimationUniversal;
     }
 
     private void OnDisable()
     {
         Lootable.GPlayResourceAnimation -= PlayResourceAnimationUniversal;
-        Door.PlayResourceAnimationXp -= PlayResourceAnimationXp;
-        TaskManager.PlayResourceAnimationMoney -= PlayResourceAnimationMoney;
-        Safe.PlayResourceAnimationItem -= PlayResourceAnimationItem;
+        Door.GPlayResourceAnimationXp -= PlayResourceAnimationXp;
+        TaskManager.GPlayResourceAnimationMoney -= PlayResourceAnimationMoney;
+        Safe.GPlayResourceAnimationItem -= PlayResourceAnimationItem;
+        Chest.GPlayResourceAnimation -= PlayResourceAnimationUniversal;
     }
 
     private void CreateItemCounters()

@@ -4,7 +4,7 @@ using YG;
 public class PlayerLevelController
 {
     public static event Action<int> NewLevelReached;
-    public static event Action<string, float, bool> ShowQuickMessage;
+    public static event Action<QuickMessage.Data> ShowQuickMessage;
 
     private XPBar _xpBar;
     private int _neededXP;
@@ -53,7 +53,7 @@ public class PlayerLevelController
         _xpBar.SetLevel(++Level);
         _xpBar.ActiveConfetti();
         _neededXP += GameData.Instanse.StepXPRequirement;
-        ShowQuickMessage?.Invoke($"{Translation.GetNewLevelName()}!", 3.0f, false);
+        ShowQuickMessage?.Invoke(new($"{Translation.GetNewLevelName()}!", 3.0f, false));
         NewLevelReached?.Invoke(Level);
         MetricaSender.PlayerLevel(Level);
     }

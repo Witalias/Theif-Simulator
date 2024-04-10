@@ -13,6 +13,7 @@ public class LevelManager : MonoBehaviour
 
     [SerializeField] private Building[] _buildings;
     [SerializeField] private UnlockArea[] _unlockAreas;
+    [SerializeField] private List<Chest> _chests;
 
     private readonly List<CinemachineVirtualCamera> _newAvailableAreaCameras = new();
     private Coroutine _moveCameraToPointsCoroutine;
@@ -20,24 +21,28 @@ public class LevelManager : MonoBehaviour
     private void Start()
     {
         SetIDs();
+        GameData.Instanse.MaxSecretsCount = _chests.Count;
         Load();
         Initialize();
+        YandexGame.GameReadyAPI();
     }
 
     private void OnEnable()
     {
-        Building.StatsChanged += SaveBuildings;
-        UnlockArea.CostChanged += SaveUnlockAreas;
-        UnlockArea.MoveCamera += MoveCameraToNewAvailableArea;
+        Building.GStatsChanged += SaveBuildings;
+        UnlockArea.GCostChanged += SaveUnlockAreas;
+        UnlockArea.GMoveCamera += MoveCameraToNewAvailableArea;
         Building.GPlayerInBuilding += PlayerInBuildingState;
+        Chest.GChestCollected += SaveChests;
     }
 
     private void OnDisable()
     {
-        Building.StatsChanged -= SaveBuildings;
-        UnlockArea.CostChanged -= SaveUnlockAreas;
-        UnlockArea.MoveCamera -= MoveCameraToNewAvailableArea;
+        Building.GStatsChanged -= SaveBuildings;
+        UnlockArea.GCostChanged -= SaveUnlockAreas;
+        UnlockArea.GMoveCamera -= MoveCameraToNewAvailableArea;
         Building.GPlayerInBuilding -= PlayerInBuildingState;
+        Chest.GChestCollected -= SaveChests;
     }
 
     private void SaveBuildings()
@@ -49,6 +54,18 @@ public class LevelManager : MonoBehaviour
     private void SaveUnlockAreas()
     {
         SaveLoad.SaveUnlockAreas(_unlockAreas.Select(area => area.Save()));
+    }
+
+    private void SaveChests()
+    {
+        SaveLoad.SaveChests(_chests.Select(chest => chest.ID).ToList());
+        GameData.Instanse.UpdateTotalSecrets(_chests.Count);
+    }
+
+    private void SaveChests(int removedID)
+    {
+        _chests.Remove(_chests.Where(chest => chest.ID == removedID).First());
+        SaveChests();
     }
 
     private void Load()
@@ -71,6 +88,15 @@ public class LevelManager : MonoBehaviour
                     unlockArea.Load(loadedUnlockAreas[unlockArea.ID]);
             }
         }
+        if (SaveLoad.HasChestsSave)
+        {
+            foreach (var chest in _chests)
+            {
+                if (!YandexGame.savesData.ChestsIDs.Contains(chest.ID))
+                    Destroy(chest.gameObject);
+            }
+            GameData.Instanse.UpdateTotalSecrets(_chests.Count);
+        }
     }
 
     private void Initialize()
@@ -83,12 +109,21 @@ public class LevelManager : MonoBehaviour
 
     private void SetIDs()
     {
-        var identifiables = _buildings.Cast<IIdentifiable>()
-            .Concat(_buildings.SelectMany(building => building.GetIdentifiables()))
-            .Concat(_unlockAreas)
-            .ToArray();
-        for (var i = 0; i < identifiables.Count(); i++)
-            identifiables[i].ID = i;
+        //var identifiables = _buildings.Cast<IIdentifiable>()
+        //    .Concat(_buildings.SelectMany(building => building.GetIdentifiables()))
+        //    .Concat(_unlockAreas)
+        //    .ToArray();
+        SetIDsRange(0, _buildings);
+        SetIDsRange(100, _unlockAreas);
+        SetIDsRange(200, _chests.ToArray());
+        SetIDsRange(1000, _buildings.SelectMany(building => building.GetIdentifiables()).ToArray());
+    }
+
+    private void SetIDsRange(int startId, IIdentifiable[] identifiables)
+    {
+        var count = identifiables.Count();
+        for (int i = 0, id = startId; i < count; i++, id++)
+            identifiables[i].ID = id;
     }
 
     private void MoveCameraToNewAvailableArea(CinemachineVirtualCamera toCamera)

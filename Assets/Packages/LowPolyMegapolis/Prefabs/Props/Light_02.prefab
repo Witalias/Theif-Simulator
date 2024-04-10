@@ -33,7 +33,7 @@ Transform:
   - {fileID: 5885525729909264978}
   - {fileID: 5123092042450222877}
   m_Father: {fileID: 0}
-  m_RootOrder: -1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &707854387931658988
 MeshFilter:
@@ -96,6 +96,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5885525729909264978}
   - component: {fileID: 243993734233497245}
+  - component: {fileID: 7845054834144509041}
   m_Layer: 0
   m_Name: Point Light
   m_TagString: Untagged
@@ -180,6 +181,18 @@ Light:
   m_UseViewFrustumForShadowCasterCull: 1
   m_ShadowRadius: 0
   m_ShadowAngle: 0
+--- !u!114 &7845054834144509041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1720215742159878163}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4638dc9edf74d7446955da7032c61ed3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2916724871144610436
 GameObject:
   m_ObjectHideFlags: 0

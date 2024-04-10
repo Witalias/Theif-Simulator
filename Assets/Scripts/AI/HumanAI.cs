@@ -7,7 +7,7 @@ using System;
 public class HumanAI : PathTrajectory
 {
     public static event Action GPlayerIsNoticed;
-    public static event Action<string, float, bool> ShowQuickMessage;
+    public static event Action<QuickMessage.Data> GShowQuickMessage;
 
     [SerializeField] private bool _isWoman;
     [SerializeField] private bool _alwaysRun;
@@ -36,11 +36,30 @@ public class HumanAI : PathTrajectory
     private bool _isSleeping;
 
     public bool Worried => _worried;
+    private bool CanSleep => _visibilityArea != null && _activityTime is not ActivityPhase.Always;
 
     protected override void Awake()
     {
         base.Awake();
         _defaultSpeed = _agent.speed;
+    }
+
+    private void OnEnable()
+    {
+        if (CanSleep)
+        {
+            DayCycle.GPhaseChanged += CheckActivity;
+            _visibilityArea.SubscribeOnBarFilled(WakeUpAndDetect);
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (CanSleep)
+        {
+            DayCycle.GPhaseChanged -= CheckActivity;
+            _visibilityArea.UnsubscribeOnBarFilled(WakeUpAndDetect);
+        }
     }
 
     protected override void Start()
@@ -49,34 +68,9 @@ public class HumanAI : PathTrajectory
         _defaultViewColor = _visionCone.Material.color;
         _player = GameObject.FindGameObjectWithTag(Tags.Player.ToString()).GetComponent<MovementController>();
 
-        if (_visibilityArea != null)
-        {
-            if (_activityTime != ActivityPhase.Always)
-            {
-                DayCycle.Instance.SubscribeOnPhaseChanged(CheckActivity);
-                _visibilityArea.SubscribeOnBarFilled(WakeUpAndDetect);
-                CheckActivity(DayCycle.Instance.CurrentPhase);
-            }
-        }
+        if (CanSleep)
+            CheckActivity(DayCycle.Instance.CurrentPhase);
     }
-
-    //private void OnEnable()
-    //{
-    //    if (_activityTime != ActivityPhase.Always && _visibilityArea != null)
-    //    {
-    //        DayCycle.Instance.SubscribeOnPhaseChanged(CheckActivity);
-    //        _visibilityArea.SubscribeOnBarFilled(WakeUpAndDetect);
-    //    }
-    //}
-
-    //private void OnDisable()
-    //{
-    //    if (_activityTime != ActivityPhase.Always && _visibilityArea != null)
-    //    {
-    //        DayCycle.Instance.UnsubscribeOnPhaseChanged(CheckActivity);
-    //        _visibilityArea.UnsubscribeOnBarFilled(WakeUpAndDetect);
-    //    }
-    //}
 
     protected override void Update()
     {
@@ -184,7 +178,7 @@ public class HumanAI : PathTrajectory
         _visionCone.SetColor(_detectViewColor, Color.red);
         PlayScreamSound();
         GPlayerIsNoticed?.Invoke();
-        ShowQuickMessage?.Invoke($"{Translation.GetNoticedName()}!", 1.0f, true);
+        GShowQuickMessage?.Invoke(new($"{Translation.GetNoticedName()}!", 1.0f, true));
         _detectTween = DOVirtual.DelayedCall(1.0f, () => _followed = true);
     }
 

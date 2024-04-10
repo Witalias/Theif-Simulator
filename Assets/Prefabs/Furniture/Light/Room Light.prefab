@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7788107657132321964}
   - component: {fileID: 6196434765957876400}
+  - component: {fileID: 861324979918644372}
   m_Layer: 0
   m_Name: Room Light
   m_TagString: Untagged
@@ -30,7 +31,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: -1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!108 &6196434765957876400
 Light:
@@ -94,3 +95,15 @@ Light:
   m_UseViewFrustumForShadowCasterCull: 1
   m_ShadowRadius: 0
   m_ShadowAngle: 0
+--- !u!114 &861324979918644372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8731084444842886836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4638dc9edf74d7446955da7032c61ed3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

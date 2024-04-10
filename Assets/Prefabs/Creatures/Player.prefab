@@ -96,7 +96,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1666563743713164040}
-  m_LocalRotation: {x: 0.6407474, y: -0.00000006142918, z: 0.00000005126734, w: 0.76775175}
+  m_LocalRotation: {x: 0.6407474, y: -0.00000006142921, z: 0.000000051267364, w: 0.76775175}
   m_LocalPosition: {x: 0, y: 27.5, z: -5}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
@@ -1533,6 +1533,7 @@ GameObject:
   - component: {fileID: 2434247523574711209}
   - component: {fileID: 4879091813953798108}
   - component: {fileID: 3972688987032521996}
+  - component: {fileID: 5798374362202239275}
   m_Layer: 10
   m_Name: Player
   m_TagString: Player
@@ -1700,6 +1701,22 @@ MonoBehaviour:
   _onCaught:
     m_PersistentCalls:
       m_Calls: []
+--- !u!208 &5798374362202239275
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5764222128491727568}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 0
+  m_Extents: {x: 0.5, y: 1.865, z: 0.5}
+  m_MoveThreshold: 0.1
+  m_Carve: 0
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 1.78, z: 0.27}
+  m_TimeToStationary: 0.5
 --- !u!1 &5764222128491727570
 GameObject:
   m_ObjectHideFlags: 0

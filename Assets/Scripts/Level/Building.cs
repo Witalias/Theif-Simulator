@@ -9,7 +9,7 @@ public class Building : MonoBehaviour, IIdentifiable
 {
     public static event Action<bool, Building> GPlayerInBuilding;
     public static event Action PlayerInBuildingWithEnemyFirstly;
-    public static event Action StatsChanged;
+    public static event Action GStatsChanged;
 
     [SerializeField] private bool _enableUpdates = true;
     [SerializeField] private bool _enableIndoorCamera = true;
@@ -200,7 +200,7 @@ public class Building : MonoBehaviour, IIdentifiable
                 ApplyLevelChanges(_levelStates[_level - 2]);
         }
         _shouldBeRefreshed = false;
-        StatsChanged?.Invoke();
+        GStatsChanged?.Invoke();
     }
 
     private void ApplyLevelChanges(LevelState levelState)
@@ -222,7 +222,7 @@ public class Building : MonoBehaviour, IIdentifiable
     {
         ++_currentXp;
         UpdateProgressBar();
-        StatsChanged?.Invoke();
+        GStatsChanged?.Invoke();
     }
 
     private void NextLevel()

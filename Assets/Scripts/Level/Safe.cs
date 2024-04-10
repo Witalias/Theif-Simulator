@@ -5,7 +5,7 @@ using YG;
 
 public class Safe : MonoBehaviour
 {
-    public static event Action<ResourceType, int> PlayResourceAnimationItem;
+    public static event Action<ResourceType, int> GPlayResourceAnimationItem;
     public static event Action Filled;
 
     [SerializeField] private Lootable _lootable;
@@ -52,7 +52,7 @@ public class Safe : MonoBehaviour
             if (resource.Value <= 0)
                 continue;
             GameData.Instanse.Backpack.AddResource(resource.Key, resource.Value);
-            PlayResourceAnimationItem?.Invoke(resource.Key, resource.Value);
+            GPlayResourceAnimationItem?.Invoke(resource.Key, resource.Value);
         }
         _containedResources = null;
     }

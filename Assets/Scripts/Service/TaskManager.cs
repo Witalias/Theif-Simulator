@@ -17,7 +17,7 @@ public class TaskManager : MonoBehaviour
         public Sprite Sprite;
     }
 
-    public static event Action<int> PlayResourceAnimationMoney;
+    public static event Action<int> GPlayResourceAnimationMoney;
     public static event Action<TaskType> TaskCompleted;
 
     [SerializeField] private TaskData[] _taskData;
@@ -147,7 +147,7 @@ public class TaskManager : MonoBehaviour
         if (_reward > 0)
         {
             GameData.Instanse.AddMoney(_reward, false);
-            PlayResourceAnimationMoney?.Invoke(_reward);
+            GPlayResourceAnimationMoney?.Invoke(_reward);
             AudioManager.Instanse.Play(AudioType.GetMoney);
         }
         AudioManager.Instanse.Play(AudioType.TaskCompleted);

@@ -43,6 +43,8 @@ public class GameData : MonoBehaviour
     public BackpackController Backpack { get; private set; }
     public PlayerLevelController PlayerLevel { get; private set; }
     public int Money { get; private set; }
+    public int MaxSecretsCount { get; set; }
+    public int TotalSecretsFounded { get; private set; }
     public float AppearHackingZonesDistance => _appearHackingZonesRadius;
     public int StepXPRequirement => _stepXPRequirement;
     public int MaxLevel => _maxLevel;
@@ -126,6 +128,8 @@ public class GameData : MonoBehaviour
 
         SaveLoad.SaveMoney(Money);
     }
+
+    public void UpdateTotalSecrets(int remains) => TotalSecretsFounded = MaxSecretsCount - remains;
 
     private void LoadLanguage()
     {

@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class DogAI : Pathfinder
 {
-    public static event Action<string, float, bool> GShowQuickMessage;
+    public static event Action<QuickMessage.Data> GShowQuickMessage;
 
     [SerializeField] private float _caughtDuration;
     [SerializeField] private ActivityPhase _activityTime;
@@ -36,23 +36,14 @@ public class DogAI : Pathfinder
         _mesh.SetActive(false);
     }
 
-    private void Start()
-    {
-        if (_activityTime is not ActivityPhase.Never)
-            _visibilityArea.SetLockBar(false);
-
-        if (_activityTime is not ActivityPhase.Always)
-        {
-            DayCycle.Instance.SubscribeOnPhaseChanged(CheckActivity);
-            CheckActivity(DayCycle.Instance.CurrentPhase);
-        }
-    }
-
     private void OnEnable()
     {
         _visibilityArea.SubscribeOnBarFilled(ShowAndRun);
         _walkableArea.SubscribeOnEnter(OnPlayerEnterWalkableTrigger);
         _walkableArea.SubscribeOnExit(OnPlayerExitWalkableTrigger);
+
+        if (_activityTime is not ActivityPhase.Always)
+            DayCycle.GPhaseChanged += CheckActivity;
     }
 
     private void OnDisable()
@@ -60,6 +51,18 @@ public class DogAI : Pathfinder
         _visibilityArea.UnsubscribeOnBarFilled(ShowAndRun);
         _walkableArea.UnsubscribeOnEnter(OnPlayerEnterWalkableTrigger);
         _walkableArea.UnsubscribeOnExit(OnPlayerExitWalkableTrigger);
+
+        if (_activityTime is not ActivityPhase.Always)
+            DayCycle.GPhaseChanged -= CheckActivity;
+    }
+
+    private void Start()
+    {
+        if (_activityTime is not ActivityPhase.Never)
+            _visibilityArea.SetLockBar(false);
+
+        if (_activityTime is not ActivityPhase.Always)
+            CheckActivity(DayCycle.Instance.CurrentPhase);
     }
 
     protected override void Update()
@@ -136,7 +139,7 @@ public class DogAI : Pathfinder
         PlayDustParticle();
         _ZZZParticle.SetActive(false);
         AudioManager.Instanse.Play(AudioType.DogBarking);
-        GShowQuickMessage?.Invoke($"{Translation.GetAngryDogName()}!", 1.0f, true);
+        GShowQuickMessage?.Invoke(new($"{Translation.GetAngryDogName()}!", 1.0f, true));
         _lockedControls = false;
         _rigidbody.isKinematic = false;
         _currentTween = DOVirtual.DelayedCall(0.5f, () => _isWatching = false);

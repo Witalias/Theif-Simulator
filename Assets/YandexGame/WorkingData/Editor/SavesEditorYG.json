@@ -1,9 +1,9 @@
 {
-    "idSave": 3123,
+    "idSave": 137,
     "isFirstSession": false,
     "language": "ru",
     "promptDone": false,
-    "TutorialDone": true,
+    "TutorialDone": false,
     "TutorialCrackDoorDone": false,
     "TutorialRobHouseDone": false,
     "TutorialSellItemsDone": false,
@@ -11,10 +11,10 @@
     "TutorialBuyZoneDone": false,
     "TutorialEnterBuildingWithEnemyDone": false,
     "TutorialLootSafeDone": false,
-    "Level": 16,
-    "CurrentXP": 340,
-    "RequiredXP": 800,
-    "Money": 3995,
+    "Level": 5,
+    "CurrentXP": 45,
+    "RequiredXP": 250,
+    "Money": 880,
     "SoldItemsCount": 0,
     "ResourceData": [
         "Bottle:0",
@@ -24,19 +24,24 @@
         "Ring:0",
         "Diamond:0"
     ],
-    "UpgradeData": [
-        "TheftSpeed:2",
-        "HackingSpeed:1",
-        "MoveSpeed:1",
-        "BackpackCapacity:1"
-    ],
+    "UpgradeData": [],
     "BuildingData": [],
     "UnlockAreaData": [],
-    "PlayerPosition": "{\"x\":223.3531036376953,\"y\":0.37999820709228518,\"z\":194.81063842773438}",
+    "ChestsIDs": [
+        200,
+        201,
+        202,
+        204,
+        205,
+        206,
+        207,
+        208
+    ],
+    "PlayerPosition": "{\"x\":224.6789093017578,\"y\":0.38000011444091799,\"z\":183.93130493164063}",
     "DayPhase": "Night",
-    "TaskType": "SellItems",
-    "RequiredResource": "Bottle",
+    "TaskType": "",
+    "RequiredResource": "",
     "CurrentTaskProgress": 0,
-    "TaskRequirement": 10,
-    "TaskReward": 50
+    "TaskRequirement": 0,
+    "TaskReward": 0
 }

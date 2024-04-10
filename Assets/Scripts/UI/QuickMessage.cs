@@ -17,29 +17,45 @@ public class QuickMessage : MonoBehaviour
 
     private void OnEnable()
     {
-        HumanAI.ShowQuickMessage += Process;
+        HumanAI.GShowQuickMessage += Process;
         Lootable.GShowQuickMessage += Process;
         PlayerLevelController.ShowQuickMessage += Process;
         BackpackController.ShowQuickMessage += Process;
         DogAI.GShowQuickMessage += Process;
         Cheats.GShowQuickMessage += Process;
+        Chest.GShowQuickMessage += Process;
     }
 
     private void OnDisable()
     {
-        HumanAI.ShowQuickMessage -= Process;
+        HumanAI.GShowQuickMessage -= Process;
         Lootable.GShowQuickMessage -= Process;
         PlayerLevelController.ShowQuickMessage -= Process;
         BackpackController.ShowQuickMessage -= Process;
         DogAI.GShowQuickMessage -= Process;
         Cheats.GShowQuickMessage -= Process;
+        Chest.GShowQuickMessage -= Process;
     }
 
-    private void Process(string message, float delay, bool isNegative)
+    private void Process(Data data)
     {
-        _text.text = message;
-        _text.color = isNegative ? _negativeColor : _positiveColor;
+        _text.text = data.Message;
+        _text.color = data.IsNegative ? _negativeColor : _positiveColor;
         _text.transform.DOScale(Vector3.one, _animationDuration);
-        DOVirtual.DelayedCall(delay, () => _text.transform.DOScale(Vector3.zero, _animationDuration));
+        DOVirtual.DelayedCall(data.Delay, () => _text.transform.DOScale(Vector3.zero, _animationDuration));
+    }
+
+    public struct Data
+    {
+        public string Message { get; }
+        public float Delay { get; }
+        public bool IsNegative { get; }
+
+        public Data(string message, float delay, bool isNegative)
+        {
+            Message = message;
+            Delay = delay;
+            IsNegative = isNegative;
+        }
     }
 }

@@ -8,8 +8,8 @@ using UnityEngine.Events;
 
 public class UnlockArea : MonoBehaviour, IIdentifiable
 {
-    public static event Action CostChanged;
-    public static event Action<CinemachineVirtualCamera> MoveCamera;
+    public static event Action GCostChanged;
+    public static event Action<CinemachineVirtualCamera> GMoveCamera;
 
     [SerializeField] private int _requiredLevel;
     [SerializeField] private int _cost;
@@ -116,7 +116,7 @@ public class UnlockArea : MonoBehaviour, IIdentifiable
     private void Purchase(bool loaded = false)
     {
         _onPurchase?.Invoke();
-        CostChanged?.Invoke();
+        GCostChanged?.Invoke();
         TaskManager.Instance.AddAvailableResources(_newAvailableResources);
         Hide();
         if (!loaded)
@@ -138,7 +138,7 @@ public class UnlockArea : MonoBehaviour, IIdentifiable
     {
         if (_purchaseCoroutine != null)
             StopCoroutine(_purchaseCoroutine);
-        CostChanged?.Invoke();
+        GCostChanged?.Invoke();
     }
 
     private void Hide()
@@ -159,7 +159,7 @@ public class UnlockArea : MonoBehaviour, IIdentifiable
             _costText.gameObject.SetActive(true);
 
             if (_loaded)
-                MoveCamera?.Invoke(_virtualCamera);
+                GMoveCamera?.Invoke(_virtualCamera);
             //ShowArrow();
         }
     }

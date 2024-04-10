@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Light))]
-public class LightSwitcher : MonoBehaviour
+public class LightColorSwitcher : MonoBehaviour
 {
     [SerializeField] private Vector2 _delayGap;
     [SerializeField] private Color[] _colors;

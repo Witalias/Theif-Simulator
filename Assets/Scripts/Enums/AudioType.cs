@@ -22,7 +22,7 @@ public enum AudioType
     DogBarking,
     Snore,
     Hack,
-    NaN9,
+    Fanfare,
     NaN10,
     SearchingKitchen,
     SearchingWoodFurniture,

@@ -18,7 +18,7 @@ public class Door : MonoBehaviour, IIdentifiable
     private const string ANIMATOR_BACK_SIDE_BOOLEAN = "Back Side";
 
     public static event Action<float, Action, Action, float> GShowTapActionWithSound;
-    public static event Action<int> PlayResourceAnimationXp;
+    public static event Action<int> GPlayResourceAnimationXp;
     public static event Action GBuildingInfoShowed;
     public static event Action Hacked;
 
@@ -163,7 +163,7 @@ public class Door : MonoBehaviour, IIdentifiable
             _isHacking = false;
             var xp = GameData.Instanse.HackingXPReward;
             GameData.Instanse.PlayerLevel.AddXP(xp);
-            PlayResourceAnimationXp?.Invoke(xp);
+            GPlayResourceAnimationXp?.Invoke(xp);
             TaskManager.Instance.ProcessTask(TaskType.HackHouse, 1);
             TaskManager.Instance.ProcessTask(TaskType.TutorialCrackDoors, 1);
             Hacked?.Invoke();

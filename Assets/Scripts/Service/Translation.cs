@@ -136,6 +136,12 @@ public static class Translation
         [Language.Russian] = "«À¿ﬂ —Œ¡¿ ¿"
     };
 
+    private readonly static Dictionary<Language, string> _secretName = new()
+    {
+        [Language.English] = "SECRETS FOUND",
+        [Language.Russian] = "—≈ –≈“Œ¬ Õ¿…ƒ≈ÕŒ"
+    };
+
     public static string GetResourceName(ResourceType type, bool plural = false)
     {
         return plural
@@ -172,4 +178,6 @@ public static class Translation
     public static string GetNewLevelName() => _newLevelName[GameData.Instanse.Language];
 
     public static string GetAngryDogName() => _dogName[GameData.Instanse.Language];
+
+    public static string GetSecretName() => _secretName[GameData.Instanse.Language];
 }
