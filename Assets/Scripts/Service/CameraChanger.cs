@@ -9,6 +9,7 @@ public class CameraChanger : MonoBehaviour
 
     [SerializeField] private CinemachineVirtualCamera _mainCamera;
     [SerializeField] private CinemachineVirtualCamera _indoorCamera;
+    [SerializeField] private CinemachineVirtualCamera _deathCamera;
 
     private CinemachineVirtualCamera _currentCamera;
 
@@ -30,6 +31,13 @@ public class CameraChanger : MonoBehaviour
         _indoorCamera.Priority = 10;
         _currentCamera.Priority = 0;
         _currentCamera = _indoorCamera;
+    }
+
+    public void SwitchToDeathCamera()
+    {
+        _deathCamera.Priority = 10;
+        _currentCamera.Priority = 0;
+        _currentCamera = _deathCamera;
     }
 
     private void Awake()

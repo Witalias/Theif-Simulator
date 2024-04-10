@@ -15,6 +15,9 @@ public class OpenClosePopup : MonoBehaviour
     [SerializeField] private Transform _content;
     [SerializeField] private Button _closeButton;
 
+    private event Action OnOpen;
+    private event Action OnClosed;
+
     private Tween _tween;
     private float _defaultScale;
     private bool _opened;
@@ -37,6 +40,14 @@ public class OpenClosePopup : MonoBehaviour
         HumanAI.GPlayerIsNoticed -= Close;
     }
 
+    public void SubscribeOnOpend(Action action) => OnOpen += action;
+
+    public void UnsubscribeOnOpend(Action action) => OnOpen -= action;
+
+    public void SubscribeOnClosed(Action action) => OnClosed += action;
+
+    public void UnsubscribeOnClosed(Action action) => OnClosed -= action;
+
     public void Open()
     {
         if (_opened)
@@ -50,6 +61,7 @@ public class OpenClosePopup : MonoBehaviour
             .Append(_content.DOScale(_defaultScale, 0.2f))
             .Play();
         //_content.DOScale(_defaultScale, _animationDuration);
+        OnOpen?.Invoke();
         GOpened?.Invoke(true);
         GOpenedLate?.Invoke(true);
     }
@@ -66,6 +78,7 @@ public class OpenClosePopup : MonoBehaviour
         _tween = DOTween.Sequence()
             .Append(_content.DOScale(_defaultScale + 0.1f, 0.2f))
             .Append(_content.DOScale(Vector3.zero, _animationDuration))
+            .OnComplete(() => OnClosed?.Invoke())
             .Play();
         //_content.DOScale(Vector3.zero, _animationDuration);
         GOpened?.Invoke(false);

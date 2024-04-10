@@ -3,7 +3,7 @@ using YG;
 
 public class PlayerLevelController
 {
-    public static event Action<int> NewLevelReached;
+    public static event Action<int> GNewLevelReached;
     public static event Action<QuickMessage.Data> ShowQuickMessage;
 
     private XPBar _xpBar;
@@ -20,7 +20,7 @@ public class PlayerLevelController
             Level = YandexGame.savesData.Level;
             _xpAmount = YandexGame.savesData.CurrentXP;
             _neededXP = YandexGame.savesData.RequiredXP;
-            NewLevelReached?.Invoke(Level);
+            GNewLevelReached?.Invoke(Level);
         }
         else
         {
@@ -54,7 +54,7 @@ public class PlayerLevelController
         _xpBar.ActiveConfetti();
         _neededXP += GameData.Instanse.StepXPRequirement;
         ShowQuickMessage?.Invoke(new($"{Translation.GetNewLevelName()}!", 3.0f, false));
-        NewLevelReached?.Invoke(Level);
+        GNewLevelReached?.Invoke(Level);
         MetricaSender.PlayerLevel(Level);
     }
 

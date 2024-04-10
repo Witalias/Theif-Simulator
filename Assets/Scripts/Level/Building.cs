@@ -8,7 +8,7 @@ using YG;
 public class Building : MonoBehaviour, IIdentifiable
 {
     public static event Action<bool, Building> GPlayerInBuilding;
-    public static event Action PlayerInBuildingWithEnemyFirstly;
+    public static event Action GPlayerInBuildingWithEnemyFirstly;
     public static event Action GStatsChanged;
 
     [SerializeField] private bool _enableUpdates = true;
@@ -162,7 +162,7 @@ public class Building : MonoBehaviour, IIdentifiable
             if (enemy.gameObject.activeInHierarchy)
             {
                 if (!YandexGame.savesData.TutorialEnterBuildingWithEnemyDone)
-                    PlayerInBuildingWithEnemyFirstly?.Invoke();
+                    GPlayerInBuildingWithEnemyFirstly?.Invoke();
                 return true;
             }
         }

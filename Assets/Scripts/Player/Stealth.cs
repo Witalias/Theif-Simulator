@@ -6,8 +6,6 @@ public class Stealth : MonoBehaviour
     [SerializeField] private float _animationDuration;
     [SerializeField] private Transform _body;
     [SerializeField] private Transform _box;
-    [SerializeField] private CapsuleCollider _collider;
-    [SerializeField] private Rigidbody _rigidbody;
     [SerializeField] private CharacterController _characterController;
 
     private Vector3 _defaultBodyScale;

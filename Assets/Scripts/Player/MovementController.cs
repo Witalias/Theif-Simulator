@@ -4,6 +4,7 @@ using DG.Tweening;
 using System;
 using System.Collections;
 using YG;
+using Cinemachine;
 
 public class MovementController : MonoBehaviour
 {
@@ -11,12 +12,14 @@ public class MovementController : MonoBehaviour
 
     [SerializeField] private bool _controlsLocked;
     [SerializeField] private float _gravityValue = 1.0f;
+    [SerializeField] private Vector3 _deathCameraOffset;
     [SerializeField] private Rigidbody _rigidbody;
     [SerializeField] private CharacterController _characterController;
     [SerializeField] private Stealth _stealth;
     [SerializeField] private HumanAnimatorController _animatorController;
     [SerializeField] private FloatingJoystick _joystick;
     [SerializeField] private PlayerParticles _particles;
+    [SerializeField] private AttachTo _deathCameraAttach;
     [SerializeField] private UnityEvent _onCaught;
 
     private event Action<bool> OnMove;
@@ -34,6 +37,7 @@ public class MovementController : MonoBehaviour
 
     private void Start()
     {
+        _deathCameraAttach.transform.parent = null;
         LoadPosition();
     }
 
@@ -95,6 +99,10 @@ public class MovementController : MonoBehaviour
         _animatorController.SitBoolean(true);
         _particles.ActivateSmokeParticles(true);
         _noticed = false;
+
+        _deathCameraAttach.enabled = false;
+        CameraChanger.Instance.SwitchToDeathCamera();
+
         StartCoroutine(Coroutine());
 
         IEnumerator Coroutine()
@@ -102,6 +110,8 @@ public class MovementController : MonoBehaviour
             yield return new WaitForSeconds(delay);
             transform.position = GameData.Instanse.PrisonSpawnPoint.position;
             SavePosition();
+            CameraChanger.Instance.SwitchToIndoorCamera();
+            DOVirtual.DelayedCall(3.0f, () => _deathCameraAttach.enabled = true);
             GameData.Instanse.Backpack.ClearBackpack();
             _controlsLocked = false;
             CanHide(true);

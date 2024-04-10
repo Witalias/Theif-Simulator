@@ -154,7 +154,7 @@ public class TaskManager : MonoBehaviour
         TaskCompleted?.Invoke(_currentTask);
         _taskPanel.ActiveConfetti();
         if (YandexGame.savesData.TutorialDone)
-            DOVirtual.DelayedCall(1.0f, StartRandomTask);
+            DOVirtual.DelayedCall(2.0f, StartRandomTask);
     }
 
     private string GetTaskDescription()

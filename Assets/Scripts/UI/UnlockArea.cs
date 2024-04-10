@@ -19,6 +19,7 @@ public class UnlockArea : MonoBehaviour, IIdentifiable
     [SerializeField] private TMP_Text _costText;
     [SerializeField] private GameObject _requiredLevelPanel;
     [SerializeField] private CinemachineVirtualCamera _virtualCamera;
+    [SerializeField] private TriggerZone _triggerZone;
     [SerializeField] private ParticleSystem _purchaseParticle;
     [SerializeField] private UnityEvent _onPurchase;
 
@@ -30,6 +31,31 @@ public class UnlockArea : MonoBehaviour, IIdentifiable
     private readonly SavedData _savedData = new();
 
     public int ID { get; set; }
+
+    private void Awake()
+    {
+        _initialCost = _cost;
+    }
+
+    private void OnEnable()
+    {
+        PlayerLevelController.GNewLevelReached += CheckLevel;
+        _triggerZone.SubscribeOnStay(OnPlayerStay);
+    }
+
+    private void OnDisable()
+    {
+        PlayerLevelController.GNewLevelReached -= CheckLevel;
+        _triggerZone.UnsubscribeOnStay(OnPlayerStay);
+    }
+
+    private void Start()
+    {
+        SetCostText(_cost);
+        SetRequiredLevelText(_requiredLevel);
+        CheckLevel(GameData.Instanse.PlayerLevel.Level);
+        _loaded = true;
+    }
 
     public SavedData Save()
     {
@@ -66,29 +92,6 @@ public class UnlockArea : MonoBehaviour, IIdentifiable
 
         _triggered = true;
         ProcessPurchase();
-    }
-
-    private void Awake()
-    {
-        _initialCost = _cost;
-    }
-
-    private void Start()
-    {
-        SetCostText(_cost);
-        SetRequiredLevelText(_requiredLevel);
-        CheckLevel(GameData.Instanse.PlayerLevel.Level);
-        _loaded = true;
-    }
-
-    private void OnEnable()
-    {
-        PlayerLevelController.NewLevelReached += CheckLevel;
-    }
-
-    private void OnDisable()
-    {
-        PlayerLevelController.NewLevelReached -= CheckLevel;
     }
 
     private void ProcessPurchase()

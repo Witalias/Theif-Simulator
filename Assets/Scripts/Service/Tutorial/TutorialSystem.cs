@@ -1,5 +1,6 @@
 using Cinemachine;
 using DG.Tweening;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,7 +14,6 @@ public class TutorialSystem : MonoBehaviour
     [SerializeField] private GameObject _arrow2d;
     [SerializeField] private MovementController _player;
     [SerializeField] private GameObject _controls;
-    [SerializeField] private OpenClosePopup _stealth;
 
     [Header("Arrow points")]
     [SerializeField] private Transform _crackDoorArrowPoint;
@@ -25,6 +25,7 @@ public class TutorialSystem : MonoBehaviour
     [SerializeField] private Button _closeUpgradePanelButton;
     [SerializeField] private Transform _buyUpgradeButton;
     [SerializeField] private Transform _unlockArea;
+    [SerializeField] private Transform _nextHouseDoorHackingZone;
     [SerializeField] private Transform _safePoint;
 
     [Header("Walls")]
@@ -36,16 +37,22 @@ public class TutorialSystem : MonoBehaviour
     [SerializeField] private CinemachineVirtualCamera _houseCamera;
     [SerializeField] private CinemachineVirtualCamera _blackMarketCamera;
     [SerializeField] private CinemachineVirtualCamera _unlockAreaCamera;
+    [SerializeField] private CinemachineVirtualCamera _nextHouseCamera;
 
     private readonly List<Transform> _arrows = new();
+
+    public static event Action<TutorialPopupContentType> GShowTutorialPopup;
 
     private void Start()
     {
         if (!YandexGame.savesData.TutorialEnterBuildingWithEnemyDone)
-            Building.PlayerInBuildingWithEnemyFirstly += OnEnterBuildingWithEnemy;
+            Building.GPlayerInBuildingWithEnemyFirstly += OnEnterBuildingWithEnemy;
 
         if (!YandexGame.savesData.TutorialLootSafeDone)
             Safe.Filled += OnSafeFilled;
+
+        if (!YandexGame.savesData.TutorialBuildingUpgradesDone)
+            Building.GPlayerInBuilding += OnPlayerEnterBuilding;
 
         if (YandexGame.savesData.TutorialDone)
             return;
@@ -218,21 +225,26 @@ public class TutorialSystem : MonoBehaviour
         if (type != TaskType.TutorialBuyZone)
             return;
         SaveLoad.SaveTutorialBuyZoneDoneBoolean(true);
-        SaveLoad.SaveTutorialDoneBoolean(true);
         TaskManager.TaskCompleted -= OnBoughtZone;
         MetricaSender.TutorialStep("Открыть зону");
         ClearArrows();
+        CreateArrow(_nextHouseDoorHackingZone.position);
         _upgradePanelButton.interactable = true;
         DayCycle.Instance.RunPhase(DayCycleType.Day);
-        DOVirtual.DelayedCall(_startingTaskDelay, TaskManager.Instance.StartRandomTask);
+        CameraChanger.Instance.TemporarilySwitchCamera(_nextHouseCamera, _switchingCameraDelay);
+        DOVirtual.DelayedCall(_startingTaskDelay, () =>
+        {
+            TaskManager.Instance.StartTask(TaskType.HackHouse, 1, 20);
+            SaveLoad.SaveTutorialDoneBoolean(true);
+        });
     }
 
     private void OnEnterBuildingWithEnemy()
     {
-        Building.PlayerInBuildingWithEnemyFirstly -= OnEnterBuildingWithEnemy;
+        Building.GPlayerInBuildingWithEnemyFirstly -= OnEnterBuildingWithEnemy;
         SaveLoad.SaveTutorialEnterBuildingWithEnemyDoneBoolean(true);
         MetricaSender.TutorialStep("Окно со стелсом");
-        _stealth.Open();
+        GShowTutorialPopup?.Invoke(TutorialPopupContentType.Steath);
     }
 
     private void OnSafeFilled()
@@ -240,6 +252,16 @@ public class TutorialSystem : MonoBehaviour
         Safe.Filled -= OnSafeFilled;
         SaveLoad.SaveTutorialLootSafeDoneBoolean(true);
         CreateArrow(_safePoint.position);
+        GShowTutorialPopup?.Invoke(TutorialPopupContentType.Prison);
+    }
+
+    private void OnPlayerEnterBuilding(bool value, Building _)
+    {
+        if (value || !YandexGame.savesData.TutorialDone)
+            return;
+        Building.GPlayerInBuilding -= OnPlayerEnterBuilding;
+        SaveLoad.SaveTutorialBuildingUpgradesDoneBoolean(true);
+        GShowTutorialPopup?.Invoke(TutorialPopupContentType.BuildingUpgrades);
     }
 
     private void CreateArrow(Vector3 position)
