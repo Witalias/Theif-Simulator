@@ -12,6 +12,7 @@ public static class SaveLoad
     public static bool HasUpgradesSave => YandexGame.savesData.UpgradeData.Count > 0;
     public static bool HasBuildingsSave => YandexGame.savesData.BuildingData.Count > 0;
     public static bool HasUnlockAreasSave => YandexGame.savesData.UnlockAreaData.Count > 0;
+    public static bool HasSeparateLootablesSave => YandexGame.savesData.SeparateLootableData.Count > 0;
     public static bool HasChestsSave => YandexGame.savesData.ChestsIDs.Count > 0;
     public static bool HasPlayerPositionSave => YandexGame.savesData.PlayerPosition != "";
     public static bool HasTaskSave => YandexGame.savesData.TaskType != "";
@@ -97,13 +98,15 @@ public static class SaveLoad
         YandexGame.SaveProgress();
     }
 
-    public static void SaveTask(TaskType taskType, ResourceType requiredResource, int progress, int requirement, int reward)
+    public static void SaveTask(TaskType taskType, ResourceType requiredResource, int progress,
+        int requirement, int rewardMoney, int rewardXP)
     {
         YandexGame.savesData.TaskType = taskType.ToString();
         YandexGame.savesData.RequiredResource = requiredResource.ToString();
         YandexGame.savesData.CurrentTaskProgress = progress;
         YandexGame.savesData.TaskRequirement = requirement;
-        YandexGame.savesData.TaskReward = reward;
+        YandexGame.savesData.TaskRewardMoney = rewardMoney;
+        YandexGame.savesData.TaskRewardXP = rewardXP;
         YandexGame.SaveProgress();
     }
 
@@ -145,6 +148,14 @@ public static class SaveLoad
         YandexGame.SaveProgress();
     }
 
+    public static void SaveSeparateLootables(IEnumerable<Lootable.SavedData> lootables)
+    {
+        YandexGame.savesData.SeparateLootableData.Clear();
+        foreach (var lootable in lootables)
+            YandexGame.savesData.SeparateLootableData.Add(JsonUtility.ToJson(lootable));
+        YandexGame.SaveProgress();
+    }
+
     public static void SaveChests(List<int> chestIds)
     {
         YandexGame.savesData.ChestsIDs = chestIds;
@@ -182,6 +193,13 @@ public static class SaveLoad
     {
         return YandexGame.savesData.UnlockAreaData
             .Select(data => JsonUtility.FromJson<UnlockArea.SavedData>(data))
+            .ToDictionary(data => data.ID);
+    }
+
+    public static Dictionary<int, Lootable.SavedData> LoadSeparateLootables()
+    {
+        return YandexGame.savesData.SeparateLootableData
+            .Select(data => JsonUtility.FromJson<Lootable.SavedData>(data))
             .ToDictionary(data => data.ID);
     }
 

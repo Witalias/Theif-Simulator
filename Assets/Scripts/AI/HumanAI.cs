@@ -106,6 +106,7 @@ public class HumanAI : PathTrajectory
         _goNextPointAfterStopping = true;
         _followed = false;
         _worried = false;
+        _rigidbody.isKinematic = true;
         _agent.speed = _defaultSpeed;
         _visionCone.SetColor(_defaultViewColor, Color.white);
         _animatorController.ScaryTrigger();

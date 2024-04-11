@@ -31,6 +31,7 @@ namespace YG
         public List<string> UpgradeData = new();
         public List<string> BuildingData = new();
         public List<string> UnlockAreaData = new();
+        public List<string> SeparateLootableData = new();
         public List<int> ChestsIDs = new();
         public string PlayerPosition;
         public string DayPhase;
@@ -39,6 +40,7 @@ namespace YG
         public string RequiredResource;
         public int CurrentTaskProgress;
         public int TaskRequirement;
-        public int TaskReward;
+        public int TaskRewardMoney;
+        public int TaskRewardXP;
     }
 }

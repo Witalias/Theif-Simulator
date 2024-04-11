@@ -51,8 +51,8 @@ public class TutorialSystem : MonoBehaviour
         if (!YandexGame.savesData.TutorialLootSafeDone)
             Safe.Filled += OnSafeFilled;
 
-        if (!YandexGame.savesData.TutorialBuildingUpgradesDone)
-            Building.GPlayerInBuilding += OnPlayerEnterBuilding;
+        //if (!YandexGame.savesData.TutorialBuildingUpgradesDone)
+        //    Building.GPlayerInBuilding += OnPlayerEnterBuilding;
 
         if (YandexGame.savesData.TutorialDone)
             return;
@@ -74,7 +74,7 @@ public class TutorialSystem : MonoBehaviour
     private void StartCrackDoorTututial()
     {
         TaskManager.Instance.StartTask(TaskType.TutorialCrackDoors, 1, -1);
-        TaskManager.TaskCompleted += OnCrackedDoor;
+        TaskManager.GTaskCompleted += OnCrackedDoor;
         CreateArrow(_crackDoorArrowPoint.position);
         _robWalls.SetActive(true);
         _controls.SetActive(true);
@@ -100,7 +100,7 @@ public class TutorialSystem : MonoBehaviour
         if (type != TaskType.TutorialCrackDoors)
             return;
         SaveLoad.SaveTutorialCrackDoorDoneBoolean(true);
-        TaskManager.TaskCompleted -= OnCrackedDoor;
+        TaskManager.GTaskCompleted -= OnCrackedDoor;
         MetricaSender.TutorialStep("Взломать дверь");
         ClearArrows();
         DOVirtual.DelayedCall(_startingTaskDelay, StartRobHouseTutorial);
@@ -109,7 +109,7 @@ public class TutorialSystem : MonoBehaviour
     private void StartRobHouseTutorial()
     {
         TaskManager.Instance.StartTask(TaskType.TutorialRobHouse, 3, -1);
-        TaskManager.TaskCompleted += OnRobbedHouse;
+        TaskManager.GTaskCompleted += OnRobbedHouse;
         foreach (var point in _lootableAreaPoints)
             CreateArrow(point.position);
         _robWalls.SetActive(true);
@@ -121,7 +121,7 @@ public class TutorialSystem : MonoBehaviour
         if (type != TaskType.TutorialRobHouse)
             return;
         SaveLoad.SaveTutorialRobHouseDoneBoolean(true);
-        TaskManager.TaskCompleted -= OnRobbedHouse;
+        TaskManager.GTaskCompleted -= OnRobbedHouse;
         MetricaSender.TutorialStep("Ограбить дом");
         ClearArrows();
         _robWalls.SetActive(false);
@@ -131,7 +131,7 @@ public class TutorialSystem : MonoBehaviour
     private void StartSellItemsTutorial()
     {
         TaskManager.Instance.StartTask(TaskType.TutorialSellItems, 1, -1);
-        TaskManager.TaskCompleted += OnSoldItems;
+        TaskManager.GTaskCompleted += OnSoldItems;
         BlackMarketArea.PlayerStayed += OnOpenedMarketPopup;
         _sellWalls.SetActive(true);
         CameraChanger.Instance.TemporarilySwitchCamera(_blackMarketCamera, _switchingCameraDelay);
@@ -142,7 +142,7 @@ public class TutorialSystem : MonoBehaviour
     {
         BlackMarketArea.PlayerStayed -= OnOpenedMarketPopup;
         _closeMarketPanelButton.interactable = false;
-        DOVirtual.DelayedCall(0.25f, () =>
+        DOVirtual.DelayedCall(0.5f, () =>
         {
             _arrow2d.SetActive(true);
             _arrow2d.transform.position = _sellButton.position;
@@ -153,7 +153,7 @@ public class TutorialSystem : MonoBehaviour
     {
         if (type != TaskType.TutorialSellItems)
             return;
-        TaskManager.TaskCompleted -= OnSoldItems;
+        TaskManager.GTaskCompleted -= OnSoldItems;
         OpenClosePopup.GOpened += OnClosedMarketPanel;
         MetricaSender.TutorialStep("Продать предметы");
         _closeMarketPanelButton.interactable = true;
@@ -174,7 +174,7 @@ public class TutorialSystem : MonoBehaviour
     private void StartBuyUpgradeTutorial()
     {
         TaskManager.Instance.StartTask(TaskType.TutorialBuyUpgrade, 1, -1);
-        TaskManager.TaskCompleted += OnBoughtUpgrade;
+        TaskManager.GTaskCompleted += OnBoughtUpgrade;
         UpgradesPopupButton.Clicked += OnOpenedUpgradesPopup;
         _arrow2d.SetActive(true);
         _arrow2d.transform.position = _upgradePanelButton.transform.position;
@@ -193,7 +193,7 @@ public class TutorialSystem : MonoBehaviour
     {
         if (type != TaskType.TutorialBuyUpgrade)
             return;
-        TaskManager.TaskCompleted -= OnBoughtUpgrade;
+        TaskManager.GTaskCompleted -= OnBoughtUpgrade;
         OpenClosePopup.GOpened += OnClosedUpgradesPopup;
         MetricaSender.TutorialStep("Купить улучшение");
         _closeUpgradePanelButton.interactable = true;
@@ -213,7 +213,7 @@ public class TutorialSystem : MonoBehaviour
     private void StartBuyZoneTutorial()
     {
         TaskManager.Instance.StartTask(TaskType.TutorialBuyZone, 1, -1);
-        TaskManager.TaskCompleted += OnBoughtZone;
+        TaskManager.GTaskCompleted += OnBoughtZone;
         _unlockArea.gameObject.SetActive(true);
         _sellWalls.SetActive(true);
         CreateArrow(_unlockArea.position);
@@ -225,7 +225,7 @@ public class TutorialSystem : MonoBehaviour
         if (type != TaskType.TutorialBuyZone)
             return;
         SaveLoad.SaveTutorialBuyZoneDoneBoolean(true);
-        TaskManager.TaskCompleted -= OnBoughtZone;
+        TaskManager.GTaskCompleted -= OnBoughtZone;
         MetricaSender.TutorialStep("Открыть зону");
         ClearArrows();
         CreateArrow(_nextHouseDoorHackingZone.position);
@@ -255,14 +255,14 @@ public class TutorialSystem : MonoBehaviour
         GShowTutorialPopup?.Invoke(TutorialPopupContentType.Prison);
     }
 
-    private void OnPlayerEnterBuilding(bool value, Building _)
-    {
-        if (value || !YandexGame.savesData.TutorialDone)
-            return;
-        Building.GPlayerInBuilding -= OnPlayerEnterBuilding;
-        SaveLoad.SaveTutorialBuildingUpgradesDoneBoolean(true);
-        GShowTutorialPopup?.Invoke(TutorialPopupContentType.BuildingUpgrades);
-    }
+    //private void OnPlayerEnterBuilding(bool value, Building _)
+    //{
+    //    if (value || !YandexGame.savesData.TutorialDone)
+    //        return;
+    //    Building.GPlayerInBuilding -= OnPlayerEnterBuilding;
+    //    SaveLoad.SaveTutorialBuildingUpgradesDoneBoolean(true);
+    //    GShowTutorialPopup?.Invoke(TutorialPopupContentType.BuildingUpgrades);
+    //}
 
     private void CreateArrow(Vector3 position)
     {

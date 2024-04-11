@@ -12,6 +12,7 @@ public class Lootable : MonoBehaviour, IIdentifiable
     public static event Action<ResourceType, int, int, int> GPlayResourceAnimation;
     public static event Action<QuickMessage.Data> GShowQuickMessage;
     public static event Action GOnLooted;
+    public static event Action GOnLootedRegenerative;
 
     [SerializeField] private bool _enabled = true;
     [SerializeField] private bool _regenerative;
@@ -229,11 +230,14 @@ public class Lootable : MonoBehaviour, IIdentifiable
                 _refillTimer.Run();
             }
             GameData.Instanse.PlayerLevel.AddXP(xp);
+            TaskManager.Instance.ProcessTask(TaskType.RobContainers, 1);
             GPlayResourceAnimation?.Invoke(resource, count, xp, money);
 
             _afterLootingAction?.Invoke();
             _onLooted?.Invoke();
             GOnLooted?.Invoke();
+            if (_regenerative)
+                GOnLootedRegenerative?.Invoke();
         }
 
         void ActionAbort()

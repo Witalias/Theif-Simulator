@@ -39,6 +39,8 @@ public class TutorialPopup : MonoBehaviour
 
     public void OpenAngryDog() => Open(TutorialPopupContentType.AngryDog);
 
+    public void OpenBuildingUpgrades() => Open(TutorialPopupContentType.BuildingUpgrades);
+
     private void OnClosed()
     {
         _contentObjects[_currentContentType].SetActive(false);

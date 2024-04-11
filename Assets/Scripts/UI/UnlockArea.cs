@@ -8,9 +8,6 @@ using UnityEngine.Events;
 
 public class UnlockArea : MonoBehaviour, IIdentifiable
 {
-    public static event Action GCostChanged;
-    public static event Action<CinemachineVirtualCamera> GMoveCamera;
-
     [SerializeField] private int _requiredLevel;
     [SerializeField] private int _cost;
     [SerializeField, Range(0, 1)] private float _purchaseSpeed;
@@ -22,6 +19,7 @@ public class UnlockArea : MonoBehaviour, IIdentifiable
     [SerializeField] private TriggerZone _triggerZone;
     [SerializeField] private ParticleSystem _purchaseParticle;
     [SerializeField] private UnityEvent _onPurchase;
+    [SerializeField] private UnityEvent _onPurchaseExludingSave;
 
     private int _initialCost;
     private bool _triggered;
@@ -30,7 +28,11 @@ public class UnlockArea : MonoBehaviour, IIdentifiable
     private Coroutine _purchaseCoroutine;
     private readonly SavedData _savedData = new();
 
+    public static event Action GCostChanged;
+    public static event Action<CinemachineVirtualCamera> GMoveCamera;
+
     public int ID { get; set; }
+    public bool IsActive => _isUnlocked && gameObject.activeSelf;
 
     private void Awake()
     {
@@ -121,9 +123,11 @@ public class UnlockArea : MonoBehaviour, IIdentifiable
         _onPurchase?.Invoke();
         GCostChanged?.Invoke();
         TaskManager.Instance.AddAvailableResources(_newAvailableResources);
+        TaskManager.Instance.ProcessTask(TaskType.UnlockArea, 1);
         Hide();
         if (!loaded)
         {
+            _onPurchaseExludingSave?.Invoke();
             MetricaSender.UnlockedArea(_initialCost);
             AudioManager.Instanse.Play(AudioType.NewArea);
             ShowPurchaseParticle();
@@ -149,7 +153,7 @@ public class UnlockArea : MonoBehaviour, IIdentifiable
         DOTween.Sequence()
             .Append(transform.DOScale(transform.localScale + new Vector3(0.3f, 0.3f, 0.3f), 0.2f))
             .Append(transform.DOScale(Vector3.zero, 0.25f))
-            .OnComplete(() => Destroy(gameObject))
+            .OnComplete(() => gameObject.SetActive(false))
             .Play();
     }
 

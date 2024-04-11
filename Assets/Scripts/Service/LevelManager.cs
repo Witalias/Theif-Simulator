@@ -8,15 +8,25 @@ using YG;
 
 public class LevelManager : MonoBehaviour
 {
-    public static event Func<bool> GPlayerInBuilding;
-    public static event Action<bool> GNewUnlockAreasIsShowing;
+    public static LevelManager Instance { get; private set; }
 
     [SerializeField] private Building[] _buildings;
     [SerializeField] private UnlockArea[] _unlockAreas;
     [SerializeField] private List<Chest> _chests;
+    [SerializeField] private Lootable[] _separateLootables;
 
     private readonly List<CinemachineVirtualCamera> _newAvailableAreaCameras = new();
     private Coroutine _moveCameraToPointsCoroutine;
+
+    public static event Func<bool> GPlayerInBuilding;
+    public static event Action<bool> GNewUnlockAreasIsShowing;
+
+    public bool ExistsActiveUnlockArea => _unlockAreas.Any(area => area.IsActive);
+
+    private void Awake()
+    {
+        Instance = this;
+    }
 
     private void Start()
     {
@@ -34,6 +44,7 @@ public class LevelManager : MonoBehaviour
         UnlockArea.GMoveCamera += MoveCameraToNewAvailableArea;
         Building.GPlayerInBuilding += PlayerInBuildingState;
         Chest.GChestCollected += SaveChests;
+        Lootable.GOnLootedRegenerative += SaveSeparateLootables;
     }
 
     private void OnDisable()
@@ -43,6 +54,7 @@ public class LevelManager : MonoBehaviour
         UnlockArea.GMoveCamera -= MoveCameraToNewAvailableArea;
         Building.GPlayerInBuilding -= PlayerInBuildingState;
         Chest.GChestCollected -= SaveChests;
+        Lootable.GOnLootedRegenerative -= SaveSeparateLootables;
     }
 
     private void SaveBuildings()
@@ -68,6 +80,11 @@ public class LevelManager : MonoBehaviour
         SaveChests();
     }
 
+    private void SaveSeparateLootables()
+    {
+        SaveLoad.SaveSeparateLootables(_separateLootables.Select(lootable => lootable.Save()));
+    }
+
     private void Load()
     {
         if (SaveLoad.HasBuildingsSave)
@@ -88,13 +105,26 @@ public class LevelManager : MonoBehaviour
                     unlockArea.Load(loadedUnlockAreas[unlockArea.ID]);
             }
         }
+        if (SaveLoad.HasSeparateLootablesSave)
+        {
+            var loadedSeparateLootables = SaveLoad.LoadSeparateLootables();
+            foreach (var lootables in _separateLootables)
+            {
+                if (loadedSeparateLootables.ContainsKey(lootables.ID))
+                    lootables.Load(loadedSeparateLootables[lootables.ID]);
+            }
+        }
         if (SaveLoad.HasChestsSave)
         {
             foreach (var chest in _chests)
             {
                 if (!YandexGame.savesData.ChestsIDs.Contains(chest.ID))
+                {
+                    chest.enabled = false;
                     Destroy(chest.gameObject);
+                }
             }
+            _chests = _chests.Where(chest => chest.enabled).ToList();
             GameData.Instanse.UpdateTotalSecrets(_chests.Count);
         }
     }
@@ -109,13 +139,10 @@ public class LevelManager : MonoBehaviour
 
     private void SetIDs()
     {
-        //var identifiables = _buildings.Cast<IIdentifiable>()
-        //    .Concat(_buildings.SelectMany(building => building.GetIdentifiables()))
-        //    .Concat(_unlockAreas)
-        //    .ToArray();
         SetIDsRange(0, _buildings);
         SetIDsRange(100, _unlockAreas);
         SetIDsRange(200, _chests.ToArray());
+        SetIDsRange(300, _separateLootables);
         SetIDsRange(1000, _buildings.SelectMany(building => building.GetIdentifiables()).ToArray());
     }
 

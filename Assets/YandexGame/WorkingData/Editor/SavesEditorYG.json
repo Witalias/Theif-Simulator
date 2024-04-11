@@ -1,5 +1,5 @@
 {
-    "idSave": 89,
+    "idSave": 293,
     "isFirstSession": false,
     "language": "ru",
     "promptDone": false,
@@ -10,15 +10,15 @@
     "TutorialBuyUpgradeDone": true,
     "TutorialBuyZoneDone": true,
     "TutorialEnterBuildingWithEnemyDone": true,
-    "TutorialLootSafeDone": true,
-    "TutorialBuildingUpgradesDone": true,
-    "Level": 3,
-    "CurrentXP": 0,
-    "RequiredXP": 170,
-    "Money": 70,
+    "TutorialLootSafeDone": false,
+    "TutorialBuildingUpgradesDone": false,
+    "Level": 5,
+    "CurrentXP": 62,
+    "RequiredXP": 175,
+    "Money": 224,
     "SoldItemsCount": 0,
     "ResourceData": [
-        "Bottle:2",
+        "Bottle:4",
         "Sneakers:1",
         "Watch:0",
         "Phone:0",
@@ -26,27 +26,56 @@
         "Diamond:0"
     ],
     "UpgradeData": [
-        "TheftSpeed:2",
-        "HackingSpeed:1",
-        "MoveSpeed:1",
-        "BackpackCapacity:1"
+        "TheftSpeed:4",
+        "HackingSpeed:3",
+        "MoveSpeed:3",
+        "BackpackCapacity:3"
     ],
     "BuildingData": [
-        "{\"ID\":0,\"Level\":1,\"CurrentXP\":3,\"SecondsBeforeUpdate\":28,\"ShouldBeRefreshed\":true,\"DoorLockStates\":[{\"ID\":1004,\"IsLocked\":false}],\"LootableEmptyStates\":[{\"ID\":1000,\"IsEmpty\":true},{\"ID\":1001,\"IsEmpty\":true},{\"ID\":1002,\"IsEmpty\":true},{\"ID\":1003,\"IsEmpty\":false}]}",
-        "{\"ID\":1,\"Level\":1,\"CurrentXP\":3,\"SecondsBeforeUpdate\":72,\"ShouldBeRefreshed\":true,\"DoorLockStates\":[{\"ID\":1014,\"IsLocked\":true}],\"LootableEmptyStates\":[{\"ID\":1005,\"IsEmpty\":true},{\"ID\":1006,\"IsEmpty\":true},{\"ID\":1007,\"IsEmpty\":true},{\"ID\":1008,\"IsEmpty\":false},{\"ID\":1009,\"IsEmpty\":false},{\"ID\":1010,\"IsEmpty\":false},{\"ID\":1011,\"IsEmpty\":false},{\"ID\":1012,\"IsEmpty\":false},{\"ID\":1013,\"IsEmpty\":false}]}",
-        "{\"ID\":2,\"Level\":1,\"CurrentXP\":0,\"SecondsBeforeUpdate\":121,\"ShouldBeRefreshed\":false,\"DoorLockStates\":[{\"ID\":1028,\"IsLocked\":true}],\"LootableEmptyStates\":[{\"ID\":1015,\"IsEmpty\":false},{\"ID\":1016,\"IsEmpty\":false},{\"ID\":1017,\"IsEmpty\":false},{\"ID\":1018,\"IsEmpty\":false},{\"ID\":1019,\"IsEmpty\":false},{\"ID\":1020,\"IsEmpty\":false},{\"ID\":1021,\"IsEmpty\":false},{\"ID\":1022,\"IsEmpty\":false},{\"ID\":1023,\"IsEmpty\":false},{\"ID\":1024,\"IsEmpty\":false},{\"ID\":1025,\"IsEmpty\":false},{\"ID\":1026,\"IsEmpty\":false},{\"ID\":1027,\"IsEmpty\":false}]}",
-        "{\"ID\":3,\"Level\":1,\"CurrentXP\":0,\"SecondsBeforeUpdate\":121,\"ShouldBeRefreshed\":false,\"DoorLockStates\":[{\"ID\":1043,\"IsLocked\":true}],\"LootableEmptyStates\":[{\"ID\":1029,\"IsEmpty\":false},{\"ID\":1030,\"IsEmpty\":false},{\"ID\":1031,\"IsEmpty\":false},{\"ID\":1032,\"IsEmpty\":false},{\"ID\":1033,\"IsEmpty\":false},{\"ID\":1034,\"IsEmpty\":false},{\"ID\":1035,\"IsEmpty\":false},{\"ID\":1036,\"IsEmpty\":false},{\"ID\":1037,\"IsEmpty\":false},{\"ID\":1038,\"IsEmpty\":false},{\"ID\":1039,\"IsEmpty\":false},{\"ID\":1040,\"IsEmpty\":false},{\"ID\":1041,\"IsEmpty\":false},{\"ID\":1042,\"IsEmpty\":false}]}",
+        "{\"ID\":0,\"Level\":2,\"CurrentXP\":3,\"SecondsBeforeUpdate\":121,\"ShouldBeRefreshed\":false,\"DoorLockStates\":[{\"ID\":1004,\"IsLocked\":true}],\"LootableEmptyStates\":[{\"ID\":1000,\"IsEmpty\":false},{\"ID\":1001,\"IsEmpty\":false},{\"ID\":1002,\"IsEmpty\":false},{\"ID\":1003,\"IsEmpty\":false}]}",
+        "{\"ID\":1,\"Level\":3,\"CurrentXP\":7,\"SecondsBeforeUpdate\":121,\"ShouldBeRefreshed\":false,\"DoorLockStates\":[{\"ID\":1014,\"IsLocked\":true}],\"LootableEmptyStates\":[{\"ID\":1005,\"IsEmpty\":false},{\"ID\":1006,\"IsEmpty\":false},{\"ID\":1007,\"IsEmpty\":false},{\"ID\":1008,\"IsEmpty\":false},{\"ID\":1009,\"IsEmpty\":false},{\"ID\":1010,\"IsEmpty\":false},{\"ID\":1011,\"IsEmpty\":false},{\"ID\":1012,\"IsEmpty\":false},{\"ID\":1013,\"IsEmpty\":false}]}",
+        "{\"ID\":2,\"Level\":2,\"CurrentXP\":0,\"SecondsBeforeUpdate\":121,\"ShouldBeRefreshed\":false,\"DoorLockStates\":[{\"ID\":1028,\"IsLocked\":false}],\"LootableEmptyStates\":[{\"ID\":1015,\"IsEmpty\":false},{\"ID\":1016,\"IsEmpty\":false},{\"ID\":1017,\"IsEmpty\":false},{\"ID\":1018,\"IsEmpty\":false},{\"ID\":1019,\"IsEmpty\":false},{\"ID\":1020,\"IsEmpty\":false},{\"ID\":1021,\"IsEmpty\":false},{\"ID\":1022,\"IsEmpty\":false},{\"ID\":1023,\"IsEmpty\":false},{\"ID\":1024,\"IsEmpty\":false},{\"ID\":1025,\"IsEmpty\":false},{\"ID\":1026,\"IsEmpty\":false},{\"ID\":1027,\"IsEmpty\":false}]}",
+        "{\"ID\":3,\"Level\":1,\"CurrentXP\":5,\"SecondsBeforeUpdate\":62,\"ShouldBeRefreshed\":true,\"DoorLockStates\":[{\"ID\":1043,\"IsLocked\":true}],\"LootableEmptyStates\":[{\"ID\":1029,\"IsEmpty\":true},{\"ID\":1030,\"IsEmpty\":true},{\"ID\":1031,\"IsEmpty\":true},{\"ID\":1032,\"IsEmpty\":true},{\"ID\":1033,\"IsEmpty\":true},{\"ID\":1034,\"IsEmpty\":false},{\"ID\":1035,\"IsEmpty\":false},{\"ID\":1036,\"IsEmpty\":false},{\"ID\":1037,\"IsEmpty\":false},{\"ID\":1038,\"IsEmpty\":false},{\"ID\":1039,\"IsEmpty\":false},{\"ID\":1040,\"IsEmpty\":false},{\"ID\":1041,\"IsEmpty\":false},{\"ID\":1042,\"IsEmpty\":false}]}",
         "{\"ID\":4,\"Level\":1,\"CurrentXP\":0,\"SecondsBeforeUpdate\":121,\"ShouldBeRefreshed\":false,\"DoorLockStates\":[{\"ID\":1062,\"IsLocked\":true}],\"LootableEmptyStates\":[{\"ID\":1044,\"IsEmpty\":false},{\"ID\":1045,\"IsEmpty\":false},{\"ID\":1046,\"IsEmpty\":false},{\"ID\":1047,\"IsEmpty\":false},{\"ID\":1048,\"IsEmpty\":false},{\"ID\":1049,\"IsEmpty\":false},{\"ID\":1050,\"IsEmpty\":false},{\"ID\":1051,\"IsEmpty\":false},{\"ID\":1052,\"IsEmpty\":false},{\"ID\":1053,\"IsEmpty\":false},{\"ID\":1054,\"IsEmpty\":false},{\"ID\":1055,\"IsEmpty\":false},{\"ID\":1056,\"IsEmpty\":false},{\"ID\":1057,\"IsEmpty\":false},{\"ID\":1058,\"IsEmpty\":false},{\"ID\":1059,\"IsEmpty\":false},{\"ID\":1060,\"IsEmpty\":false},{\"ID\":1061,\"IsEmpty\":false}]}",
         "{\"ID\":5,\"Level\":1,\"CurrentXP\":0,\"SecondsBeforeUpdate\":121,\"ShouldBeRefreshed\":false,\"DoorLockStates\":[{\"ID\":1083,\"IsLocked\":true}],\"LootableEmptyStates\":[{\"ID\":1063,\"IsEmpty\":false},{\"ID\":1064,\"IsEmpty\":false},{\"ID\":1065,\"IsEmpty\":false},{\"ID\":1066,\"IsEmpty\":false},{\"ID\":1067,\"IsEmpty\":false},{\"ID\":1068,\"IsEmpty\":false},{\"ID\":1069,\"IsEmpty\":false},{\"ID\":1070,\"IsEmpty\":false},{\"ID\":1071,\"IsEmpty\":false},{\"ID\":1072,\"IsEmpty\":false},{\"ID\":1073,\"IsEmpty\":false},{\"ID\":1074,\"IsEmpty\":false},{\"ID\":1075,\"IsEmpty\":false},{\"ID\":1076,\"IsEmpty\":false},{\"ID\":1077,\"IsEmpty\":false},{\"ID\":1078,\"IsEmpty\":false},{\"ID\":1079,\"IsEmpty\":false},{\"ID\":1080,\"IsEmpty\":false},{\"ID\":1081,\"IsEmpty\":false},{\"ID\":1082,\"IsEmpty\":false}]}",
         "{\"ID\":6,\"Level\":1,\"CurrentXP\":0,\"SecondsBeforeUpdate\":121,\"ShouldBeRefreshed\":false,\"DoorLockStates\":[{\"ID\":1099,\"IsLocked\":true}],\"LootableEmptyStates\":[{\"ID\":1084,\"IsEmpty\":false},{\"ID\":1085,\"IsEmpty\":false},{\"ID\":1086,\"IsEmpty\":false},{\"ID\":1087,\"IsEmpty\":false},{\"ID\":1088,\"IsEmpty\":false},{\"ID\":1089,\"IsEmpty\":false},{\"ID\":1090,\"IsEmpty\":false},{\"ID\":1091,\"IsEmpty\":false},{\"ID\":1092,\"IsEmpty\":false},{\"ID\":1093,\"IsEmpty\":false},{\"ID\":1094,\"IsEmpty\":false},{\"ID\":1095,\"IsEmpty\":false},{\"ID\":1096,\"IsEmpty\":false},{\"ID\":1097,\"IsEmpty\":false},{\"ID\":1098,\"IsEmpty\":false}]}"
     ],
-    "UnlockAreaData": [],
-    "ChestsIDs": [],
-    "PlayerPosition": "{\"x\":222.13136291503907,\"y\":0.37999773025512698,\"z\":195.01739501953126}",
+    "UnlockAreaData": [
+        "{\"ID\":100,\"Cost\":0}",
+        "{\"ID\":101,\"Cost\":0}",
+        "{\"ID\":102,\"Cost\":0}",
+        "{\"ID\":103,\"Cost\":200}",
+        "{\"ID\":104,\"Cost\":350}",
+        "{\"ID\":105,\"Cost\":500}"
+    ],
+    "SeparateLootableData": [
+        "{\"ID\":300,\"IsEmpty\":true}",
+        "{\"ID\":301,\"IsEmpty\":false}",
+        "{\"ID\":302,\"IsEmpty\":false}",
+        "{\"ID\":303,\"IsEmpty\":false}",
+        "{\"ID\":304,\"IsEmpty\":true}",
+        "{\"ID\":305,\"IsEmpty\":true}",
+        "{\"ID\":306,\"IsEmpty\":true}",
+        "{\"ID\":307,\"IsEmpty\":true}",
+        "{\"ID\":308,\"IsEmpty\":true}",
+        "{\"ID\":309,\"IsEmpty\":true}",
+        "{\"ID\":310,\"IsEmpty\":true}"
+    ],
+    "ChestsIDs": [
+        200,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208
+    ],
+    "PlayerPosition": "{\"x\":400.77459716796877,\"y\":0.3800020217895508,\"z\":13.263936042785645}",
     "DayPhase": "Night",
-    "TaskType": "SellItems",
-    "RequiredResource": "Bottle",
-    "CurrentTaskProgress": 0,
-    "TaskRequirement": 10,
-    "TaskReward": 50
+    "TaskType": "TheftCertainItems",
+    "RequiredResource": "Sneakers",
+    "CurrentTaskProgress": 1,
+    "TaskRequirement": 3,
+    "TaskRewardMoney": 52,
+    "TaskRewardXP": 25
 }

@@ -62,7 +62,7 @@ public class ResourcesPanel : MonoBehaviour
     {
         Lootable.GPlayResourceAnimation += PlayResourceAnimationUniversal;
         Door.GPlayResourceAnimationXp += PlayResourceAnimationXp;
-        TaskManager.GPlayResourceAnimationMoney += PlayResourceAnimationMoney;
+        TaskManager.GPlayResourceAnimation += PlayResourceAnimationUniversal;
         Safe.GPlayResourceAnimationItem += PlayResourceAnimationItem;
         Chest.GPlayResourceAnimation += PlayResourceAnimationUniversal;
     }
@@ -71,7 +71,7 @@ public class ResourcesPanel : MonoBehaviour
     {
         Lootable.GPlayResourceAnimation -= PlayResourceAnimationUniversal;
         Door.GPlayResourceAnimationXp -= PlayResourceAnimationXp;
-        TaskManager.GPlayResourceAnimationMoney -= PlayResourceAnimationMoney;
+        TaskManager.GPlayResourceAnimation -= PlayResourceAnimationUniversal;
         Safe.GPlayResourceAnimationItem -= PlayResourceAnimationItem;
         Chest.GPlayResourceAnimation -= PlayResourceAnimationUniversal;
     }

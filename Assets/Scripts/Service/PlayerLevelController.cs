@@ -40,6 +40,7 @@ public class PlayerLevelController
         }
         UpdateXPBar();
         SaveLoad.SaveLevel(Level, _xpAmount, _neededXP);
+        TaskManager.Instance.ProcessTask(TaskType.EarnXP, value);
     }
 
     public void AddXPToNextLevel()
