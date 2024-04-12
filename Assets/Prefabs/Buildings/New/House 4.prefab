@@ -1297,6 +1297,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6133246826567749489}
   - component: {fileID: 2051200282716650328}
+  - component: {fileID: 2951499240267791433}
   m_Layer: 0
   m_Name: Wall
   m_TagString: Untagged
@@ -1340,6 +1341,25 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 10.4122, y: 13.087862, z: 0.50551224}
   m_Center: {x: -0.17757368, y: 6.043931, z: -0.24724388}
+--- !u!114 &2951499240267791433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7864694843064156331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!1 &7868275964252801276
 GameObject:
   m_ObjectHideFlags: 0

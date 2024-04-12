@@ -3,17 +3,19 @@ using UnityEngine.AI;
 
 public class CityWalker : PathTrajectory
 {
-    [SerializeField] private HumanAnimatorController _animatorController;
+    [SerializeField] private MovableAnimatorController _animatorController;
 
     public override void FollowTrajectory()
     {
-        _animatorController.WalkBoolean(true);
+        if (_animatorController != null)
+            _animatorController.WalkBoolean(true);
         base.FollowTrajectory();
     }
 
     protected override void Stop()
     {
-        _animatorController.WalkBoolean(false);
+        if (_animatorController != null)
+            _animatorController.WalkBoolean(false);
         base.Stop();
     }
 }

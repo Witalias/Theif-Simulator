@@ -31,12 +31,12 @@ public class PathTrajectory : Pathfinder
             FollowTrajectory();
     }
 
-    protected override void Update()
+    protected override void FixedUpdate()
     {
         if (_path == null || _path.Length == 0)
             return;
 
-        base.Update(); 
+        base.FixedUpdate(); 
     }
 
     public virtual void FollowTrajectory()

@@ -5,7 +5,7 @@ public class Pathfinder : MonoBehaviour
 {
     [SerializeField] protected NavMeshAgent _agent;
 
-    protected virtual void Update()
+    protected virtual void FixedUpdate()
     {
         if (_agent.enabled && !_agent.isStopped && !_agent.pathPending && _agent.remainingDistance <= _agent.stoppingDistance)
             Stop();

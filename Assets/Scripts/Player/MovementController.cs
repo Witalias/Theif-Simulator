@@ -12,8 +12,6 @@ public class MovementController : MonoBehaviour
 
     [SerializeField] private bool _controlsLocked;
     [SerializeField] private float _gravityValue = 1.0f;
-    [SerializeField] private Vector3 _deathCameraOffset;
-    [SerializeField] private Rigidbody _rigidbody;
     [SerializeField] private CharacterController _characterController;
     [SerializeField] private Stealth _stealth;
     [SerializeField] private HumanAnimatorController _animatorController;
@@ -37,7 +35,6 @@ public class MovementController : MonoBehaviour
 
     private void Start()
     {
-        _deathCameraAttach.transform.parent = null;
         LoadPosition();
     }
 

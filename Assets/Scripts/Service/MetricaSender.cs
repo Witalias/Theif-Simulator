@@ -3,19 +3,19 @@ using YG;
 
 public static class MetricaSender
 {
-    public static void UnlockedArea(int cost)
+    public static void UnlockedArea(string name)
     {
-        YandexMetrica.Send("UnlockedAreas", new Dictionary<string, string> { { "Открытые зоны",  $"Цена: {cost}" } });
+        YandexMetrica.Send("UnlockedAreas", new Dictionary<string, string> { { "Открытые зоны", name } });
     }
 
     public static void PlayerUpgrade(UpgradeType type, int level)
     {
-        YandexMetrica.Send("PlayerUpgrades", new Dictionary<string, string> { { "Уровни улучшений героя", $"{type} - {level}" } });
+        YandexMetrica.Send("PlayerUpgrades", new Dictionary<string, string> { { "Уровни улучшений героя", $"{Translation.GetUpgradeName(type)} - Уровень: {level}" } });
     }
 
     public static void BuildingUpgrade(string name, int level)
     {
-        YandexMetrica.Send("BuildingUpgrades", new Dictionary<string, string> { { "Уровни зданий", $"{name} - {level}" } });
+        YandexMetrica.Send("BuildingUpgrades", new Dictionary<string, string> { { "Уровни зданий", $"{name} - Уровень: {level}" } });
     }
 
     public static void PlayerLevel(int level)

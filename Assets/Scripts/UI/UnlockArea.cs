@@ -128,7 +128,7 @@ public class UnlockArea : MonoBehaviour, IIdentifiable
         if (!loaded)
         {
             _onPurchaseExludingSave?.Invoke();
-            MetricaSender.UnlockedArea(_initialCost);
+            MetricaSender.UnlockedArea(gameObject.name);
             AudioManager.Instanse.Play(AudioType.NewArea);
             ShowPurchaseParticle();
         }

@@ -142,6 +142,24 @@ public static class Translation
         [Language.Russian] = "СЕКРЕТОВ НАЙДЕНО"
     };
 
+    private readonly static Dictionary<Language, Dictionary<UpgradeType, string>> _upgradeNames = new()
+    {
+        [Language.English] = new()
+        {
+            [UpgradeType.BackpackCapacity] = "Capacity",
+            [UpgradeType.HackingSpeed] = "Hacking Speed",
+            [UpgradeType.MoveSpeed] = "Move Speed",
+            [UpgradeType.TheftSpeed] = "Theft Speed"
+        },
+        [Language.Russian] = new()
+        {
+            [UpgradeType.BackpackCapacity] = "Вместимость",
+            [UpgradeType.HackingSpeed] = "Скорость взлома",
+            [UpgradeType.MoveSpeed] = "Скорость движения",
+            [UpgradeType.TheftSpeed] = "Скорость воровства"
+        }
+    };
+
     public static string GetResourceName(ResourceType type, bool plural = false)
     {
         return plural
@@ -180,4 +198,6 @@ public static class Translation
     public static string GetAngryDogName() => _dogName[GameData.Instanse.Language];
 
     public static string GetSecretName() => _secretName[GameData.Instanse.Language];
+
+    public static string GetUpgradeName(UpgradeType type) => _upgradeNames[GameData.Instanse.Language][type];
 }

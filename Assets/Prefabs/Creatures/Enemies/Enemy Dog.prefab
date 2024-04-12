@@ -37,7 +37,7 @@ Transform:
   - {fileID: 1319066565507521331}
   - {fileID: 3311798866604811792}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7608191435649314210
 MonoBehaviour:
@@ -93,10 +93,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.6804397
+  m_Radius: 0.757526
   m_Height: 2.718628
   m_Direction: 2
-  m_Center: {x: -0, y: 1.2952371, z: 0.85931396}
+  m_Center: {x: 2.1316304e-16, y: 1.3723233, z: -0.13999999}
 --- !u!195 &8385340024236451061
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -402,7 +402,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 687ded31de29dc049a192e45842c7bd8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 687ded31de29dc049a192e45842c7bd8, type: 3}
       propertyPath: m_LocalPosition.y
@@ -410,7 +410,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 687ded31de29dc049a192e45842c7bd8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 2
+      value: 0.74
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 687ded31de29dc049a192e45842c7bd8, type: 3}
       propertyPath: m_LocalRotation.w

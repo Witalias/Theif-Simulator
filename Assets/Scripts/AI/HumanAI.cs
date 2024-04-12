@@ -72,10 +72,8 @@ public class HumanAI : PathTrajectory
             CheckActivity(DayCycle.Instance.CurrentPhase);
     }
 
-    protected override void Update()
+    private void Update()
     {
-        base.Update();
-
         if (_lockedControls)
             return;
 

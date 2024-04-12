@@ -10,6 +10,7 @@ public class DayCycle : MonoBehaviour
     public static DayCycle Instance { get; private set; }
 
     [SerializeField] private DayCyclePhaseInfo[] _phases;
+    [SerializeField] private AudioSource _audioSource;
     [SerializeField] private Light _sun;
 
     private Dictionary<DayCycleType, DayCyclePhaseInfo> _phasesDict;
@@ -43,6 +44,7 @@ public class DayCycle : MonoBehaviour
     private void Load()
     {
         var phaseType = DayCycleType.Day;
+        AudioManager.Instanse.PlayLoop(_phasesDict[DayCycleType.Day].EmbientAudio, _audioSource);
         if (SaveLoad.HasDayPhaseSave)
             phaseType = Enum.Parse<DayCycleType>(YandexGame.savesData.DayPhase);
         if (YandexGame.savesData.TutorialDone)
@@ -63,6 +65,7 @@ public class DayCycle : MonoBehaviour
             .OnComplete(() =>
             {
                 GPhaseChanged?.Invoke(phase.Type);
+                AudioManager.Instanse.PlayLoop(phase.EmbientAudio, _audioSource);
                 _currentTween = DOVirtual.DelayedCall(phase.PhaseDuration, () => ProcessPhase(GetNextPhase(phase.Type)));
             });
     }

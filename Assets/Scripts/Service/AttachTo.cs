@@ -8,6 +8,7 @@ public class AttachTo : MonoBehaviour
 
     private void Start()
     {
+        transform.parent = null;
         _offset = transform.position - _object.position;
     }
 

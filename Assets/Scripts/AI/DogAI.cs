@@ -65,10 +65,10 @@ public class DogAI : Pathfinder
             CheckActivity(DayCycle.Instance.CurrentPhase);
     }
 
-    protected override void Update()
+    protected override void FixedUpdate()
     {
         TryFollow();
-        base.Update();
+        base.FixedUpdate();
     }
 
     public void Catch(MovementController player)
@@ -150,6 +150,7 @@ public class DogAI : Pathfinder
         _isGoingToHouse = false;
         _isWatching = true;
         _lockedControls = true;
+        _rigidbody.isKinematic = true;
         _mesh.SetActive(false);
         _ZZZParticle.SetActive(_isSleeping);
         //if (!_isGoingSleep)
