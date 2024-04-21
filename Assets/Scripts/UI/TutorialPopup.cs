@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using YG;
 
 public class TutorialPopup : MonoBehaviour
 {
@@ -35,11 +36,35 @@ public class TutorialPopup : MonoBehaviour
         _popup.Open();
     }
 
-    public void OpenVisibility() => Open(TutorialPopupContentType.Visibility);
+    public void OpenVisibility()
+    {
+        if (!YandexGame.savesData.TutorialVisibilityDone)
+        {
+            Open(TutorialPopupContentType.Visibility);
+            SaveLoad.SaveTutorialVisibilityDoneBoolean(true);
+            MetricaSender.TutorialStep("Окно с механикой сна");
+        }
+    }
 
-    public void OpenAngryDog() => Open(TutorialPopupContentType.AngryDog);
+    public void OpenAngryDog()
+    {
+        if (!YandexGame.savesData.TutorialAngryDogDone)
+        {
+            Open(TutorialPopupContentType.AngryDog);
+            SaveLoad.SaveTutorialAngryDogDoneBoolean(true);
+            MetricaSender.TutorialStep("Окно с собакой");
+        }
+    }
 
-    public void OpenBuildingUpgrades() => Open(TutorialPopupContentType.BuildingUpgrades);
+    public void OpenBuildingUpgrades()
+    {
+        if (!YandexGame.savesData.TutorialBuildingUpgradesDone)
+        {
+            Open(TutorialPopupContentType.BuildingUpgrades);
+            SaveLoad.SaveTutorialBuildingUpgradesDoneBoolean(true);
+            MetricaSender.TutorialStep("Окно с улучшениями зданий");
+        }
+    }
 
     private void OnClosed()
     {

@@ -72,6 +72,18 @@ public static class SaveLoad
         YandexGame.SaveProgress();
     }
 
+    public static void SaveTutorialVisibilityDoneBoolean(bool value)
+    {
+        YandexGame.savesData.TutorialVisibilityDone = value;
+        YandexGame.SaveProgress();
+    }
+
+    public static void SaveTutorialAngryDogDoneBoolean(bool value)
+    {
+        YandexGame.savesData.TutorialAngryDogDone = value;
+        YandexGame.SaveProgress();
+    }
+
     public static void SaveLevel(int value, int currentXP, int requiredXP)
     {
         YandexGame.savesData.Level = value;

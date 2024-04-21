@@ -251,6 +251,7 @@ public class TutorialSystem : MonoBehaviour
     {
         Safe.Filled -= OnSafeFilled;
         SaveLoad.SaveTutorialLootSafeDoneBoolean(true);
+        MetricaSender.TutorialStep("Окно с сейфом");
         CreateArrow(_safePoint.position);
         GShowTutorialPopup?.Invoke(TutorialPopupContentType.Prison);
     }

@@ -23,6 +23,8 @@ namespace YG
         public bool TutorialEnterBuildingWithEnemyDone;
         public bool TutorialLootSafeDone;
         public bool TutorialBuildingUpgradesDone;
+        public bool TutorialVisibilityDone;
+        public bool TutorialAngryDogDone;
 
         public int Level = -1;
         public int CurrentXP;
