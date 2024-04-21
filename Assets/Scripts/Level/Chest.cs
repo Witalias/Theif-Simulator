@@ -18,7 +18,7 @@ public class Chest : MonoBehaviour, IIdentifiable
         {
             GameData.Instanse.AddMoney(_moneyAnount);
             GameData.Instanse.PlayerLevel.AddXP(_xpAmount);
-            AudioManager.Instanse.Play(AudioType.Fanfare, null, 0.5f);
+            AudioManager.Instanse.Play(AudioType.Fanfare, null, false, 0.5f);
             AudioManager.Instanse.Play(AudioType.GetMoney);
             MetricaSender.Secret(gameObject.name);
             GPlayResourceAnimation?.Invoke(ResourceType.Bottle, 0, _xpAmount, _moneyAnount);

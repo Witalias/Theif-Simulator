@@ -265,24 +265,24 @@ public class HumanAI : PathTrajectory
     private void PlaySuspectSound()
     {
         if (_isWoman)
-            AudioManager.Instanse.Play(AudioType.SuspectWoman, _audioSource);
+            AudioManager.Instanse.Play(AudioType.SuspectWoman, _audioSource, true);
         else
-            AudioManager.Instanse.Play(AudioType.SuspectMan, _audioSource);
+            AudioManager.Instanse.Play(AudioType.SuspectMan, _audioSource, true);
     }
 
     private void PlayNotFindSound()
     {
         if (_isWoman)
-            AudioManager.Instanse.Play(AudioType.NotFindWoman, _audioSource);
+            AudioManager.Instanse.Play(AudioType.NotFindWoman, _audioSource, true);
         else
-            AudioManager.Instanse.Play(AudioType.NotFindMan, _audioSource);
+            AudioManager.Instanse.Play(AudioType.NotFindMan, _audioSource, true);
     }
 
     private void PlayScreamSound()
     {
         if (_isWoman)
-            AudioManager.Instanse.Play(AudioType.ScreamWoman, _audioSource);
+            AudioManager.Instanse.Play(AudioType.ScreamWoman, _audioSource, true);
         else
-            AudioManager.Instanse.Play(AudioType.ScreamMan, _audioSource);
+            AudioManager.Instanse.Play(AudioType.ScreamMan, _audioSource, true);
     }
 }

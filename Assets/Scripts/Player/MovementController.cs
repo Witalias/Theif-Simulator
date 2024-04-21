@@ -109,8 +109,8 @@ public class MovementController : MonoBehaviour
             SavePosition();
             CameraChanger.Instance.SwitchToIndoorCamera();
             DOVirtual.DelayedCall(3.0f, () => _deathCameraAttach.enabled = true);
+            DOVirtual.DelayedCall(Time.deltaTime, () => _controlsLocked = false);
             GameData.Instanse.Backpack.ClearBackpack();
-            _controlsLocked = false;
             CanHide(true);
             _animatorController.SitBoolean(false);
             _particles.ActivateSmokeParticles(false);
