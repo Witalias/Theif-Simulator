@@ -226,8 +226,8 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1666563743713164040}
-  m_LocalRotation: {x: 0.6407474, y: 0.000000011897874, z: -0.000000009929682, w: 0.7677518}
-  m_LocalPosition: {x: 0, y: 27.5, z: -5}
+  m_LocalRotation: {x: 0.5736972, y: -0.000000019940545, z: 0.000000013966901, w: 0.81906754}
+  m_LocalPosition: {x: 0, y: 27.5, z: -10}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -360,7 +360,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_BindingMode: 1
-  m_FollowOffset: {x: 0, y: 55, z: -10}
+  m_FollowOffset: {x: 0, y: 55, z: -20}
   m_XDamping: 0
   m_YDamping: 0
   m_ZDamping: 0
@@ -1811,8 +1811,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _controlsLocked: 0
   _gravityValue: -1
-  _deathCameraOffset: {x: 0, y: 40, z: -12}
-  _rigidbody: {fileID: 0}
   _characterController: {fileID: 4879091813953798108}
   _stealth: {fileID: 9118138834692433051}
   _animatorController: {fileID: 2434247523574711209}
