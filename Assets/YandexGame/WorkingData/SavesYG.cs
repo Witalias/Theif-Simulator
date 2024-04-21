@@ -12,6 +12,8 @@ namespace YG
         public string language = "ru";
         public bool promptDone;
 
+        public bool ShouldDeleteSave = true;
+
         public bool TutorialDone;
         public bool TutorialCrackDoorDone;
         public bool TutorialRobHouseDone;

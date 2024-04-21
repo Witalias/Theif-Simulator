@@ -27,4 +27,9 @@ public static class MetricaSender
     {
         YandexMetrica.Send("TutorialSteps", new Dictionary<string, string> { { "Шаги обучения", name } });
     }
+
+    public static void Secret(string name)
+    {
+        YandexMetrica.Send("Secrets", new Dictionary<string, string> { { "Найденные секреты", name } });
+    }
 }

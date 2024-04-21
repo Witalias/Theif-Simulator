@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 using YG;
+using UnityEngine.SceneManagement;
 
 public class GameData : MonoBehaviour
 {
@@ -62,11 +63,10 @@ public class GameData : MonoBehaviour
     {
         Instanse = this;
 
-        if (YandexGame.EnvironmentData.payload == "delete_save")
-        {
+        if (!YandexGame.savesData.isFirstSession && YandexGame.savesData.ShouldDeleteSave)
             YandexGame.ResetSaveProgress();
-            YandexGame.SaveProgress();
-        }
+        YandexGame.savesData.ShouldDeleteSave = false;
+        YandexGame.SaveProgress();
 
         _resources = _resourceData.ToDictionary(resource => resource.Type);
         Backpack = new(_resourcesPanel);
@@ -80,6 +80,16 @@ public class GameData : MonoBehaviour
 
         if (_loadLanguageFromYG)
             LoadLanguage();
+    }
+
+    private void Update()
+    {
+        if (Input.GetKey(KeyCode.LeftControl) && Input.GetKey(KeyCode.LeftShift) && Input.GetKey(KeyCode.Backspace))
+        {
+            YandexGame.ResetSaveProgress();
+            YandexGame.SaveProgress();
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
     }
 
     public Sprite GetResourceSprite(ResourceType type) => _resources[type].Sprite;
