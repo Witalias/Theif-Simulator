@@ -13,7 +13,7 @@ public static class SaveLoad
     public static bool HasBuildingsSave => YandexGame.savesData.BuildingData.Count > 0;
     public static bool HasUnlockAreasSave => YandexGame.savesData.UnlockAreaData.Count > 0;
     public static bool HasSeparateLootablesSave => YandexGame.savesData.SeparateLootableData.Count > 0;
-    public static bool HasChestsSave => YandexGame.savesData.ChestsIDs.Count > 0;
+    public static bool HasChestsSave => YandexGame.savesData.RemovedChestIDs.Count > 0;
     public static bool HasPlayerPositionSave => YandexGame.savesData.PlayerPosition != "";
     public static bool HasTaskSave => YandexGame.savesData.TaskType != "";
     public static bool HasDayPhaseSave => YandexGame.savesData.DayPhase != "";
@@ -174,9 +174,9 @@ public static class SaveLoad
         YandexGame.SaveProgress();
     }
 
-    public static void SaveChests(List<int> chestIds)
+    public static void SaveRemovedChest(int id)
     {
-        YandexGame.savesData.ChestsIDs = chestIds;
+        YandexGame.savesData.RemovedChestIDs.Add(id);
         YandexGame.SaveProgress();
     }
 

@@ -36,7 +36,7 @@ namespace YG
         public List<string> BuildingData = new();
         public List<string> UnlockAreaData = new();
         public List<string> SeparateLootableData = new();
-        public List<int> ChestsIDs = new();
+        public List<int> RemovedChestIDs = new();
         public string PlayerPosition;
         public string DayPhase;
         public bool MusicEnabled = true;

@@ -43,7 +43,7 @@ public class LevelManager : MonoBehaviour
         UnlockArea.GCostChanged += SaveUnlockAreas;
         UnlockArea.GMoveCamera += MoveCameraToNewAvailableArea;
         Building.GPlayerInBuilding += PlayerInBuildingState;
-        Chest.GChestCollected += SaveChests;
+        Chest.GChestCollected += RemoveChest;
         Lootable.GOnLootedRegenerative += SaveSeparateLootables;
     }
 
@@ -53,7 +53,7 @@ public class LevelManager : MonoBehaviour
         UnlockArea.GCostChanged -= SaveUnlockAreas;
         UnlockArea.GMoveCamera -= MoveCameraToNewAvailableArea;
         Building.GPlayerInBuilding -= PlayerInBuildingState;
-        Chest.GChestCollected -= SaveChests;
+        Chest.GChestCollected -= RemoveChest;
         Lootable.GOnLootedRegenerative -= SaveSeparateLootables;
     }
 
@@ -68,16 +68,11 @@ public class LevelManager : MonoBehaviour
         SaveLoad.SaveUnlockAreas(_unlockAreas.Select(area => area.Save()));
     }
 
-    private void SaveChests()
+    private void RemoveChest(int id)
     {
-        SaveLoad.SaveChests(_chests.Select(chest => chest.ID).ToList());
+        SaveLoad.SaveRemovedChest(id);
+        _chests.Remove(_chests.Where(chest => chest.ID == id).First());
         GameData.Instanse.UpdateTotalSecrets(_chests.Count);
-    }
-
-    private void SaveChests(int removedID)
-    {
-        _chests.Remove(_chests.Where(chest => chest.ID == removedID).First());
-        SaveChests();
     }
 
     private void SaveSeparateLootables()
@@ -118,7 +113,7 @@ public class LevelManager : MonoBehaviour
         {
             foreach (var chest in _chests)
             {
-                if (!YandexGame.savesData.ChestsIDs.Contains(chest.ID))
+                if (YandexGame.savesData.RemovedChestIDs.Contains(chest.ID))
                 {
                     chest.enabled = false;
                     Destroy(chest.gameObject);

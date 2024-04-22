@@ -46,8 +46,6 @@ public class MovementController : MonoBehaviour
         Building.GPlayerInBuilding += InBuildingState;
         HumanAI.GPlayerIsNoticed += Notice;
         VisibilitySlider.GPlayerIsNoticed += Notice;
-        Door.GBuildingInfoShowed += SavePosition;
-        BlackMarketArea.GPlayerExit += SavePosition;
         LevelManager.GPlayerInBuilding += GetInBuildingBoolean;
         LevelManager.GNewUnlockAreasIsShowing += OnProcessAction;
         Cheats.GBuildingUpgraded += UpgrageCurrentBuildingDebug;
@@ -61,8 +59,6 @@ public class MovementController : MonoBehaviour
         Building.GPlayerInBuilding -= InBuildingState;
         HumanAI.GPlayerIsNoticed -= Notice;
         VisibilitySlider.GPlayerIsNoticed -= Notice;
-        Door.GBuildingInfoShowed -= SavePosition;
-        BlackMarketArea.GPlayerExit -= SavePosition;
         LevelManager.GPlayerInBuilding -= GetInBuildingBoolean;
         LevelManager.GNewUnlockAreasIsShowing -= OnProcessAction;
         Cheats.GBuildingUpgraded -= UpgrageCurrentBuildingDebug;
@@ -106,7 +102,7 @@ public class MovementController : MonoBehaviour
         {
             yield return new WaitForSeconds(delay);
             transform.position = GameData.Instanse.PrisonSpawnPoint.position;
-            SavePosition();
+            SaveLoad.SavePlayerPosition(transform.position);
             CameraChanger.Instance.SwitchToIndoorCamera();
             DOVirtual.DelayedCall(3.0f, () => _deathCameraAttach.enabled = true);
             DOVirtual.DelayedCall(Time.deltaTime, () => _controlsLocked = false);
@@ -253,11 +249,6 @@ public class MovementController : MonoBehaviour
     {
         if (_currentBuilding != null)
             _currentBuilding.NextLevelDebug();
-    }
-
-    private void SavePosition()
-    {
-        SaveLoad.SavePlayerPosition(transform.position);
     }
 
     private void LoadPosition()

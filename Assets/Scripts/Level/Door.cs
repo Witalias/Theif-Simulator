@@ -19,7 +19,6 @@ public class Door : MonoBehaviour, IIdentifiable
 
     public static event Action<float, Action, Action, float> GShowTapActionWithSound;
     public static event Action<int> GPlayResourceAnimationXp;
-    public static event Action GBuildingInfoShowed;
     public static event Action Hacked;
 
     [SerializeField] private float _hackingTime = 10f;
@@ -92,7 +91,6 @@ public class Door : MonoBehaviour, IIdentifiable
     public void ShowBuildingInfo()
     {
         SetActiveBuildingLevelPanel(true);
-        GBuildingInfoShowed?.Invoke();
     }
 
     public void HideBuildingInfo()
