@@ -19,12 +19,13 @@ public class PathTrajectory : Pathfinder
 
     protected virtual void Awake()
     {
-        _path = _pathPointsContainer.GetComponentsInChildren<Transform>().Skip(1).ToArray();
+        if (_pathPointsContainer != null)
+            _path = _pathPointsContainer.GetComponentsInChildren<Transform>().Skip(1).ToArray();
     }
 
     protected virtual void Start()
     {
-        if (TryGetComponent<DrawPath>(out DrawPath path))
+        if (_pathPointsContainer != null && TryGetComponent<DrawPath>(out DrawPath path))
             path.Draw(_path, _loop);
 
         if (_goOnStart)
@@ -33,7 +34,7 @@ public class PathTrajectory : Pathfinder
 
     protected override void FixedUpdate()
     {
-        if (_path == null || _path.Length == 0)
+        if (_pathPointsContainer == null || _path.Length == 0)
             return;
 
         base.FixedUpdate(); 
@@ -41,7 +42,7 @@ public class PathTrajectory : Pathfinder
 
     public virtual void FollowTrajectory()
     {
-        if (_path.Length == 0)
+        if (_pathPointsContainer == null || _path.Length == 0)
             return;
 
         if (_path.Length == 1)
@@ -58,7 +59,7 @@ public class PathTrajectory : Pathfinder
         base.Stop();
         _currentTween?.Kill();
 
-        if (!_goNextPointAfterStopping || _path.Length <= 1)
+        if (!_goNextPointAfterStopping || _pathPointsContainer == null || _path.Length <= 1)
             return;
 
         var stopPoint = _stopPoints.Where(stopPoint => stopPoint.Point == _path[_currentIndex]);
@@ -68,7 +69,11 @@ public class PathTrajectory : Pathfinder
             ChangeIndexAndGo();
     }
 
-    protected void SetActivePath(bool value) => _pathPointsContainer.gameObject.SetActive(value);
+    protected void SetActivePath(bool value)
+    {
+        if (_pathPointsContainer != null)
+            _pathPointsContainer.gameObject.SetActive(value);
+    }
 
     private void ChangeIndexAndGo()
     {
