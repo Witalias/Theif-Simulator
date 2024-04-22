@@ -20,6 +20,7 @@ public class AudioToggle : MonoBehaviour
 
     private void Load()
     {
+        _toggle.isOn = YandexGame.savesData.MusicEnabled;
         Toggle(YandexGame.savesData.MusicEnabled);
     }
 

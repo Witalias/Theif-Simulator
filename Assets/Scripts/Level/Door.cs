@@ -107,6 +107,9 @@ public class Door : MonoBehaviour, IIdentifiable
 
         _hacked = !value;
         _appearHackingZoneTrigger.SetActive(value);
+
+        if (!value)
+            _hackingArea.SetActive(false);
     }
 
     public void SetBuildingLevel(int level) => _buildingLevelText.text = $"{Translation.GetLevelNameAbbreviated()} {level}";

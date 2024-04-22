@@ -218,9 +218,9 @@ public class MovementController : MonoBehaviour
 
     private void InBuildingState(bool inBuilding, Building building)
     {
-        _animatorController.SneakBoolean(inBuilding);
         if (inBuilding)
         {
+            _animatorController.SneakBoolean(true);
             _currentBuilding = building;
             CanHide(building.ContainsEnemies());
             if (building.IndoorCameraEnabled)
@@ -228,10 +228,24 @@ public class MovementController : MonoBehaviour
         }
         else
         {
+            // ≈сли игрок при выходе из здани€ не находитс€ параллельно в другом здании.
+            if (building == _currentBuilding)
+            {
+                _animatorController.SneakBoolean(false);
+                _currentBuilding = null;
+                CanHide(false);
+                CameraChanger.Instance.SwitchToMainCamera();
+            }
+            // »наче если в другом здании требуетс€ переключить камеру на Indoor.
+            else if (_currentBuilding.IndoorCameraEnabled)
+            {
+                CameraChanger.Instance.SwitchToIndoorCamera();
+            }
+            else
+            {
+                CameraChanger.Instance.SwitchToMainCamera();
+            }
             _noticed = false;
-            _currentBuilding = null;
-            CanHide(false);
-            CameraChanger.Instance.SwitchToMainCamera();
         }
     }
 

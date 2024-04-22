@@ -37,7 +37,7 @@ Transform:
   - {fileID: 1319066565507521331}
   - {fileID: 3311798866604811792}
   m_Father: {fileID: 0}
-  m_RootOrder: -1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7608191435649314210
 MonoBehaviour:
@@ -52,7 +52,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _agent: {fileID: 8385340024236451061}
+  _pathPointsContainer: {fileID: 0}
+  _stopPoints: []
+  _loop: 0
+  _reverse: 0
+  _goOnStart: 1
   _caughtDuration: 2
+  _walkSpeed: 10
+  _runSpeed: 25
   _activityTime: 0
   _visibilityArea: {fileID: 0}
   _walkableArea: {fileID: 0}

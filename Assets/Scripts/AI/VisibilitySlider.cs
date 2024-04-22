@@ -51,7 +51,7 @@ public class VisibilitySlider : MonoBehaviour
             return;
 
         player.UnsubscribeOnMove(OnPlayerMove);
-        player.NotNotice();
+        //player.NotNotice();
         OnPlayerExitTrigger?.Invoke(player);
         StopAllCoroutines();
         StartCoroutine(ProcessDecreaseVisibility());

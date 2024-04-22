@@ -133,8 +133,6 @@ public class LevelManager : MonoBehaviour
     {
         foreach (var building in _buildings)
             building.Initialize();
-
-        AudioManager.Instanse.PlayMusic(AudioType.MusicTheme);
     }
 
     private void SetIDs()
