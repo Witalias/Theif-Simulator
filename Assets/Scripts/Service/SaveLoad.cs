@@ -110,6 +110,12 @@ public static class SaveLoad
         YandexGame.SaveProgress();
     }
 
+    public static void SaveMusicEnabledBoolean(bool value)
+    {
+        YandexGame.savesData.MusicEnabled = value;
+        YandexGame.SaveProgress();
+    }
+
     public static void SaveTask(TaskType taskType, ResourceType requiredResource, int progress,
         int requirement, int rewardMoney, int rewardXP)
     {

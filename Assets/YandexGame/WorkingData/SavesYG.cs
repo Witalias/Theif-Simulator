@@ -39,6 +39,7 @@ namespace YG
         public List<int> ChestsIDs = new();
         public string PlayerPosition;
         public string DayPhase;
+        public bool MusicEnabled = true;
 
         public string TaskType;
         public string RequiredResource;

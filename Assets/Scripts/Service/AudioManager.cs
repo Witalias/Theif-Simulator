@@ -23,17 +23,6 @@ public class AudioManager : MonoBehaviour
         _sounds = _audioData.ToDictionary(audio => audio.Type, audio => audio.Clips);
     }
 
-    //private void Update()
-    //{
-    //    foreach (var element in _currentLoopSounds)
-    //    {
-    //        if (element.Value.isPlaying)
-    //            continue;
-
-    //        element.Value.PlayOneShot(GetRandomClip(element.Key));
-    //    }
-    //}
-
     public void Play(AudioType sound, AudioSource source = null, bool singleSound = false, float volume = 1.0f)
     {
         if (source == null)
@@ -76,6 +65,8 @@ public class AudioManager : MonoBehaviour
         musicAudioSource.clip = GetRandomClip(sound);
         musicAudioSource.Play();
     }
+
+    public void StopMusic() => musicAudioSource.Stop();
 
     public void StopLoop(AudioSource source = null)
     {
