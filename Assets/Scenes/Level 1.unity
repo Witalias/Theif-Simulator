@@ -23483,11 +23483,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 47666725161627485, guid: a75c1efc27af7f6419b659d91137fc5d, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.000000019930772
+      value: 0.000000019930775
       objectReference: {fileID: 0}
     - target: {fileID: 47666725161627485, guid: a75c1efc27af7f6419b659d91137fc5d, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.0000000139600544
+      value: -0.000000013960058
       objectReference: {fileID: 0}
     - target: {fileID: 193297773776257205, guid: a75c1efc27af7f6419b659d91137fc5d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -64801,6 +64801,10 @@ PrefabInstance:
       propertyPath: _initialPlayerSpawnPoint
       value: 
       objectReference: {fileID: 41062073}
+    - target: {fileID: 8280207394263037430, guid: 47ec83e1394293240a0794996966ad41, type: 3}
+      propertyPath: _playerMovingSpeedIndoorDelta
+      value: -10
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

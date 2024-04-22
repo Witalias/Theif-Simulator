@@ -22,6 +22,8 @@ public class GameData : MonoBehaviour
     [SerializeField] private int _hackingXPReward;
     [SerializeField] private int _theftXPReward;
     [SerializeField] private int _theftValuableXPReward;
+    [SerializeField, Tooltip("Насколько больше скорость персонажа от базовой внутри зданий")]
+    private float _playerMovingSpeedIndoorDelta = -10.0f;
 
     [Header("Leaderboard")]
     [SerializeField] private string _leaderboardName;
@@ -35,7 +37,7 @@ public class GameData : MonoBehaviour
     [SerializeField] private XPBar _xpBar;
 
     private Dictionary<ResourceType, ResourceInfo> _resources;
-    private float _playerMovingSpeed;
+    private float _playerMovingSpeedBase;
     private float _tapBonusTimePercents;
     private float _fillSpeedForHoldButton;
     private int _soldItemsCount;
@@ -55,7 +57,8 @@ public class GameData : MonoBehaviour
     public Transform PrisonSpawnPoint => _prisonSpawnPoint;
     public Transform InitialPlayerSpawnPoint => _initialPlayerSpawnPoint;
     public string LeaderboardName => _leaderboardName;
-    public float PlayerMovingSpeed => _playerMovingSpeed;
+    public float PlayerMovingSpeedBase => _playerMovingSpeedBase;
+    public float PlayerMovingSpeedIndoor => _playerMovingSpeedBase + _playerMovingSpeedIndoorDelta;
     public float TapBonusTimePercents => _tapBonusTimePercents;
     public float FillSpeedForHoldButton => _fillSpeedForHoldButton;
 
@@ -102,7 +105,7 @@ public class GameData : MonoBehaviour
     {
         return type switch
         {
-            UpgradeType.MoveSpeed => PlayerMovingSpeed,
+            UpgradeType.MoveSpeed => PlayerMovingSpeedBase,
             UpgradeType.HackingSpeed => TapBonusTimePercents,
             UpgradeType.TheftSpeed => FillSpeedForHoldButton,
             UpgradeType.BackpackCapacity => Backpack.Capacity,
@@ -114,7 +117,7 @@ public class GameData : MonoBehaviour
     {
         switch (type)
         {
-            case UpgradeType.MoveSpeed: _playerMovingSpeed = value; break;
+            case UpgradeType.MoveSpeed: _playerMovingSpeedBase = value; break;
             case UpgradeType.HackingSpeed: _tapBonusTimePercents = value; break;
             case UpgradeType.TheftSpeed: _fillSpeedForHoldButton = value; break;
             case UpgradeType.BackpackCapacity: Backpack.SetCapacity((int)value); break;

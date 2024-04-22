@@ -155,7 +155,10 @@ public class MovementController : MonoBehaviour
         if (direction.magnitude > 1)
             direction.Normalize();
 
-        _characterController.Move(GameData.Instanse.PlayerMovingSpeed * Time.fixedDeltaTime * direction);
+        var speed = InBuilding && !Noticed
+            ? GameData.Instanse.PlayerMovingSpeedIndoor
+            : GameData.Instanse.PlayerMovingSpeedBase;
+        _characterController.Move(speed * Time.fixedDeltaTime * direction);
 
         if (movementVector != Vector3.zero)
         {
@@ -166,15 +169,11 @@ public class MovementController : MonoBehaviour
                 _isMoving = true;
                 _animatorController.RunBoolean(true);
                 OnMove?.Invoke(true);
-
-                DOVirtual.DelayedCall(Time.deltaTime, () => {
+                DOVirtual.DelayedCall(Time.deltaTime, () =>
+                {
                     if (_canHide)
-                    {
                         _stealth.Show();
-                        //_particles.ActivateFastSmokeParticle();
-                    }
-                });
-                
+                });             
             }
         }
         else if (_isMoving)
@@ -188,14 +187,10 @@ public class MovementController : MonoBehaviour
         _isMoving = false;
         _animatorController.RunBoolean(false);
         OnMove?.Invoke(false);
-
         DOVirtual.DelayedCall(Time.deltaTime, () =>
         {
             if (_canHide)
-            {
                 _stealth.Hide();
-                //_particles.ActivateFastSmokeParticle();
-            }
         });
     }
 
