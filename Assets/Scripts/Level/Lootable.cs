@@ -117,6 +117,12 @@ public class Lootable : MonoBehaviour, IIdentifiable
 
     public void SetActiveShineContainer(bool value) => _shineContainer.SetActive(value);
 
+    public void SetActiveOutline(bool value)
+    {
+        if (_outline != null)
+            _outline.enabled = value;
+    }
+
     public void SetEmpty(bool value)
     {
         if (!gameObject.activeSelf || !_enabled)

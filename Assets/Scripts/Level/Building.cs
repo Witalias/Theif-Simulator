@@ -22,7 +22,6 @@ public class Building : MonoBehaviour, IIdentifiable
     private int _level = 1;
     private int _currentXp;
     private int _requiredXp;
-    private bool _triggered;
     private bool _shouldBeRefreshed;
     private RefreshBuildingTimer _refreshTimer;
     private readonly SavedData _savedData = new();
@@ -53,6 +52,12 @@ public class Building : MonoBehaviour, IIdentifiable
 
         foreach (var enemy in _enemies)
             enemy.Initialize(this);
+    }
+
+    private void Start()
+    {
+        foreach (var lootable in _lootables)
+            lootable.SetActiveOutline(false);
     }
 
     private void OnEnable()
@@ -114,8 +119,6 @@ public class Building : MonoBehaviour, IIdentifiable
 
     public void OnPlayerEnter(MovementController player)
     {
-        _triggered = true;
-
         GPlayerInBuilding?.Invoke(true, this);
 
         if (_enableUpdates)
@@ -123,11 +126,13 @@ public class Building : MonoBehaviour, IIdentifiable
 
         if (_refreshTimer != null)
             _refreshTimer.StopTimer();
+
+        foreach (var lootable in _lootables)
+            lootable.SetActiveOutline(true);
     }
 
     public void OnPlayerExit(MovementController player)
     {
-        _triggered = false;
         GPlayerInBuilding?.Invoke(false, this);
 
         var doorsLocked = false;
@@ -143,6 +148,9 @@ public class Building : MonoBehaviour, IIdentifiable
 
         if (_refreshTimer != null)
             _refreshTimer.StartTimer();
+
+        foreach (var lootable in _lootables)
+            lootable.SetActiveOutline(false);
     }
 
     public void LockDoors(bool value)
