@@ -16,14 +16,12 @@ public class GameData : MonoBehaviour
 
     [Header("Properties")]
     [SerializeField] private float _appearHackingZonesRadius = 20.0f;
-    [SerializeField] private int _stepXPRequirement = 2;
-    [SerializeField] private int _initialXPRequirement;
-    [SerializeField] private int _maxLevel = 30;
     [SerializeField] private int _hackingXPReward;
     [SerializeField] private int _theftXPReward;
     [SerializeField] private int _theftValuableXPReward;
     [SerializeField, Tooltip("Ќасколько больше скорость персонажа от базовой внутри зданий")]
     private float _playerMovingSpeedIndoorDelta = -10.0f;
+    [SerializeField] private int[] _xpRequirenments;
 
     [Header("Leaderboard")]
     [SerializeField] private string _leaderboardName;
@@ -49,8 +47,6 @@ public class GameData : MonoBehaviour
     public int MaxSecretsCount { get; set; }
     public int TotalSecretsFounded { get; private set; }
     public float AppearHackingZonesDistance => _appearHackingZonesRadius;
-    public int StepXPRequirement => _stepXPRequirement;
-    public int MaxLevel => _maxLevel;
     public int HackingXPReward => _hackingXPReward;
     public int TheftXPReward => _theftXPReward;
     public int TheftValuableXPReward => _theftValuableXPReward;
@@ -73,7 +69,7 @@ public class GameData : MonoBehaviour
 
         _resources = _resourceData.ToDictionary(resource => resource.Type);
         Backpack = new(_resourcesPanel);
-        PlayerLevel = new(_xpBar, _initialXPRequirement);
+        PlayerLevel = new(_xpBar);
 
         if (SaveLoad.HasMoneySave)
             Money = YandexGame.savesData.Money;
@@ -100,6 +96,14 @@ public class GameData : MonoBehaviour
     public AudioType GetResourceSound(ResourceType type) => _resources[type].Sound;
 
     public int GetResourcePrice(ResourceType type) => _resources[type].Price;
+
+    /// <returns>≈сли требовани€ дл€ переданного уровн€ нет, вернЄт -1.</returns>
+    public int GetXPRequirenment(int level)
+    {
+        if (level > _xpRequirenments.Length)
+            return -1;
+        return _xpRequirenments[level - 1];
+    }
 
     public float GetUpgradableValue(UpgradeType type)
     {

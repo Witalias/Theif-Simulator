@@ -84,11 +84,10 @@ public static class SaveLoad
         YandexGame.SaveProgress();
     }
 
-    public static void SaveLevel(int value, int currentXP, int requiredXP)
+    public static void SaveLevel(int value, int currentXP)
     {
         YandexGame.savesData.Level = value;
         YandexGame.savesData.CurrentXP = currentXP;
-        YandexGame.savesData.RequiredXP = requiredXP;
         YandexGame.SaveProgress();
     }
 

@@ -6,46 +6,46 @@ public class PlayerLevelController
     public static event Action<int> GNewLevelReached;
     public static event Action<QuickMessage.Data> ShowQuickMessage;
 
-    private XPBar _xpBar;
-    private int _neededXP;
+    private readonly XPBar _xpBar;
+    private int _xpRequirenment;
     private int _xpAmount;
+    private bool _isMax;
 
     public int Level { get; private set; } = 1;
 
-    public PlayerLevelController(XPBar xpBar, int neededXP)
+    public PlayerLevelController(XPBar xpBar)
     {
         _xpBar = xpBar;
         if (SaveLoad.HasLevelSave)
         {
             Level = YandexGame.savesData.Level;
             _xpAmount = YandexGame.savesData.CurrentXP;
-            _neededXP = YandexGame.savesData.RequiredXP;
             GNewLevelReached?.Invoke(Level);
         }
-        else
-        {
-            _neededXP = neededXP;
-        }
+        ReadXPRequirenment();
         _xpBar.SetLevel(Level);
         UpdateXPBar();
     }
 
     public void AddXP(int value)
     {
-        _xpAmount += value;
-        if (_xpAmount >= _neededXP)
+        if (!_isMax)
         {
-            _xpAmount -= _neededXP;
-            NextLevel();
+            _xpAmount += value;
+            if (_xpAmount >= _xpRequirenment)
+            {
+                _xpAmount -= _xpRequirenment;
+                NextLevel();
+            }
+            UpdateXPBar();
+            SaveLoad.SaveLevel(Level, _xpAmount);
         }
-        UpdateXPBar();
-        SaveLoad.SaveLevel(Level, _xpAmount, _neededXP);
         TaskManager.Instance.ProcessTask(TaskType.EarnXP, value);
     }
 
     public void AddXPToNextLevel()
     {
-        AddXP(_neededXP - _xpAmount);
+        AddXP(_xpRequirenment - _xpAmount);
     }
 
     private void NextLevel()
@@ -53,7 +53,7 @@ public class PlayerLevelController
         AudioManager.Instanse.Play(AudioType.NewLevel);
         _xpBar.SetLevel(++Level);
         _xpBar.ActiveConfetti();
-        _neededXP += GameData.Instanse.StepXPRequirement;
+        ReadXPRequirenment();
         ShowQuickMessage?.Invoke(new($"{Translation.GetNewLevelName()}!", 3.0f, false));
         GNewLevelReached?.Invoke(Level);
         MetricaSender.PlayerLevel(Level);
@@ -61,9 +61,22 @@ public class PlayerLevelController
 
     private void UpdateXPBar()
     {
-        _xpBar.SetProgress(_xpAmount, _neededXP);
+        if (!_isMax)
+            _xpBar.SetProgress(_xpAmount, _xpRequirenment);
+    }
 
-        if (Level >= GameData.Instanse.MaxLevel)
+    private void ReadXPRequirenment()
+    {
+        var requirenment = GameData.Instanse.GetXPRequirenment(Level);
+        if (requirenment < 0)
+        {
+            _isMax = true;
+            _xpRequirenment = int.MaxValue;
             _xpBar.SetMaxLevelState();
+        }
+        else
+        {
+            _xpRequirenment = requirenment;
+        }
     }
 }

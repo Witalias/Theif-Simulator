@@ -28,7 +28,6 @@ namespace YG
 
         public int Level = -1;
         public int CurrentXP;
-        public int RequiredXP;
         public int Money = -1;
         public int SoldItemsCount;
         public List<string> ResourceData = new();
