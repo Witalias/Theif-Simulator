@@ -2,9 +2,8 @@ using DG.Tweening;
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
-[RequireComponent(typeof(AudioSource))]
-[RequireComponent(typeof(Animator))]
 public class Door : MonoBehaviour, IIdentifiable
 {
     [Serializable]
@@ -19,28 +18,67 @@ public class Door : MonoBehaviour, IIdentifiable
 
     public static event Action<float, Action, Action, float> GShowTapActionWithSound;
     public static event Action<int> GPlayResourceAnimationXp;
-    public static event Action Hacked;
+    public static event Action GHacked;
 
     [SerializeField] private float _hackingTime = 10f;
     [SerializeField] private bool _openBackSide;
     [SerializeField] private bool _lockable = true;
+    [SerializeField] private Animator _animator;
+    [SerializeField] private BoxCollider _collider;
+    [SerializeField] private AudioSource _audioSource;
     [SerializeField] private GameObject _hackingArea;
     [SerializeField] private GameObject _appearHackingZoneTrigger;
-    [SerializeField] private BoxCollider _collider;
+    [SerializeField] private GameObject _timerContainer;
     [SerializeField] private TMP_Text _buildingLevelText;
     [SerializeField] private TMP_Text _timerText;
+    [SerializeField] private Button _speedUpTimerButton;
     [SerializeField] private UIBar _progressBar;
     [SerializeField] private GameObject _barIcon;
     [SerializeField] private CanvasGroup _buildingLevelPanel;
+    [SerializeField] private TriggerZone _doorTriggerZone;
+    [SerializeField] private TriggerZone _infoTriggerZone;
 
-    private Animator _animator;
-    private AudioSource _audioSource;
+    private event Action OnSpeedUpTimerButtonPressed;
     private readonly SavedData _savedData = new();
     private bool _triggered;
     private bool _isHacking;
     private bool _hacked;
 
     public int ID { get; set; }
+
+    private void Awake()
+    {
+        _speedUpTimerButton.onClick.AddListener(OnSpeedUpTimerButtonClick);
+        _timerContainer.SetActive(false);
+    }
+
+    private void OnEnable()
+    {
+        _doorTriggerZone.SubscribeOnStay(OnPlayerStay);
+        _doorTriggerZone.SubscribeOnExit(Close);
+        _infoTriggerZone.SubscribeOnEnter(ShowBuildingInfo);
+        _infoTriggerZone.SubscribeOnExit(HideBuildingInfo);
+    }
+
+    private void OnDisable()
+    {
+        _doorTriggerZone.UnsubscribeOnStay(OnPlayerStay);
+        _doorTriggerZone.UnsubscribeOnExit(Close);
+        _infoTriggerZone.UnsubscribeOnEnter(ShowBuildingInfo);
+        _infoTriggerZone.UnsubscribeOnExit(HideBuildingInfo);
+    }
+
+    private void Start()
+    {
+        _animator.SetBool(ANIMATOR_BACK_SIDE_BOOLEAN, _openBackSide);
+        _buildingLevelPanel.alpha = 0.0f;
+
+        if (!_lockable)
+        {
+            _appearHackingZoneTrigger.SetActive(false);
+            _hackingArea.SetActive(false);
+        }
+    }
 
     public SavedData Save()
     {
@@ -54,7 +92,11 @@ public class Door : MonoBehaviour, IIdentifiable
         Lock(data.IsLocked);
     }
 
-    public void HackOrOpen(MovementController player)
+    public void SubscribeOnSpeedUpTimerButtonPressed(Action action) => OnSpeedUpTimerButtonPressed += action;
+
+    public void UnsubscribeOnSpeedUpTimerButtonPressed(Action action) => OnSpeedUpTimerButtonPressed -= action;
+
+    public void OnPlayerStay(MovementController player)
     {
         if (_triggered || player == null || player.Busy)
             return;
@@ -72,7 +114,7 @@ public class Door : MonoBehaviour, IIdentifiable
         Open();
     }
 
-    public void Close()
+    public void Close(MovementController _)
     {
         if (!_triggered)
             return;
@@ -88,12 +130,12 @@ public class Door : MonoBehaviour, IIdentifiable
         SetState(true);
     }
 
-    public void ShowBuildingInfo()
+    public void ShowBuildingInfo(MovementController _)
     {
         SetActiveBuildingLevelPanel(true);
     }
 
-    public void HideBuildingInfo()
+    public void HideBuildingInfo(MovementController _)
     {
         SetActiveBuildingLevelPanel(false);
     }
@@ -114,13 +156,13 @@ public class Door : MonoBehaviour, IIdentifiable
 
     public void SetTimerText(int seconds)
     {
-        if (!_timerText.gameObject.activeSelf)
-            _timerText.gameObject.SetActive(true);
+        if (!_timerContainer.activeSelf)
+            _timerContainer.SetActive(true);
 
         _timerText.text = TimeSpan.FromSeconds(seconds).ToString("mm\\:ss");
 
         if (seconds <= 0)
-            DOVirtual.DelayedCall(1.0f, () => _timerText.gameObject.SetActive(false));
+            _timerContainer.SetActive(false);
     }
 
     public void SetProgressBarValue(int value, int maxValue, string text = null)
@@ -131,24 +173,6 @@ public class Door : MonoBehaviour, IIdentifiable
         _progressBar.SetValue(value, maxValue);
         _progressBar.SetText(text);
         _barIcon.SetActive(text == null);
-    }
-
-    private void Awake()
-    {
-        _audioSource = GetComponent<AudioSource>();
-        _animator = GetComponent<Animator>();
-    }
-
-    private void Start()
-    {
-        _animator.SetBool(ANIMATOR_BACK_SIDE_BOOLEAN, _openBackSide);
-        _buildingLevelPanel.alpha = 0.0f;
-
-        if (!_lockable)
-        {
-            _appearHackingZoneTrigger.SetActive(false);
-            _hackingArea.SetActive(false);
-        }
     }
 
     private void Hack(MovementController player)
@@ -167,7 +191,7 @@ public class Door : MonoBehaviour, IIdentifiable
             GPlayResourceAnimationXp?.Invoke(xp);
             TaskManager.Instance.ProcessTask(TaskType.HackHouse, 1);
             TaskManager.Instance.ProcessTask(TaskType.TutorialCrackDoors, 1);
-            Hacked?.Invoke();
+            GHacked?.Invoke();
         }
         void ActionAbort()
         {
@@ -188,5 +212,10 @@ public class Door : MonoBehaviour, IIdentifiable
     private void SetActiveBuildingLevelPanel(bool value)
     {
         _buildingLevelPanel.DOFade(value ? 0.8f : 0.0f, 0.5f);
+    }
+
+    private void OnSpeedUpTimerButtonClick()
+    {
+        AdManager.Instance.ShowReward(() => OnSpeedUpTimerButtonPressed?.Invoke());
     }
 }

@@ -56,20 +56,23 @@ public class Building : MonoBehaviour, IIdentifiable
 
     private void Start()
     {
-        foreach (var lootable in _lootables)
-            lootable.SetActiveOutline(false);
+        SetActiveOutlines(false);
     }
 
     private void OnEnable()
     {
         _triggerZone.SubscribeOnEnter(OnPlayerEnter);
         _triggerZone.SubscribeOnExit(OnPlayerExit);
+        foreach (var door in _doors)
+            door.SubscribeOnSpeedUpTimerButtonPressed(OnSpeedUpTimerButtonClick);
     }
 
     private void OnDisable()
     {
         _triggerZone.UnsubscribeOnEnter(OnPlayerEnter);
         _triggerZone.UnsubscribeOnExit(OnPlayerExit);
+        foreach (var door in _doors)
+            door.UnsubscribeOnSpeedUpTimerButtonPressed(OnSpeedUpTimerButtonClick);
     }
 
     public SavedData Save()
@@ -127,8 +130,7 @@ public class Building : MonoBehaviour, IIdentifiable
         if (_refreshTimer != null)
             _refreshTimer.StopTimer();
 
-        foreach (var lootable in _lootables)
-            lootable.SetActiveOutline(true);
+        SetActiveOutlines(true);
     }
 
     public void OnPlayerExit(MovementController player)
@@ -149,8 +151,7 @@ public class Building : MonoBehaviour, IIdentifiable
         if (_refreshTimer != null)
             _refreshTimer.StartTimer();
 
-        foreach (var lootable in _lootables)
-            lootable.SetActiveOutline(false);
+        SetActiveOutlines(false);
     }
 
     public void LockDoors(bool value)
@@ -159,7 +160,7 @@ public class Building : MonoBehaviour, IIdentifiable
         {
             door.Lock(value);
             if (value == true)
-                door.Close();
+                door.Close(null);
         }
     }
 
@@ -206,6 +207,8 @@ public class Building : MonoBehaviour, IIdentifiable
 
             if (_level > 1 && !_levelStates[_level - 2].ObjectsWasActived)
                 ApplyLevelChanges(_levelStates[_level - 2]);
+
+            SetActiveOutlines(false);
         }
         _shouldBeRefreshed = false;
         GStatsChanged?.Invoke();
@@ -248,6 +251,22 @@ public class Building : MonoBehaviour, IIdentifiable
             UpdateProgressBar();
             MetricaSender.BuildingUpgrade(gameObject.name, _level);
         }
+    }
+
+    private void OnSpeedUpTimerButtonClick()
+    {
+        _refreshTimer.StopTimer();
+        UpdateTimerText(0);
+        Refresh();
+    }
+
+    private void SetActiveOutlines(bool value)
+    {
+        foreach (var lootable in _lootables)
+            lootable.SetActiveOutline(value);
+
+        foreach (var enemy in _enemies)
+            enemy.SetActiveOutline(value);
     }
 
     private void UpdateProgressBar()

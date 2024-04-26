@@ -23,6 +23,7 @@ public class HumanAI : PathTrajectory
     [SerializeField] private AudioSource _audioSource;
     [SerializeField] private GameObject _ZZZParticle;
     [SerializeField] private Rigidbody _rigidbody;
+    [SerializeField] private Outline _outline;
 
     private MovementController _player;
     private Color _defaultViewColor;
@@ -116,6 +117,11 @@ public class HumanAI : PathTrajectory
         });
     }
 
+    public void SetActiveOutline(bool value)
+    {
+        _outline.enabled = value;
+    }
+
     protected override void GoTo(Vector3 position)
     {
         base.GoTo(position);
@@ -199,6 +205,7 @@ public class HumanAI : PathTrajectory
             (dayPhase == DayCycleType.Night && _activityTime == ActivityPhase.Night))
         {
             _isGoingSleeping = false;
+            _goNextPointAfterStopping = true;
             SetActivePath(true);
             if (_isSleeping)
                 SetSleepState(false, FollowTrajectory);

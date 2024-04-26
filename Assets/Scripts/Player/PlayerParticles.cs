@@ -47,12 +47,12 @@ public class PlayerParticles : MonoBehaviour
     private void OnEnable()
     {
         Lootable.GOnLooted += ActivateConfettiParticle;
-        Door.Hacked += ActivateConfettiParticle;
+        Door.GHacked += ActivateConfettiParticle;
     }
 
     private void OnDisable()
     {
         Lootable.GOnLooted -= ActivateConfettiParticle;
-        Door.Hacked -= ActivateConfettiParticle;
+        Door.GHacked -= ActivateConfettiParticle;
     }
 }
