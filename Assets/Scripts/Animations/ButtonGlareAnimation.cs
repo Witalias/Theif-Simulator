@@ -1,13 +1,21 @@
 using DG.Tweening;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ButtonGlareAnimation : MonoBehaviour
 {
     [SerializeField] private float _duration = 0.5f;
-    [SerializeField] private float _delay = 1.5f;
-    [SerializeField] private RectTransform _button;
+    [SerializeField] private float _delay = 2.0f;
+    [SerializeField] private Button _button;
     [SerializeField] private RectTransform _glare;
+
+    private RectTransform _buttonRect;
+
+    private void Awake()
+    {
+        _buttonRect = _button.GetComponent<RectTransform>();
+    }
 
     private void OnEnable()
     {
@@ -32,7 +40,7 @@ public class ButtonGlareAnimation : MonoBehaviour
     private void Play()
     {
         ResetPosition();
-        _glare.DOAnchorPosX(_button.rect.width + _glare.rect.width, _duration).SetEase(Ease.Linear);
+        _glare.DOAnchorPosX(_buttonRect.rect.width + _glare.rect.width, _duration).SetEase(Ease.Linear);
     }
 
     private IEnumerator ProcessGlare()
@@ -40,7 +48,8 @@ public class ButtonGlareAnimation : MonoBehaviour
         var wait = new WaitForSeconds(_delay);
         while (true)
         {
-            Play();
+            if (_button.interactable)
+                Play();
             yield return wait;
         }
     }

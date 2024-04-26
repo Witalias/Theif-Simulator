@@ -16,6 +16,7 @@ public class Upgrade : MonoBehaviour
     [SerializeField] private TMP_Text _costText;
     [SerializeField] private UIBar _upgradeBar;
     [SerializeField] private Button _buyButton;
+    [SerializeField] private Button _adButton;
 
     public bool IsMaxLevel => _level > _values.Data.Length;
     public int Level => _level;
@@ -24,11 +25,13 @@ public class Upgrade : MonoBehaviour
     public void CheckInteractableBuyButton()
     {
         _buyButton.interactable = !IsMaxLevel && GameData.Instanse.Money >= _values.Data[_level].Cost;
+        _adButton.interactable = !IsMaxLevel;
     }
 
     private void Awake()
     {
         _buyButton.onClick.AddListener(OnBuyButtonPressed);
+        _adButton.onClick.AddListener(OnAdButtonPressed);
     }
 
     public void Initialize(int level)
@@ -46,9 +49,22 @@ public class Upgrade : MonoBehaviour
         if (IsMaxLevel || GameData.Instanse.Money < _values.Data[_level].Cost)
             return;
 
-        AudioManager.Instanse.Play(AudioType.Buy);
         GameData.Instanse.AddMoney(-_values.Data[_level].Cost);
+        Purchase();
+    }
+
+    private void OnAdButtonPressed()
+    {
+        if (IsMaxLevel)
+            return;
+
+        AdManager.Instance.ShowReward(Purchase);
+    }
+
+    private void Purchase()
+    {
         GameData.Instanse.SetUpgradableValue(_type, _values.Data[_level].Value);
+        AudioManager.Instanse.Play(AudioType.Buy);
         _level++;
         Refresh();
         Upgraded?.Invoke();

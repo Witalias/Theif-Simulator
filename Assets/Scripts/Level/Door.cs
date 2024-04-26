@@ -209,9 +209,17 @@ public class Door : MonoBehaviour, IIdentifiable
         AudioManager.Instanse.PlayOneStream(open ? AudioType.DoorOpen : AudioType.DoorClose, _audioSource);
     }
 
+    private Tween _buildingLevelPanelTween;
     private void SetActiveBuildingLevelPanel(bool value)
     {
-        _buildingLevelPanel.DOFade(value ? 0.8f : 0.0f, 0.5f);
+        if (value)
+            _buildingLevelPanel.gameObject.SetActive(true);
+        _buildingLevelPanelTween?.Kill();
+        _buildingLevelPanelTween = _buildingLevelPanel.DOFade(value ? 0.8f : 0.0f, 0.5f).OnComplete(() =>
+        {
+            if (!value)
+                _buildingLevelPanel.gameObject.SetActive(false);
+        });
     }
 
     private void OnSpeedUpTimerButtonClick()

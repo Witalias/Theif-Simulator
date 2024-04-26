@@ -263,7 +263,10 @@ public class Building : MonoBehaviour, IIdentifiable
     private void SetActiveOutlines(bool value)
     {
         foreach (var lootable in _lootables)
+        {
             lootable.SetActiveOutline(value);
+            lootable.SetActiveShineContainer(value);
+        }
 
         foreach (var enemy in _enemies)
             enemy.SetActiveOutline(value);
