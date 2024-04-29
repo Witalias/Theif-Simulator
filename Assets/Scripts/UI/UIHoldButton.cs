@@ -14,6 +14,7 @@ public class UIHoldButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
     [SerializeField] private GameObject _content;
     [SerializeField] private Image _filledImage;
     [SerializeField] private Animation _animation;
+    [SerializeField] private CanvasGroup _canvasGroup;
 
     private Image _button;
     private Action _actionDone;
@@ -103,6 +104,8 @@ public class UIHoldButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
         if (value)
         {
             _filledImage.fillAmount = 0.0f;
+            _canvasGroup.alpha = 0.0f;
+            _canvasGroup.DOFade(1.0f, 0.5f);
             _animation.Play();
         }
         else

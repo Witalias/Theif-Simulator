@@ -5,6 +5,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class UnlockArea : MonoBehaviour, IIdentifiable
 {
@@ -15,13 +16,15 @@ public class UnlockArea : MonoBehaviour, IIdentifiable
     [SerializeField] private TMP_Text _requiredLevelText;
     [SerializeField] private TMP_Text _costText;
     [SerializeField] private GameObject _requiredLevelPanel;
+    [SerializeField] private GameObject _adButtonTrigger;
     [SerializeField] private CinemachineVirtualCamera _virtualCamera;
     [SerializeField] private TriggerZone _triggerZone;
     [SerializeField] private ParticleSystem _purchaseParticle;
+    [SerializeField] private Button _adButton;
     [SerializeField] private UnityEvent _onPurchase;
     [SerializeField] private UnityEvent _onPurchaseExludingSave;
 
-    private int _initialCost;
+    //private int _initialCost;
     private bool _triggered;
     private bool _loaded;
     private bool _isUnlocked;
@@ -36,7 +39,10 @@ public class UnlockArea : MonoBehaviour, IIdentifiable
 
     private void Awake()
     {
-        _initialCost = _cost;
+        //_initialCost = _cost;
+        if (_adButtonTrigger != null) _adButtonTrigger.SetActive(false);
+        _adButton.gameObject.SetActive(false);
+        _adButton.onClick.AddListener(OnAdButtonPressed);
     }
 
     private void OnEnable()
@@ -114,6 +120,7 @@ public class UnlockArea : MonoBehaviour, IIdentifiable
                 yield return wait;
             }
             TaskManager.Instance.ProcessTask(TaskType.TutorialBuyZone, 1);
+            TaskManager.Instance.ProcessTask(TaskType.UnlockArea, 1);
             Purchase();
         }
     }
@@ -123,7 +130,6 @@ public class UnlockArea : MonoBehaviour, IIdentifiable
         _onPurchase?.Invoke();
         GCostChanged?.Invoke();
         TaskManager.Instance.AddAvailableResources(_newAvailableResources);
-        TaskManager.Instance.ProcessTask(TaskType.UnlockArea, 1);
         Hide();
         if (!loaded)
         {
@@ -164,11 +170,21 @@ public class UnlockArea : MonoBehaviour, IIdentifiable
             _isUnlocked = true;
             _requiredLevelPanel.SetActive(false);
             _costText.gameObject.SetActive(true);
+            if (_adButtonTrigger != null) _adButtonTrigger.SetActive(true);
 
             if (_loaded)
                 GMoveCamera?.Invoke(_virtualCamera);
-            //ShowArrow();
         }
+    }
+
+    private void OnAdButtonPressed()
+    {
+        AdManager.Instance.ShowReward(() =>
+        {
+            TaskManager.Instance.ProcessTask(TaskType.UnlockArea, 1);
+            _cost = 0;
+            Purchase();
+        });
     }
 
     private void SetCostText(int cost) => _costText.text = $"{cost} <sprite=0>";

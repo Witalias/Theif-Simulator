@@ -34,9 +34,8 @@ public class Door : MonoBehaviour, IIdentifiable
     [SerializeField] private Button _speedUpTimerButton;
     [SerializeField] private UIBar _progressBar;
     [SerializeField] private GameObject _barIcon;
-    [SerializeField] private CanvasGroup _buildingLevelPanel;
+    [SerializeField] private ShowHideUIOnTrigger _buildingPanelSwitcher;
     [SerializeField] private TriggerZone _doorTriggerZone;
-    [SerializeField] private TriggerZone _infoTriggerZone;
 
     private event Action OnSpeedUpTimerButtonPressed;
     private readonly SavedData _savedData = new();
@@ -56,22 +55,17 @@ public class Door : MonoBehaviour, IIdentifiable
     {
         _doorTriggerZone.SubscribeOnStay(OnPlayerStay);
         _doorTriggerZone.SubscribeOnExit(Close);
-        _infoTriggerZone.SubscribeOnEnter(ShowBuildingInfo);
-        _infoTriggerZone.SubscribeOnExit(HideBuildingInfo);
     }
 
     private void OnDisable()
     {
         _doorTriggerZone.UnsubscribeOnStay(OnPlayerStay);
         _doorTriggerZone.UnsubscribeOnExit(Close);
-        _infoTriggerZone.UnsubscribeOnEnter(ShowBuildingInfo);
-        _infoTriggerZone.UnsubscribeOnExit(HideBuildingInfo);
     }
 
     private void Start()
     {
         _animator.SetBool(ANIMATOR_BACK_SIDE_BOOLEAN, _openBackSide);
-        _buildingLevelPanel.alpha = 0.0f;
 
         if (!_lockable)
         {
@@ -106,7 +100,7 @@ public class Door : MonoBehaviour, IIdentifiable
             if (!_isHacking && !player.IsRunning && !player.Noticed)
             {
                 Hack(player);
-                SetActiveBuildingLevelPanel(false);
+                _buildingPanelSwitcher.Hide(null);
             }
             _hackingArea.SetActive(!_isHacking);
             return;
@@ -128,16 +122,6 @@ public class Door : MonoBehaviour, IIdentifiable
             return;
 
         SetState(true);
-    }
-
-    public void ShowBuildingInfo(MovementController _)
-    {
-        SetActiveBuildingLevelPanel(true);
-    }
-
-    public void HideBuildingInfo(MovementController _)
-    {
-        SetActiveBuildingLevelPanel(false);
     }
 
     public void Lock(bool value)
@@ -167,7 +151,7 @@ public class Door : MonoBehaviour, IIdentifiable
 
     public void SetProgressBarValue(int value, int maxValue, string text = null)
     {
-        if (!_buildingLevelPanel.gameObject.activeInHierarchy)
+        if (!_buildingPanelSwitcher.gameObject.activeInHierarchy)
             return;
 
         _progressBar.SetValue(value, maxValue);
@@ -207,19 +191,6 @@ public class Door : MonoBehaviour, IIdentifiable
         _collider.enabled = !open;
         _animator.SetBool(ANIMATOR_OPEN_BOOLEAN, open);
         AudioManager.Instanse.PlayOneStream(open ? AudioType.DoorOpen : AudioType.DoorClose, _audioSource);
-    }
-
-    private Tween _buildingLevelPanelTween;
-    private void SetActiveBuildingLevelPanel(bool value)
-    {
-        if (value)
-            _buildingLevelPanel.gameObject.SetActive(true);
-        _buildingLevelPanelTween?.Kill();
-        _buildingLevelPanelTween = _buildingLevelPanel.DOFade(value ? 0.8f : 0.0f, 0.5f).OnComplete(() =>
-        {
-            if (!value)
-                _buildingLevelPanel.gameObject.SetActive(false);
-        });
     }
 
     private void OnSpeedUpTimerButtonClick()

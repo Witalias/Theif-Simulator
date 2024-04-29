@@ -8,7 +8,7 @@ using YG;
 public class UIHackingAction : MonoBehaviour
 {
     private const string ANIMATION_TAP = "Pulsate";
-    private const string ANIMATION_HOLD = "Slow Pulsate";
+    private const string ANIMATION_HOLD = "Jump";
 
     [SerializeField] private GameObject _content;
     [SerializeField] private TMP_Text _actionText;
@@ -47,7 +47,8 @@ public class UIHackingAction : MonoBehaviour
     {
         _titleText.text = Translation.GetTheftName();
         _actionText.text = $"{Translation.GetHoldName()}!";
-        _animation.Play(ANIMATION_HOLD);
+        _animation.Stop();
+        //_animation.Play(ANIMATION_HOLD);
         SetActive(active);
     }
 

@@ -435,9 +435,8 @@ MonoBehaviour:
   _speedUpTimerButton: {fileID: 8147369733623852992}
   _progressBar: {fileID: 3019462004031250428}
   _barIcon: {fileID: 5959729181547297670}
-  _buildingLevelPanel: {fileID: 4242669926880905384}
+  _buildingPanelSwitcher: {fileID: 8564135501061152013}
   _doorTriggerZone: {fileID: 4455968579556474707}
-  _infoTriggerZone: {fileID: 5177955453901310821}
 --- !u!1 &2209737749567170830
 GameObject:
   m_ObjectHideFlags: 0
@@ -971,6 +970,7 @@ GameObject:
   - component: {fileID: 7568999946554200803}
   - component: {fileID: 6735963233283725961}
   - component: {fileID: 5177955453901310821}
+  - component: {fileID: 8564135501061152013}
   m_Layer: 7
   m_Name: Building Info Trigger
   m_TagString: Untagged
@@ -1035,6 +1035,20 @@ MonoBehaviour:
   OnPlayerStay:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8564135501061152013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4018030749068900782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d814116a782f17f438bcf96c2e787843, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 4242669926880905384}
+  _triggerZone: {fileID: 5177955453901310821}
 --- !u!1 &4866179497403554097
 GameObject:
   m_ObjectHideFlags: 0
