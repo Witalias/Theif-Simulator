@@ -2050,11 +2050,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7915020993600838166, guid: b7f31eca02599a6479d71a99922257fd, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.000000005252625
+      value: 0.000000005252625
       objectReference: {fileID: 0}
     - target: {fileID: 7915020993600838166, guid: b7f31eca02599a6479d71a99922257fd, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.000000016385037
+      value: -0.000000016385037
       objectReference: {fileID: 0}
     - target: {fileID: 8402314274216364297, guid: b7f31eca02599a6479d71a99922257fd, type: 3}
       propertyPath: m_Pivot.x
@@ -6965,7 +6965,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 182257244}
-  m_LocalRotation: {x: 0.43935144, y: -0.000000015456758, z: 0.000000007559648, w: 0.8983153}
+  m_LocalRotation: {x: 0.43935144, y: -0.00000001545676, z: 0.000000007559649, w: 0.8983153}
   m_LocalPosition: {x: 134.25, y: 45, z: 93.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -12075,6 +12075,10 @@ PrefabInstance:
     - target: {fileID: 7986348673636993258, guid: 85684cae223578e4f88a384c7497ca51, type: 3}
       propertyPath: m_Name
       value: Garbage_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 7986348673636993258, guid: 85684cae223578e4f88a384c7497ca51, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7986348673637029066, guid: 85684cae223578e4f88a384c7497ca51, type: 3}
       propertyPath: m_RootOrder
@@ -17823,6 +17827,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Garbages 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1333031340215256400, guid: e0e71819080953b4ba8f04aa52f7738f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2623558620503594966, guid: e0e71819080953b4ba8f04aa52f7738f, type: 3}
       propertyPath: m_RootOrder
       value: -1
@@ -17932,6 +17940,10 @@ PrefabInstance:
     - target: {fileID: 4418313450793369179, guid: a838adca237b0cb4696a4c5338120b7d, type: 3}
       propertyPath: m_Name
       value: Garbage_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 4418313450793369179, guid: a838adca237b0cb4696a4c5338120b7d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24067,11 +24079,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 193297773776257205, guid: a75c1efc27af7f6419b659d91137fc5d, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.000000015456758
+      value: -0.00000001545676
       objectReference: {fileID: 0}
     - target: {fileID: 193297773776257205, guid: a75c1efc27af7f6419b659d91137fc5d, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.000000007559648
+      value: 0.000000007559649
       objectReference: {fileID: 0}
     - target: {fileID: 1185106843486542692, guid: a75c1efc27af7f6419b659d91137fc5d, type: 3}
       propertyPath: _joystick
@@ -40074,11 +40086,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7915020993600838166, guid: b7f31eca02599a6479d71a99922257fd, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.0000000052526232
+      value: 0.000000005252626
       objectReference: {fileID: 0}
     - target: {fileID: 7915020993600838166, guid: b7f31eca02599a6479d71a99922257fd, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.00000001638503
+      value: -0.000000016385044
       objectReference: {fileID: 0}
     - target: {fileID: 8402314274216364297, guid: b7f31eca02599a6479d71a99922257fd, type: 3}
       propertyPath: m_Pivot.x
@@ -53177,11 +53189,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7915020993600838166, guid: b7f31eca02599a6479d71a99922257fd, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.000000005252626
+      value: 0.0000000052526232
       objectReference: {fileID: 0}
     - target: {fileID: 7915020993600838166, guid: b7f31eca02599a6479d71a99922257fd, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.000000016385044
+      value: -0.00000001638503
       objectReference: {fileID: 0}
     - target: {fileID: 8402314274216364297, guid: b7f31eca02599a6479d71a99922257fd, type: 3}
       propertyPath: m_Pivot.x
@@ -66006,6 +66018,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1493779970}
     - target: {fileID: 8280207394263037430, guid: 47ec83e1394293240a0794996966ad41, type: 3}
+      propertyPath: _language
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8280207394263037430, guid: 47ec83e1394293240a0794996966ad41, type: 3}
       propertyPath: _resourcesPanel
       value: 
       objectReference: {fileID: 1493779972}
@@ -66013,6 +66029,10 @@ PrefabInstance:
       propertyPath: _prisonSpawnPoint
       value: 
       objectReference: {fileID: 320496491}
+    - target: {fileID: 8280207394263037430, guid: 47ec83e1394293240a0794996966ad41, type: 3}
+      propertyPath: _loadLanguageFromYG
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8280207394263037430, guid: 47ec83e1394293240a0794996966ad41, type: 3}
       propertyPath: _initialPlayerSpawnPoint
       value: 

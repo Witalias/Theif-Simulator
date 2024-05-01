@@ -59,7 +59,7 @@ public static class Translation
         {
             [BoosterType.DoubleMovementSpeed] = "Скорость движения x2",
             [BoosterType.DoubleItemPrices] = "Цена предметов x2",
-            [BoosterType.InfinityCapacity] = "Бездонный рюкзак",
+            [BoosterType.InfinityCapacity] = "Бесконечный рюкзак",
             [BoosterType.DoubleActionSpeed] = "Скорость действий x2",
         }
     };

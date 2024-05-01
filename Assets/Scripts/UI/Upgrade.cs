@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using YG;
 
 public class Upgrade : MonoBehaviour
 {
@@ -18,14 +19,14 @@ public class Upgrade : MonoBehaviour
     [SerializeField] private Button _buyButton;
     [SerializeField] private Button _adButton;
 
-    public bool IsMaxLevel => _level > _values.Data.Length;
+    public bool IsMaxLevel => _level >= _values.Data.Length;
     public int Level => _level;
     public UpgradeType Type => _type;
 
     public void CheckInteractableBuyButton()
     {
         _buyButton.interactable = !IsMaxLevel && GameData.Instanse.Money >= _values.Data[_level].Cost;
-        _adButton.interactable = !IsMaxLevel;
+        _adButton.interactable = !IsMaxLevel && YandexGame.savesData.TutorialDone;
     }
 
     private void Awake()
@@ -78,7 +79,7 @@ public class Upgrade : MonoBehaviour
         var upgradeValue =  IsMaxLevel ? _values.Data[_level - 1].Value : _values.Data[_level].Value;
         SetIncreaseToText((float)Math.Round(upgradeValue, 2));
         SetCostText(IsMaxLevel ? Translation.GetMaximumName() : _values.Data[_level].Cost.ToString());
-        SetBarValue(_level - 1, _values.Data.Length);
+        SetBarValue(_level - 1, _values.Data.Length - 1);
     }
 
     private void SetIncreaseToText(float value)
