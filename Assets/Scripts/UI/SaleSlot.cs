@@ -8,12 +8,14 @@ public class SaleSlot : MonoBehaviour
     [SerializeField] private TMP_Text _titleText;
     [SerializeField] private TMP_Text _countText;
     [SerializeField] private TMP_Text _rewardText;
+    [SerializeField] private TMP_Text _oldRewardText;
+    [SerializeField] private GameObject _oldRewardContainer;
     [SerializeField] private Image _icon;
     [SerializeField] private Button _sellButton;
 
     private bool _initialized;
     private ResourceType _type;
-    private int _reward;
+    private int _totalReward;
 
     private int Count => GameData.Instanse.Backpack.GetResourceCount(_type);
 
@@ -33,10 +35,14 @@ public class SaleSlot : MonoBehaviour
 
         _countText.text = Count.ToString();
 
-        _reward = Count * GameData.Instanse.GetResourcePrice(_type);
-        _rewardText.text = $"{Translation.GetRewardName()}: <color=#{ColorUtility.ToHtmlStringRGB(_rewardColor)}>{_reward}</color> <sprite index=0>";
+        var totalPrice = GameData.Instanse.GetResourceTotalPrice(_type, out var basePrice);
+        var baseReward = Count * basePrice;
+        _totalReward = Count * totalPrice;
+        _oldRewardContainer.SetActive(baseReward < _totalReward);
+        _oldRewardText.text = baseReward.ToString();
+        _rewardText.text = $"{Translation.GetRewardName()}: <color=#{ColorUtility.ToHtmlStringRGB(_rewardColor)}>{_totalReward}</color> <sprite index=0>";
 
-        _sellButton.interactable = _reward > 0;
+        _sellButton.interactable = _totalReward > 0;
     }
 
     private void Sell()
@@ -49,7 +55,7 @@ public class SaleSlot : MonoBehaviour
         TaskManager.Instance.ProcessTask(TaskType.SellCertainItems, _type, GameData.Instanse.Backpack.GetResourceCount(_type));
         GameData.Instanse.Backpack.ClearResource(_type);
         GameData.Instanse.AddSoldItemsCount(Count);
-        GameData.Instanse.AddMoney(_reward);
+        GameData.Instanse.AddMoney(_totalReward);
         AudioManager.Instanse.Play(AudioType.GetMoney);
         Refresh();
     }

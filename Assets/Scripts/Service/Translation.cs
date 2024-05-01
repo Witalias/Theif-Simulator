@@ -46,6 +46,42 @@ public static class Translation
         }
     };
 
+    private readonly static Dictionary<Language, Dictionary<BoosterType, string>> _boosterNames = new()
+    {
+        [Language.English] = new Dictionary<BoosterType, string>
+        {
+            [BoosterType.DoubleMovementSpeed] = "Movement speed x2",
+            [BoosterType.DoubleItemPrices] = "Item price x2",
+            [BoosterType.InfinityCapacity] = "Unlimited backpack",
+            [BoosterType.DoubleActionSpeed] = "Action speed x2",
+        },
+        [Language.Russian] = new Dictionary<BoosterType, string>
+        {
+            [BoosterType.DoubleMovementSpeed] = "Скорость движения x2",
+            [BoosterType.DoubleItemPrices] = "Цена предметов x2",
+            [BoosterType.InfinityCapacity] = "Бездонный рюкзак",
+            [BoosterType.DoubleActionSpeed] = "Скорость действий x2",
+        }
+    };
+
+    private readonly static Dictionary<Language, Dictionary<BoosterType, string>> _boosterDescriptions = new()
+    {
+        [Language.English] = new Dictionary<BoosterType, string>
+        {
+            [BoosterType.DoubleMovementSpeed] = "Increase your movement speed by 2 times!",
+            [BoosterType.DoubleItemPrices] = "All items are sold for 2 times more expensive!",
+            [BoosterType.InfinityCapacity] = "Carry items without limits!",
+            [BoosterType.DoubleActionSpeed] = "Increase your hacking and stealing speed by 2 times!",
+        },
+        [Language.Russian] = new Dictionary<BoosterType, string>
+        {
+            [BoosterType.DoubleMovementSpeed] = "Увеличь свою скорость движения в 2 раза!",
+            [BoosterType.DoubleItemPrices] = "Все предметы продаются в 2 раза дороже!",
+            [BoosterType.InfinityCapacity] = "Переноси предметы без ограничений!",
+            [BoosterType.DoubleActionSpeed] = "Увеличь скорость взлома и воровства в 2 раза!",
+        }
+    };
+
     private readonly static Dictionary<Language, string> _maximumName = new()
     {
         [Language.English] = "MAX",
@@ -200,4 +236,8 @@ public static class Translation
     public static string GetSecretName() => _secretName[GameData.Instanse.Language];
 
     public static string GetUpgradeName(UpgradeType type) => _upgradeNames[GameData.Instanse.Language][type];
+
+    public static string GetBoosterName(BoosterType type) => _boosterNames[GameData.Instanse.Language][type];
+
+    public static string GetBoosterDescription(BoosterType type) => _boosterDescriptions[GameData.Instanse.Language][type];
 }

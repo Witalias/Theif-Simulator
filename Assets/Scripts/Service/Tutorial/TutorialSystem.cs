@@ -42,6 +42,7 @@ public class TutorialSystem : MonoBehaviour
     private readonly List<Transform> _arrows = new();
 
     public static event Action<TutorialPopupContentType> GShowTutorialPopup;
+    public static event Action TutorialCompleted;
 
     private void Start()
     {
@@ -232,6 +233,7 @@ public class TutorialSystem : MonoBehaviour
         _upgradePanelButton.interactable = true;
         DayCycle.Instance.RunPhase(DayCycleType.Day);
         CameraChanger.Instance.TemporarilySwitchCamera(_nextHouseCamera, _switchingCameraDelay);
+        TutorialCompleted?.Invoke();
         DOVirtual.DelayedCall(_startingTaskDelay, () =>
         {
             TaskManager.Instance.StartTask(TaskType.HackHouse, 1, 20);

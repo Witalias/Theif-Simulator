@@ -10,6 +10,8 @@ public class BackpackController
 
     private Dictionary<ResourceType, int> _resources = new();
     private ResourcesPanel _resourcesPanel;
+    private bool _isInfinity;
+    private int _capacityBuffer;
 
     public int Capacity { get; private set; }
     public int Fullness { get; private set; }
@@ -46,10 +48,21 @@ public class BackpackController
 
     public void AddFullness(int value) => Fullness = Mathf.Clamp(Fullness + value, 0, Capacity);
 
+    public void SetInfinity(bool value)
+    {
+        _isInfinity = value;
+        Capacity = value ? 999 : _capacityBuffer;
+        UpdateCapacity();
+    }
+
     public void SetCapacity(int value)
     {
-        Capacity = value;
-        UpdateCapacity();
+        _capacityBuffer = value;
+        if (!_isInfinity)
+        {
+            Capacity = value;
+            UpdateCapacity();
+        }
     }
 
     public void AddResource(ResourceType type, int value)

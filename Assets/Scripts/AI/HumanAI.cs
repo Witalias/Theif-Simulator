@@ -165,7 +165,8 @@ public class HumanAI : PathTrajectory
 
     private void TryDetect()
     {
-        if (!_fieldOfView.CanSeePlayer || _worried || !_player.InBuilding || _player.Hided)
+        if (!_fieldOfView.CanSeePlayer || _worried || 
+            !_player.EqualToCurrentBuilding(_building) || _player.Hided)
             return;
 
         Detect();

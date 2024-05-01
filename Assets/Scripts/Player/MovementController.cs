@@ -132,6 +132,8 @@ public class MovementController : MonoBehaviour
             SetNotice(false);
     }
 
+    public bool EqualToCurrentBuilding(Building building) => building == _currentBuilding;
+
     public void SubscribeOnMove(Action<bool> action) => OnMove += action;
 
     public void UnsubscribeOnMove(Action<bool> action) => OnMove -= action;

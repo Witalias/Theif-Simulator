@@ -40,9 +40,9 @@ public class OpenClosePopup : MonoBehaviour
         HumanAI.GPlayerIsNoticed -= Close;
     }
 
-    public void SubscribeOnOpend(Action action) => OnOpen += action;
+    public void SubscribeOnOpened(Action action) => OnOpen += action;
 
-    public void UnsubscribeOnOpend(Action action) => OnOpen -= action;
+    public void UnsubscribeOnOpened(Action action) => OnOpen -= action;
 
     public void SubscribeOnClosed(Action action) => OnClosed += action;
 
@@ -66,7 +66,7 @@ public class OpenClosePopup : MonoBehaviour
         GOpenedLate?.Invoke(true);
     }
 
-    private void Close()
+    public void Close()
     {
         if (!_opened)
             return;

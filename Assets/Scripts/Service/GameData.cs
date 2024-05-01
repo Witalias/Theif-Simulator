@@ -9,6 +9,7 @@ public class GameData : MonoBehaviour
     public static GameData Instanse { get; private set; } = null;
 
     [SerializeField] private ResourceInfo[] _resourceData;
+    [SerializeField] private BoosterData[] _boosterData;
 
     [Header("Language")]
     [SerializeField] private bool _loadLanguageFromYG;
@@ -21,6 +22,8 @@ public class GameData : MonoBehaviour
     [SerializeField] private int _theftValuableXPReward;
     [SerializeField, Tooltip("Ќасколько больше скорость персонажа от базовой внутри зданий")]
     private float _playerMovingSpeedIndoorDelta = -10.0f;
+    [SerializeField] private float _boosterShowingDelay = 30.0f;
+    [SerializeField] private float _boosterHidingDelay = 30.0f;
     [SerializeField] private int[] _xpRequirenments;
 
     [Header("Leaderboard")]
@@ -35,10 +38,14 @@ public class GameData : MonoBehaviour
     [SerializeField] private XPBar _xpBar;
 
     private Dictionary<ResourceType, ResourceInfo> _resources;
+    private Dictionary<BoosterType, BoosterData> _boosters;
     private float _playerMovingSpeedBase;
     private float _tapBonusTimePercents;
     private float _fillSpeedForHoldButton;
     private int _soldItemsCount;
+    private float _playerMovingSpeedMultiplier = 1.0f;
+    private float _priceMultiplier = 1.0f;
+    private float _actionSpeedMultiplier = 1.0f;
 
     public Language Language { get => _language; set => _language = value; }
     public BackpackController Backpack { get; private set; }
@@ -53,10 +60,15 @@ public class GameData : MonoBehaviour
     public Transform PrisonSpawnPoint => _prisonSpawnPoint;
     public Transform InitialPlayerSpawnPoint => _initialPlayerSpawnPoint;
     public string LeaderboardName => _leaderboardName;
-    public float PlayerMovingSpeedBase => _playerMovingSpeedBase;
-    public float PlayerMovingSpeedIndoor => _playerMovingSpeedBase + _playerMovingSpeedIndoorDelta;
-    public float TapBonusTimePercents => _tapBonusTimePercents;
-    public float FillSpeedForHoldButton => _fillSpeedForHoldButton;
+    public float PlayerMovingSpeedBase => _playerMovingSpeedBase * _playerMovingSpeedMultiplier;
+    public float PlayerMovingSpeedIndoor => PlayerMovingSpeedBase + _playerMovingSpeedIndoorDelta;
+    public float TapBonusTimePercents => _tapBonusTimePercents * _actionSpeedMultiplier;
+    public float FillSpeedForHoldButton => _fillSpeedForHoldButton * _actionSpeedMultiplier;
+    public float BoosterShowingDelay => _boosterShowingDelay;
+    public float BoosterHidingDelay => _boosterHidingDelay;
+    public float PlayerMovingSpeedMultiplier { set => _playerMovingSpeedMultiplier = value; }
+    public float PriceMultiplier { set => _priceMultiplier = value; }
+    public float ActionSpeedMultiplier { set => _actionSpeedMultiplier = value; }
 
     private void Awake()
     {
@@ -68,6 +80,7 @@ public class GameData : MonoBehaviour
         YandexGame.SaveProgress();
 
         _resources = _resourceData.ToDictionary(resource => resource.Type);
+        _boosters = _boosterData.ToDictionary(booster => booster.Type);
         Backpack = new(_resourcesPanel);
         PlayerLevel = new(_xpBar);
 
@@ -95,7 +108,13 @@ public class GameData : MonoBehaviour
 
     public AudioType GetResourceSound(ResourceType type) => _resources[type].Sound;
 
-    public int GetResourcePrice(ResourceType type) => _resources[type].Price;
+    public int GetResourceTotalPrice(ResourceType type, out int basePrice)
+    {
+        basePrice = _resources[type].Price;
+        return (int)(basePrice * _priceMultiplier);
+    }
+
+    public BoosterData GetBoosterData(BoosterType type) => _boosters[type]; 
 
     /// <returns>≈сли требовани€ дл€ переданного уровн€ нет, вернЄт -1.</returns>
     public int GetXPRequirenment(int level)
