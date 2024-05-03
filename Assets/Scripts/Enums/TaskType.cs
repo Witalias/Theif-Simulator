@@ -10,12 +10,12 @@ public enum TaskType
     EarnXP,
     UnlockArea,
     RobContainers,
-    EnterTheGame,
-    CompleteTasks,
-    ViewAds,
     TutorialCrackDoors,
     TutorialRobHouse,
     TutorialSellItems,
     TutorialBuyUpgrade,
-    TutorialBuyZone
+    TutorialBuyZone,
+    EnterTheGame,
+    CompleteTasks,
+    ViewAds,
 }

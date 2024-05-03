@@ -31,13 +31,9 @@ public class Upgrade : MonoBehaviour
 
     public void CheckInteractableButtons(out bool buyButtonWasNonInteractable)
     {
-        buyButtonWasNonInteractable = false;
-        if (!_buyButton.interactable)
-        {
-            var previous = _buyButton.interactable;
-            CheckInteractableButtons();
-            buyButtonWasNonInteractable = _buyButton.interactable != previous;
-        }
+        var previous = _buyButton.interactable;
+        CheckInteractableButtons();
+        buyButtonWasNonInteractable = previous == false && _buyButton.interactable == true;
     }
 
     private void Awake()
