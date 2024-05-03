@@ -25,7 +25,7 @@ public class UpgradesPanel : MonoBehaviour
 
     private void OnEnable()
     {
-        //_popup.SubscribeOnOpened(UpdateInteractableBuyButtons);
+        _popup.SubscribeOnOpened(UpdateInteractableBuyButtons);
         Upgrade.GUpgraded += OnUpgrade;
         GameData.GOnMoneyChanged += UpdateInteractableBuyButtons;
     }
@@ -33,7 +33,7 @@ public class UpgradesPanel : MonoBehaviour
     private void OnDisable()
     {
         Upgrade.GUpgraded -= OnUpgrade;
-        //_popup.UnsubscribeOnOpened(UpdateInteractableBuyButtons);
+        _popup.UnsubscribeOnOpened(UpdateInteractableBuyButtons);
         GameData.GOnMoneyChanged -= UpdateInteractableBuyButtons;
     }
 
