@@ -39,5 +39,7 @@ public class AdManager : MonoBehaviour
     {
         _currentRewardAction?.Invoke();
         _currentRewardAction = null;
+        if (TaskManager.Instance != null)
+            TaskManager.Instance.ProcessTask(TaskType.ViewAds, 1);
     }
 }

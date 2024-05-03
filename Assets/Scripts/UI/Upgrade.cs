@@ -6,7 +6,7 @@ using YG;
 
 public class Upgrade : MonoBehaviour
 {
-    public static event Action Upgraded;
+    public static event Action GUpgraded;
 
     [SerializeField] private UpgradeType _type;
     [SerializeField] private UpgradeValues _values;
@@ -23,10 +23,21 @@ public class Upgrade : MonoBehaviour
     public int Level => _level;
     public UpgradeType Type => _type;
 
-    public void CheckInteractableBuyButton()
+    public void CheckInteractableButtons()
     {
         _buyButton.interactable = !IsMaxLevel && GameData.Instanse.Money >= _values.Data[_level].Cost;
         _adButton.interactable = !IsMaxLevel && YandexGame.savesData.TutorialDone;
+    }
+
+    public void CheckInteractableButtons(out bool buyButtonWasNonInteractable)
+    {
+        buyButtonWasNonInteractable = false;
+        if (!_buyButton.interactable)
+        {
+            var previous = _buyButton.interactable;
+            CheckInteractableButtons();
+            buyButtonWasNonInteractable = _buyButton.interactable != previous;
+        }
     }
 
     private void Awake()
@@ -42,7 +53,7 @@ public class Upgrade : MonoBehaviour
         GameData.Instanse.SetUpgradableValue(_type, _values.Data[_level - 1].Value);
 
         Refresh();
-        CheckInteractableBuyButton();
+        CheckInteractableButtons();
     }
 
     private void OnBuyButtonPressed()
@@ -68,7 +79,7 @@ public class Upgrade : MonoBehaviour
         AudioManager.Instanse.Play(AudioType.Buy);
         _level++;
         Refresh();
-        Upgraded?.Invoke();
+        GUpgraded?.Invoke();
         MetricaSender.PlayerUpgrade(_type, _level);
         TaskManager.Instance.ProcessTask(TaskType.BuyUpgrade, 1);
         TaskManager.Instance.ProcessTask(TaskType.TutorialBuyUpgrade, 1);

@@ -14,6 +14,7 @@ public class TutorialSystem : MonoBehaviour
     [SerializeField] private GameObject _arrow2d;
     [SerializeField] private MovementController _player;
     [SerializeField] private GameObject _controls;
+    [SerializeField] private OpenClosePopup _upgradePopup;
 
     [Header("Arrow points")]
     [SerializeField] private Transform _crackDoorArrowPoint;
@@ -176,7 +177,7 @@ public class TutorialSystem : MonoBehaviour
     {
         TaskManager.Instance.StartTask(TaskType.TutorialBuyUpgrade, 1, -1);
         TaskManager.GTaskCompleted += OnBoughtUpgrade;
-        UpgradesPopupButton.Clicked += OnOpenedUpgradesPopup;
+        _upgradePopup.SubscribeOnOpened(OnOpenedUpgradesPopup);
         _arrow2d.SetActive(true);
         _arrow2d.transform.position = _upgradePanelButton.transform.position;
         _upgradePanelButton.interactable = true;
@@ -185,7 +186,7 @@ public class TutorialSystem : MonoBehaviour
 
     private void OnOpenedUpgradesPopup()
     {
-        UpgradesPopupButton.Clicked -= OnOpenedUpgradesPopup;
+        _upgradePopup.UnsubscribeOnOpened(OnOpenedUpgradesPopup);
         _closeUpgradePanelButton.interactable = false;
         DOVirtual.DelayedCall(0.25f, () => _arrow2d.transform.position = _buyUpgradeButton.position);
     }

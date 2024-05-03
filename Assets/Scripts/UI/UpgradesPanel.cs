@@ -25,16 +25,16 @@ public class UpgradesPanel : MonoBehaviour
 
     private void OnEnable()
     {
-        UpgradesPopupButton.Clicked += _popup.Open;
-        UpgradesPopupButton.Clicked += UpdateInteractableBuyButtons;
-        Upgrade.Upgraded += OnUpgrade;
+        //_popup.SubscribeOnOpened(UpdateInteractableBuyButtons);
+        Upgrade.GUpgraded += OnUpgrade;
+        GameData.GOnMoneyChanged += UpdateInteractableBuyButtons;
     }
 
     private void OnDisable()
     {
-        UpgradesPopupButton.Clicked -= _popup.Open;
-        UpgradesPopupButton.Clicked -= UpdateInteractableBuyButtons;
-        Upgrade.Upgraded -= OnUpgrade;
+        Upgrade.GUpgraded -= OnUpgrade;
+        //_popup.UnsubscribeOnOpened(UpdateInteractableBuyButtons);
+        GameData.GOnMoneyChanged -= UpdateInteractableBuyButtons;
     }
 
     private void OnUpgrade()
@@ -71,6 +71,10 @@ public class UpgradesPanel : MonoBehaviour
     private void UpdateInteractableBuyButtons()
     {
         foreach (var upgrade in _upgradeSlots)
-            upgrade.CheckInteractableBuyButton();
+        {
+            upgrade.CheckInteractableButtons(out var buyButtonWasNonInteractable);
+            if (buyButtonWasNonInteractable)
+                _popup.PayAttention();
+        }
     }
 }

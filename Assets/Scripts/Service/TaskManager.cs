@@ -11,6 +11,7 @@ public class TaskManager : MonoBehaviour
 
     [SerializeField] private TaskData[] _taskData;
     [SerializeField] private TaskPanel _taskPanel;
+    [SerializeField] private DailyMissionsManager _dailyMissionsManager;
 
     private TaskType _currentTask;
     private ResourceType _requiredResource;
@@ -50,6 +51,7 @@ public class TaskManager : MonoBehaviour
     private void Start()
     {
         Load();
+        _dailyMissionsManager.Initialize(_availableResources);
     }
 
     /// <summary>
@@ -90,8 +92,9 @@ public class TaskManager : MonoBehaviour
         }
         UpdateProgressBar();
 
+        var description = Translation.GetTaskDecription(type, requiredCount, requiredResource);
         if (_taskPanel != null)
-            _taskPanel.Show(taskIcon, GetTaskDescription(), rewardMoney, rewardXP, UpdateProgressBar);
+            _taskPanel.Show(taskIcon, description, rewardMoney, rewardXP, UpdateProgressBar);
 
         _taskIsActive = true;
         Save();
@@ -118,6 +121,7 @@ public class TaskManager : MonoBehaviour
 
     public void RemoveAvailableTask(TaskType task)
     {
+        _dailyMissionsManager.RemoveAvailableTask(task);
         if (_availableTasks.Contains(task))
             _availableTasks.Remove(task);
     }
@@ -125,10 +129,12 @@ public class TaskManager : MonoBehaviour
     public void AddAvailableResources(params ResourceType[] types)
     {
         _availableResources.AddRange(types);
+        _dailyMissionsManager.AvailableResources = _availableResources;
     }
 
     public void ProcessTask(TaskType incomeTask, ResourceType incomeResource, int count)
     {
+        _dailyMissionsManager.ProcessTask(incomeTask, incomeResource, count);
         if (!_taskIsActive || incomeTask != _currentTask || incomeResource != _requiredResource)
             return;
 
@@ -137,6 +143,7 @@ public class TaskManager : MonoBehaviour
 
     public void ProcessTask(TaskType incomeTask, int count)
     {
+        _dailyMissionsManager.ProcessTask(incomeTask, count);
         if (!_taskIsActive || incomeTask != _currentTask)
             return;
 
@@ -168,58 +175,13 @@ public class TaskManager : MonoBehaviour
         AudioManager.Instanse.Play(AudioType.TaskCompleted);
         _taskPanel.ActiveConfetti();
         _taskIsActive = false;
+        _dailyMissionsManager.ProcessTask(TaskType.CompleteTasks, 1);
         if (YandexGame.savesData.TutorialDone)
             DOVirtual.DelayedCall(2.0f, StartRandomTask);
     }
 
     private int GetMultiplierValue(int defaultValue, float multiplier) =>
         defaultValue + (int)Mathf.Floor(multiplier * (GameData.Instanse.PlayerLevel.Level - 1));
-
-    private string GetTaskDescription()
-    {
-        return GameData.Instanse.Language switch
-        {
-            Language.English => _currentTask switch
-            {
-                TaskType.SellItems => $"Sell {_requiredCount} items",
-                TaskType.SellCertainItems => $"Sell {_requiredCount} {Translation.GetResourceName(_requiredResource, true).ToLower()}",
-                TaskType.TheftItems => $"Theft {_requiredCount} items",
-                TaskType.TheftCertainItems => $"Theft {_requiredCount} {Translation.GetResourceName(_requiredResource, true).ToLower()}",
-                TaskType.EarnMoney => $"Earn {_requiredCount} money",
-                TaskType.BuyUpgrade => $"Buy {_requiredCount} upgrade",
-                TaskType.HackHouse => $"Hack {_requiredCount} buildings",
-                TaskType.EarnXP => $"Earn {_requiredCount} experience",
-                TaskType.RobContainers => $"Rob {_requiredCount} containers",
-                TaskType.UnlockArea => $"Unlock new area",
-                TaskType.TutorialCrackDoors => $"Crack the door",
-                TaskType.TutorialRobHouse => $"Rob the house",
-                TaskType.TutorialSellItems => $"Sell items",
-                TaskType.TutorialBuyUpgrade => $"Buy upgrade",
-                TaskType.TutorialBuyZone => $"Buy zone",
-                _ => "",
-            },
-            Language.Russian => _currentTask switch
-            {
-                TaskType.SellItems => $"Продай прдеметы – {_requiredCount}",
-                TaskType.SellCertainItems => $"Продай {_requiredCount} {Translation.GetResourceName(_requiredResource, true).ToLower()}",
-                TaskType.TheftItems => $"Укради предметы – {_requiredCount}",
-                TaskType.TheftCertainItems => $"Укради {_requiredCount} {Translation.GetResourceName(_requiredResource, true).ToLower()}",
-                TaskType.EarnMoney => $"Заработай {_requiredCount} денег",
-                TaskType.BuyUpgrade => $"Купи {_requiredCount} улучшение",
-                TaskType.HackHouse => $"Взломай дома – {_requiredCount}",
-                TaskType.EarnXP => $"Заработай {_requiredCount} опыта",
-                TaskType.RobContainers => $"Ограбь контейнеры – {_requiredCount}",
-                TaskType.UnlockArea => $"Открой новую зону",
-                TaskType.TutorialCrackDoors => $"Взломай дверь",
-                TaskType.TutorialRobHouse => $"Ограбь дом",
-                TaskType.TutorialSellItems => $"Продай предметы",
-                TaskType.TutorialBuyUpgrade => $"Купи улучшение",
-                TaskType.TutorialBuyZone => $"Купи область",
-                _ => "",
-            },
-            _ => "",
-        };
-    }
 
     private void UpdateProgressBar()
     {

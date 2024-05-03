@@ -46,5 +46,9 @@ namespace YG
         public int TaskRequirement;
         public int TaskRewardMoney;
         public int TaskRewardXP;
+
+        public List<string> DailyMissionData = new();
+        public string LastDailyMissionUpdateTime;
+        public string DailyProgress;
     }
 }

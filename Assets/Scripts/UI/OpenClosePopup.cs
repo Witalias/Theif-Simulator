@@ -1,5 +1,6 @@
 using DG.Tweening;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -14,9 +15,11 @@ public class OpenClosePopup : MonoBehaviour
     [SerializeField] private GameObject _anticlick;
     [SerializeField] private Transform _content;
     [SerializeField] private Button _closeButton;
+    [SerializeField] private ScrollRect _scrollRect;
 
     private event Action OnOpen;
     private event Action OnClosed;
+    private event Action AttentionEvent;
 
     private Tween _tween;
     private float _defaultScale;
@@ -26,7 +29,6 @@ public class OpenClosePopup : MonoBehaviour
     {
         _defaultScale = _content.localScale.x;
         _content.localScale = Vector3.zero;
-        _content.gameObject.SetActive(true);
         _closeButton.onClick.AddListener(Close);
     }
 
@@ -40,14 +42,6 @@ public class OpenClosePopup : MonoBehaviour
         HumanAI.GPlayerIsNoticed -= Close;
     }
 
-    public void SubscribeOnOpened(Action action) => OnOpen += action;
-
-    public void UnsubscribeOnOpened(Action action) => OnOpen -= action;
-
-    public void SubscribeOnClosed(Action action) => OnClosed += action;
-
-    public void UnsubscribeOnClosed(Action action) => OnClosed -= action;
-
     public void Open()
     {
         if (_opened)
@@ -55,10 +49,16 @@ public class OpenClosePopup : MonoBehaviour
 
         _opened = true;
         _anticlick.SetActive(true);
+        _content.gameObject.SetActive(true);
         _tween.Kill();
         _tween = DOTween.Sequence()
             .Append(_content.DOScale(_defaultScale + 0.1f, _animationDuration))
             .Append(_content.DOScale(_defaultScale, 0.2f))
+            .OnComplete(() =>
+            {
+                //if (_scrollRect)
+                //    StartCoroutine(ResetScrollPosition());
+            })
             .Play();
         //_content.DOScale(_defaultScale, _animationDuration);
         OnOpen?.Invoke();
@@ -78,10 +78,35 @@ public class OpenClosePopup : MonoBehaviour
         _tween = DOTween.Sequence()
             .Append(_content.DOScale(_defaultScale + 0.1f, 0.2f))
             .Append(_content.DOScale(Vector3.zero, _animationDuration))
-            .OnComplete(() => OnClosed?.Invoke())
+            .OnComplete(() =>
+            {
+                _content.gameObject.SetActive(false);
+                OnClosed?.Invoke();
+            })
             .Play();
-        //_content.DOScale(Vector3.zero, _animationDuration);
         GOpened?.Invoke(false);
         GOpenedLate?.Invoke(false);
     }
+
+    public void PayAttention() => AttentionEvent?.Invoke();
+
+    public void SubscribeOnAttentionEvent(Action action) => AttentionEvent += action;
+
+    public void UnsubscribeOnAttentionEvent(Action action) => AttentionEvent -= action;
+
+    public void SubscribeOnOpened(Action action) => OnOpen += action;
+
+    public void UnsubscribeOnOpened(Action action) => OnOpen -= action;
+
+    public void SubscribeOnClosed(Action action) => OnClosed += action;
+
+    public void UnsubscribeOnClosed(Action action) => OnClosed -= action;
+
+    //private IEnumerator ResetScrollPosition()
+    //{
+    //    yield return new WaitForEndOfFrame();
+    //    var position = _scrollRect.content.anchoredPosition;
+    //    _scrollRect.content.anchoredPosition = new Vector2(position.x, 0.0f);
+    //    LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)_scrollRect.transform);
+    //}
 }

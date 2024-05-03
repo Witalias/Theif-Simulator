@@ -14,6 +14,7 @@ public static class SaveLoad
     public static bool HasUnlockAreasSave => YandexGame.savesData.UnlockAreaData.Count > 0;
     public static bool HasSeparateLootablesSave => YandexGame.savesData.SeparateLootableData.Count > 0;
     public static bool HasChestsSave => YandexGame.savesData.RemovedChestIDs.Count > 0;
+    public static bool HasDailyMissionsSave => YandexGame.savesData.DailyMissionData.Count > 0;
     public static bool HasPlayerPositionSave => YandexGame.savesData.PlayerPosition != "";
     public static bool HasTaskSave => YandexGame.savesData.TaskType != "";
     public static bool HasDayPhaseSave => YandexGame.savesData.DayPhase != "";
@@ -103,6 +104,12 @@ public static class SaveLoad
         YandexGame.SaveProgress();
     }
 
+    public static void SaveLastDailyMissionUpdateTime(DateTime value)
+    {
+        YandexGame.savesData.LastDailyMissionUpdateTime = value.ToString();
+        YandexGame.SaveProgress();
+    }
+
     public static void SaveDayPhase(DayCycleType value)
     {
         YandexGame.savesData.DayPhase = value.ToString();
@@ -173,6 +180,15 @@ public static class SaveLoad
         YandexGame.SaveProgress();
     }
 
+    public static void SaveDailyMissions(IEnumerable<DailyTaskSlot.SavedData> missions, DailyProgressBar.SavedData dailyProgress)
+    {
+        YandexGame.savesData.DailyMissionData.Clear();
+        foreach (var mission in missions)
+            YandexGame.savesData.DailyMissionData.Add(JsonUtility.ToJson(mission));
+        YandexGame.savesData.DailyProgress = JsonUtility.ToJson(dailyProgress);
+        YandexGame.SaveProgress();
+    }
+
     public static void SaveRemovedChest(int id)
     {
         YandexGame.savesData.RemovedChestIDs.Add(id);
@@ -220,8 +236,25 @@ public static class SaveLoad
             .ToDictionary(data => data.ID);
     }
 
+    public static DailyTaskSlot.SavedData[] LoadDailyMissions()
+    {
+        return YandexGame.savesData.DailyMissionData
+            .Select(data => JsonUtility.FromJson<DailyTaskSlot.SavedData>(data))
+            .ToArray();
+    }
+
     public static Vector3 LoadPlayerPosition()
     {
         return JsonUtility.FromJson<Vector3>(YandexGame.savesData.PlayerPosition);
+    }
+
+    public static DateTime LoadLastDailyMissionUpdateTime()
+    {
+        return DateTime.Parse(YandexGame.savesData.LastDailyMissionUpdateTime);
+    }
+
+    public static DailyProgressBar.SavedData LoadDailyProgress()
+    {
+        return JsonUtility.FromJson<DailyProgressBar.SavedData>(YandexGame.savesData.DailyProgress);
     }
 }

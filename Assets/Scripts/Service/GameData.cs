@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using YG;
 using UnityEngine.SceneManagement;
+using System;
 
 public class GameData : MonoBehaviour
 {
@@ -20,6 +21,8 @@ public class GameData : MonoBehaviour
     [SerializeField] private int _hackingXPReward;
     [SerializeField] private int _theftXPReward;
     [SerializeField] private int _theftValuableXPReward;
+    [SerializeField] private int _dailyTaskMinCount;
+    [SerializeField] private int _dailyTaskUpdateTime = 86400;
     [SerializeField, Tooltip("Насколько больше скорость персонажа от базовой внутри зданий")]
     private float _playerMovingSpeedIndoorDelta = -10.0f;
     [SerializeField] private float _boosterShowingDelay = 30.0f;
@@ -47,6 +50,8 @@ public class GameData : MonoBehaviour
     private float _priceMultiplier = 1.0f;
     private float _actionSpeedMultiplier = 1.0f;
 
+    public static event Action GOnMoneyChanged;
+
     public Language Language { get => _language; set => _language = value; }
     public BackpackController Backpack { get; private set; }
     public PlayerLevelController PlayerLevel { get; private set; }
@@ -57,6 +62,8 @@ public class GameData : MonoBehaviour
     public int HackingXPReward => _hackingXPReward;
     public int TheftXPReward => _theftXPReward;
     public int TheftValuableXPReward => _theftValuableXPReward;
+    public int DailyTaskMinCount => _dailyTaskMinCount;
+    public int DailyTaskUpdateDeadline => _dailyTaskUpdateTime;
     public Transform PrisonSpawnPoint => _prisonSpawnPoint;
     public Transform InitialPlayerSpawnPoint => _initialPlayerSpawnPoint;
     public string LeaderboardName => _leaderboardName;
@@ -163,6 +170,7 @@ public class GameData : MonoBehaviour
             TaskManager.Instance.ProcessTask(TaskType.EarnMoney, value);
 
         SaveLoad.SaveMoney(Money);
+        GOnMoneyChanged?.Invoke();
     }
 
     public void UpdateTotalSecrets(int remains) => TotalSecretsFounded = MaxSecretsCount - remains;

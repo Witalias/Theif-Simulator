@@ -15,6 +15,7 @@ public class ResourcesPanel : MonoBehaviour
     [SerializeField] private UICounter _backpack;
     [SerializeField] private Transform _resourceAnimationPoint;
     [SerializeField] private NewResourceAnimation _resourceAnimationPrefab;
+    [SerializeField] private Transform _canvas;
     [SerializeField] private Sprite _moneySprite;
     [SerializeField] private Sprite _xpSprite;
 
@@ -65,6 +66,7 @@ public class ResourcesPanel : MonoBehaviour
         TaskManager.GPlayResourceAnimation += PlayResourceAnimationUniversal;
         Safe.GPlayResourceAnimationItem += PlayResourceAnimationItem;
         Chest.GPlayResourceAnimation += PlayResourceAnimationUniversal;
+        DailyChest.GPlayResourceAnimation += PlayResourceAnimationUniversal;
     }
 
     private void OnDisable()
@@ -74,6 +76,7 @@ public class ResourcesPanel : MonoBehaviour
         TaskManager.GPlayResourceAnimation -= PlayResourceAnimationUniversal;
         Safe.GPlayResourceAnimationItem -= PlayResourceAnimationItem;
         Chest.GPlayResourceAnimation -= PlayResourceAnimationUniversal;
+        DailyChest.GPlayResourceAnimation += PlayResourceAnimationUniversal;
     }
 
     private void CreateItemCounters()
@@ -134,7 +137,7 @@ public class ResourcesPanel : MonoBehaviour
     private void CreateResourceAnimation(string text, Sprite icon)
     {
         var newResource = Instantiate(_resourceAnimationPrefab,
-            _resourceAnimationPoint.position, Quaternion.identity, transform);
+            _resourceAnimationPoint.position, Quaternion.identity, _canvas);
         newResource.transform.localEulerAngles = Vector3.zero;
         newResource.SetIcon(icon);
         newResource.SetText(text);

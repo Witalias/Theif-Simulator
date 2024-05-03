@@ -178,6 +178,24 @@ public static class Translation
         [Language.Russian] = "СЕКРЕТОВ НАЙДЕНО"
     };
 
+    private readonly static Dictionary<Language, string> _receiveNames = new()
+    {
+        [Language.English] = "Receive",
+        [Language.Russian] = "Получить"
+    };
+
+    private readonly static Dictionary<Language, string> _receivedNames = new()
+    {
+        [Language.English] = "Received",
+        [Language.Russian] = "Получено"
+    };
+
+    private readonly static Dictionary<Language, string> _updateRewardNames = new()
+    {
+        [Language.English] = "Updating rewards",
+        [Language.Russian] = "Обновление наград"
+    };
+
     private readonly static Dictionary<Language, Dictionary<UpgradeType, string>> _upgradeNames = new()
     {
         [Language.English] = new()
@@ -195,6 +213,58 @@ public static class Translation
             [UpgradeType.TheftSpeed] = "Скорость воровства"
         }
     };
+
+    public static string GetTaskDecription(TaskType type, int requirenment, ResourceType resourceType = ResourceType.Bottle)
+    {
+        return GameData.Instanse.Language switch
+        {
+            Language.English => type switch
+            {
+                TaskType.SellItems => $"Sell {requirenment} items",
+                TaskType.SellCertainItems => $"Sell {requirenment} {Translation.GetResourceName(resourceType, true).ToLower()}",
+                TaskType.TheftItems => $"Theft {requirenment} items",
+                TaskType.TheftCertainItems => $"Theft {requirenment} {Translation.GetResourceName(resourceType, true).ToLower()}",
+                TaskType.EarnMoney => $"Earn {requirenment} money",
+                TaskType.BuyUpgrade => $"Buy {requirenment} upgrade",
+                TaskType.HackHouse => $"Hack {requirenment} buildings",
+                TaskType.EarnXP => $"Earn {requirenment} experience",
+                TaskType.RobContainers => $"Rob {requirenment} containers",
+                TaskType.UnlockArea => $"Unlock new area",
+                TaskType.EnterTheGame => $"Enter the game",
+                TaskType.CompleteTasks => $"Complete {requirenment} tasks",
+                TaskType.ViewAds => $"View {requirenment} ads",
+                TaskType.TutorialCrackDoors => $"Crack the door",
+                TaskType.TutorialRobHouse => $"Rob the house",
+                TaskType.TutorialSellItems => $"Sell items",
+                TaskType.TutorialBuyUpgrade => $"Buy upgrade",
+                TaskType.TutorialBuyZone => $"Buy zone",
+                _ => "",
+            },
+            Language.Russian => type switch
+            {
+                TaskType.SellItems => $"Продай предеметы – {requirenment}",
+                TaskType.SellCertainItems => $"Продай {requirenment} {Translation.GetResourceName(resourceType, true).ToLower()}",
+                TaskType.TheftItems => $"Укради предметы – {requirenment}",
+                TaskType.TheftCertainItems => $"Укради {requirenment} {Translation.GetResourceName(resourceType, true).ToLower()}",
+                TaskType.EarnMoney => $"Заработай {requirenment} денег",
+                TaskType.BuyUpgrade => $"Купи {requirenment} улучшение",
+                TaskType.HackHouse => $"Взломай дома – {requirenment}",
+                TaskType.EarnXP => $"Заработай {requirenment} опыта",
+                TaskType.RobContainers => $"Ограбь контейнеры – {requirenment}",
+                TaskType.UnlockArea => $"Открой новую зону",
+                TaskType.EnterTheGame => $"Войди в игру",
+                TaskType.CompleteTasks => $"Выполни задания – {requirenment}",
+                TaskType.ViewAds => $"Посмотри рекламные ролики – {requirenment}",
+                TaskType.TutorialCrackDoors => $"Взломай дверь",
+                TaskType.TutorialRobHouse => $"Ограбь дом",
+                TaskType.TutorialSellItems => $"Продай предметы",
+                TaskType.TutorialBuyUpgrade => $"Купи улучшение",
+                TaskType.TutorialBuyZone => $"Купи область",
+                _ => "",
+            },
+            _ => "",
+        };
+    }
 
     public static string GetResourceName(ResourceType type, bool plural = false)
     {
@@ -240,4 +310,10 @@ public static class Translation
     public static string GetBoosterName(BoosterType type) => _boosterNames[GameData.Instanse.Language][type];
 
     public static string GetBoosterDescription(BoosterType type) => _boosterDescriptions[GameData.Instanse.Language][type];
+
+    public static string GetReceiveName() => _receiveNames[GameData.Instanse.Language];
+
+    public static string GetReceivedName() => _receivedNames[GameData.Instanse.Language];
+
+    public static string GetUpdateRewardName() => _updateRewardNames[GameData.Instanse.Language];
 }
