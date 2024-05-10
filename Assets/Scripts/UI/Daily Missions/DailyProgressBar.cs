@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class DailyProgressBar : MonoBehaviour
@@ -16,9 +17,11 @@ public class DailyProgressBar : MonoBehaviour
     public int MaxValue { get; private set; } = 100;
     public int RewardStep => MaxValue / _chests.Length;
 
-    public void Initialize()
+    public void Initialize(Action onChestRewardReceived)
     {
         UpdateProgressBar();
+        foreach (var chest in _chests)
+            chest.SubscribeOnRewardReceived(onChestRewardReceived);
     }
 
     public SavedData Save()

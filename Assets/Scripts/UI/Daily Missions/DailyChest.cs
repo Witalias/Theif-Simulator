@@ -20,6 +20,7 @@ public class DailyChest : MonoBehaviour, IPointerExitHandler
     [SerializeField] private TMP_Text _xpValueText;
 
     public static event Action<ResourceType, int, int, int> GPlayResourceAnimation;
+    private event Action OnRewardReceived;
 
     private bool _canTake;
     private Tween _rewardPanelTween;
@@ -75,6 +76,10 @@ public class DailyChest : MonoBehaviour, IPointerExitHandler
         _image.sprite = _openChestSprite;
     }
 
+    public void SubscribeOnRewardReceived(Action action) => OnRewardReceived += action;
+
+    public void UnsubscribeOnRewardReceived(Action action) => OnRewardReceived -= action;
+
     private void OnButtonPressed()
     {
         if (_canTake)
@@ -86,6 +91,7 @@ public class DailyChest : MonoBehaviour, IPointerExitHandler
             GameData.Instanse.AddMoney(_data.Money);
             GameData.Instanse.PlayerLevel.AddXP(_data.Xp);
             GPlayResourceAnimation?.Invoke(ResourceType.Bottle, 0, _data.Xp, _data.Money);
+            OnRewardReceived?.Invoke();
         }
         else if (_button.interactable)
         {

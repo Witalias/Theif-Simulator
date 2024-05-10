@@ -26,7 +26,7 @@ public class DailyMissionsManager : MonoBehaviour
         _availableResources = availabeResources;
         _dailyTaskDataDict = _dailyTaskData.ToDictionary(data => data.Type);
         _availableTasks = _dailyTaskData.Select(data => data.Type).ToList();
-        _dailyProgressBar.Initialize();
+        _dailyProgressBar.Initialize(Save);
         if (SaveLoad.HasDailyMissionsSave)
         {
             _dailyProgressBar.Load(SaveLoad.LoadDailyProgress());
