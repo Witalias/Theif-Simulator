@@ -123,6 +123,7 @@ public class DogAI : PathTrajectory
 
     private void OnPlayerExitWalkableTrigger(MovementController player)
     {
+        _player.NotNotice();
         _player = null;
         if (_isSleeping && _lockedControls)
             return;
