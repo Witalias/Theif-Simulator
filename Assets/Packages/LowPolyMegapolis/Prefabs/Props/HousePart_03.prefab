@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4906573598612707561}
   - component: {fileID: 4906573598611708457}
   - component: {fileID: 8166136530096924039}
-  - component: {fileID: 4900800994231060446}
+  - component: {fileID: 4293791717095300847}
   m_Layer: 0
   m_Name: HousePart_03
   m_TagString: Untagged
@@ -107,7 +107,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.6681475, y: 0.32428768, z: 0.6192474}
   m_Center: {x: 0, y: 0.16214384, z: 0}
---- !u!114 &4900800994231060446
+--- !u!114 &4293791717095300847
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -116,15 +116,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 4906573598613636329}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Script: {fileID: 11500000, guid: 8675f1481c7d554478aa137a02e8c07e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_OverrideArea: 0
   m_Area: 0
-  m_OverrideGenerateLinks: 0
-  m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
-  m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff
 --- !u!1001 &6532830552020084730
 PrefabInstance:

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7986348673639929066}
   - component: {fileID: 7986348673638929962}
   - component: {fileID: 5785803935549480215}
-  - component: {fileID: 2077082901355248950}
+  - component: {fileID: 7967710163686329768}
   m_Layer: 0
   m_Name: Garbage_01
   m_TagString: Untagged
@@ -33,7 +33,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: -1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7986348673639929066
 MeshFilter:
@@ -108,7 +108,7 @@ CapsuleCollider:
   m_Height: 0.5492602
   m_Direction: 1
   m_Center: {x: 0, y: 0.2746301, z: 0}
---- !u!114 &2077082901355248950
+--- !u!114 &7967710163686329768
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -117,13 +117,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 7986348673636993258}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Script: {fileID: 11500000, guid: 8675f1481c7d554478aa137a02e8c07e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_OverrideArea: 0
   m_Area: 0
-  m_OverrideGenerateLinks: 0
-  m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
-  m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff

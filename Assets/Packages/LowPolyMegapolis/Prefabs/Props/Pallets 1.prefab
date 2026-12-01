@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3159670141532009151}
   - component: {fileID: 8024020980297818408}
-  - component: {fileID: 8367667622103711223}
+  - component: {fileID: 1038180894087008154}
   m_Layer: 0
   m_Name: Pallets 1
   m_TagString: Untagged
@@ -38,7 +38,7 @@ Transform:
   - {fileID: 4335223849496385152}
   - {fileID: 1384033137952138800}
   m_Father: {fileID: 0}
-  m_RootOrder: -1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: -23.94, z: 0}
 --- !u!65 &8024020980297818408
 BoxCollider:
@@ -61,7 +61,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 7.359877, y: 7.8883133, z: 6.9458065}
   m_Center: {x: 0.56452197, y: 3.4441128, z: -0.5583067}
---- !u!114 &8367667622103711223
+--- !u!114 &1038180894087008154
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -70,15 +70,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1772247800333868227}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Script: {fileID: 11500000, guid: 8675f1481c7d554478aa137a02e8c07e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_OverrideArea: 0
   m_Area: 0
-  m_OverrideGenerateLinks: 0
-  m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
-  m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff
 --- !u!1001 &35555961403421551
 PrefabInstance:

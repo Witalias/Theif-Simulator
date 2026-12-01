@@ -37,7 +37,7 @@ Transform:
   - {fileID: 6734379025881627800}
   - {fileID: 7047991072052053887}
   m_Father: {fileID: 0}
-  m_RootOrder: -1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &720106180907527527
 PrefabInstance:
@@ -377,7 +377,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8439090237075827343, guid: c172440165cffbc45b2629c623ab825e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3332145936831243701}
+      addedObject: {fileID: 537210422856377954}
   m_SourcePrefab: {fileID: 100100000, guid: c172440165cffbc45b2629c623ab825e, type: 3}
 --- !u!4 &2563253288319874247 stripped
 Transform:
@@ -389,7 +389,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8439090237075827343, guid: c172440165cffbc45b2629c623ab825e, type: 3}
   m_PrefabInstance: {fileID: 6237250820718510696}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &3332145936831243701
+--- !u!114 &537210422856377954
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -398,15 +398,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 2563253288320362727}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Script: {fileID: 11500000, guid: 8675f1481c7d554478aa137a02e8c07e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_OverrideArea: 0
   m_Area: 0
-  m_OverrideGenerateLinks: 0
-  m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
-  m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff
 --- !u!1001 &6511976391210284107
 PrefabInstance:
@@ -536,7 +533,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1182873165852602166, guid: ba526d4cb0f953143addf5a903ae6aa8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2837766999590206437}
+      addedObject: {fileID: 4407599892047650702}
   m_SourcePrefab: {fileID: 100100000, guid: ba526d4cb0f953143addf5a903ae6aa8, type: 3}
 --- !u!4 &7478903333804772332 stripped
 Transform:
@@ -548,7 +545,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1182873165852602166, guid: ba526d4cb0f953143addf5a903ae6aa8, type: 3}
   m_PrefabInstance: {fileID: 8619905172695480570}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2837766999590206437
+--- !u!114 &4407599892047650702
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -557,15 +554,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 7478903333804873676}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Script: {fileID: 11500000, guid: 8675f1481c7d554478aa137a02e8c07e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_OverrideArea: 0
   m_Area: 0
-  m_OverrideGenerateLinks: 0
-  m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
-  m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff
 --- !u!1001 &9113935220048865350
 PrefabInstance:
@@ -629,7 +623,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2449675946449660513, guid: 6f929d4e53ced8849ac8eeea51cf095a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 9188709399884135527}
+      addedObject: {fileID: 6777840074459265448}
   m_SourcePrefab: {fileID: 100100000, guid: 6f929d4e53ced8849ac8eeea51cf095a, type: 3}
 --- !u!4 &6883132459292810759 stripped
 Transform:
@@ -641,7 +635,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2449675946449660513, guid: 6f929d4e53ced8849ac8eeea51cf095a, type: 3}
   m_PrefabInstance: {fileID: 9113935220048865350}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &9188709399884135527
+--- !u!114 &6777840074459265448
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -650,13 +644,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 6883132459292836391}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Script: {fileID: 11500000, guid: 8675f1481c7d554478aa137a02e8c07e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_OverrideArea: 0
   m_Area: 0
-  m_OverrideGenerateLinks: 0
-  m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
-  m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff
