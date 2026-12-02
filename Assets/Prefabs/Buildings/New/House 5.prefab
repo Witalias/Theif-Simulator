@@ -718,7 +718,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1694519208872400273}
   - component: {fileID: 501242240912056282}
-  - component: {fileID: 3073819687472297534}
+  - component: {fileID: 8825797992056532461}
   m_Layer: 0
   m_Name: Wall
   m_TagString: Untagged
@@ -762,7 +762,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 50.23887, y: 13.337798, z: 1}
   m_Center: {x: -1.3424721, y: 6.1689, z: 0}
---- !u!114 &3073819687472297534
+--- !u!114 &8825797992056532461
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -771,15 +771,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1724778348015024217}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Script: {fileID: 11500000, guid: 8675f1481c7d554478aa137a02e8c07e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_OverrideArea: 0
   m_Area: 0
-  m_OverrideGenerateLinks: 0
-  m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
-  m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff
 --- !u!1 &1819016496312681263
 GameObject:
@@ -18933,6 +18930,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2234273967649810887}
     m_Modifications:
+    - target: {fileID: 675956589309850409, guid: db9328f8537db9a419fefe0e49b73aa8, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 675956589309850409, guid: db9328f8537db9a419fefe0e49b73aa8, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 675956589309850409, guid: db9328f8537db9a419fefe0e49b73aa8, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 675956589309850409, guid: db9328f8537db9a419fefe0e49b73aa8, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3573645738456582440, guid: db9328f8537db9a419fefe0e49b73aa8, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
