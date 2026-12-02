@@ -8,7 +8,12 @@ public class TutorialControls : MonoBehaviour
 
     private void Awake()
     {
-        var isDesktop = YandexGame.EnvironmentData.isDesktop;
+        var isDesktop = false;
+#if YG_PLUGIN_YANDEX_GAME
+        isDesktop = YandexGame.EnvironmentData.isDesktop;
+#elif UNITY_STANDALONE
+        isDesktop = true;
+#endif
         _desktopControls.SetActive(isDesktop);
         _mobileControls.SetActive(!isDesktop);
     }

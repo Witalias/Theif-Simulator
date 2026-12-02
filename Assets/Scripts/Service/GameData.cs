@@ -158,7 +158,9 @@ public class GameData : MonoBehaviour
     {
         _soldItemsCount += value;
         SaveLoad.SaveSoldItemsCount(_soldItemsCount);
+#if YG_PLUGIN_YANDEX_GAME
         YandexGame.NewLeaderboardScores(GameData.Instanse.LeaderboardName, _soldItemsCount);
+#endif
     }
 
     public void AddMoney(int value, bool assignTask = true)
@@ -177,10 +179,14 @@ public class GameData : MonoBehaviour
 
     private void LoadLanguage()
     {
+#if YG_PLUGIN_YANDEX_GAME
         Language = YandexGame.EnvironmentData.language switch
         {
             "ru" => Language.Russian,
             _ => Language.English,
         };
+#else
+        Language = Language.Russian;
+#endif
     }
 }

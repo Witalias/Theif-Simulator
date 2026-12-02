@@ -35,8 +35,15 @@ public class UIHackingAction : MonoBehaviour
 
     private void Tap(bool active)
     {
+        var isDesktop = false;
+#if YG_PLUGIN_YANDEX_GAME
+        isDesktop = YandexGame.EnvironmentData.isDesktop;
+#elif UNITY_STANDALONE
+        isDesktop = true;
+#endif
+
         _titleText.text = Translation.GetHackingName();
-        _actionText.text = YandexGame.EnvironmentData.isDesktop
+        _actionText.text = isDesktop
             ? Translation.GetClickClickName()
             : Translation.GetTapTapName();
         _animation.Play(ANIMATION_TAP);

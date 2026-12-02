@@ -14,6 +14,7 @@ public class AdManager : MonoBehaviour
         Instance = this;
     }
 
+#if YG_PLUGIN_YANDEX_GAME
     private void OnEnable()
     {
         YandexGame.RewardVideoEvent += OnRewardShowed;
@@ -23,18 +24,24 @@ public class AdManager : MonoBehaviour
     {
         YandexGame.RewardVideoEvent -= OnRewardShowed;
     }
+#endif
 
     public void ShowReward(UnityAction action)
     {
+#if YG_PLUGIN_YANDEX_GAME
         _currentRewardAction = action;
         YandexGame.RewVideoShow(0);
+#endif
     }
 
     public void ShowInterstitial()
     {
+#if YG_PLUGIN_YANDEX_GAME
         YandexGame.FullscreenShow();
+#endif
     }
 
+#if YG_PLUGIN_YANDEX_GAME
     private void OnRewardShowed(int _)
     {
         _currentRewardAction?.Invoke();
@@ -42,4 +49,5 @@ public class AdManager : MonoBehaviour
         if (TaskManager.Instance != null)
             TaskManager.Instance.ProcessTask(TaskType.ViewAds, 1);
     }
+#endif
 }

@@ -34,7 +34,9 @@ public class LevelManager : MonoBehaviour
         GameData.Instanse.MaxSecretsCount = _chests.Count;
         Load();
         Initialize();
+#if YG_PLUGIN_YANDEX_GAME
         YandexGame.GameReadyAPI();
+#endif
     }
 
     private void OnEnable()

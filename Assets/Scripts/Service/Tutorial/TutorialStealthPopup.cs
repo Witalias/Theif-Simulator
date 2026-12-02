@@ -9,7 +9,14 @@ public class TutorialStealthPopup : MonoBehaviour
 
     private void Start()
     {
-        if (YandexGame.EnvironmentData.isDesktop)
+        var isDesktop = false;
+#if YG_PLUGIN_YANDEX_GAME
+        isDesktop = YandexGame.EnvironmentData.isDesktop;
+#elif UNITY_STANDALONE
+        isDesktop = true;
+#endif
+
+        if (isDesktop)
             _phone.sprite = _wasd;
     }
 }
