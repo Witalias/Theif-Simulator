@@ -81,10 +81,10 @@ public class GameData : MonoBehaviour
     {
         Instanse = this;
 
-        if (!YandexGame.savesData.isFirstSession && YandexGame.savesData.ShouldDeleteSave)
-            YandexGame.ResetSaveProgress();
-        YandexGame.savesData.ShouldDeleteSave = false;
-        YandexGame.SaveProgress();
+        if (!SaveLoad.IsFirstSession && SaveLoad.ShouldDeleteSave)
+            SaveLoad.ResetProgress();
+        SaveLoad.ShouldDeleteSave = false;
+        SaveLoad.Save();
 
         _resources = _resourceData.ToDictionary(resource => resource.Type);
         _boosters = _boosterData.ToDictionary(booster => booster.Type);
@@ -92,10 +92,10 @@ public class GameData : MonoBehaviour
         PlayerLevel = new(_xpBar);
 
         if (SaveLoad.HasMoneySave)
-            Money = YandexGame.savesData.Money;
+            Money = SaveLoad.Money;
         Backpack.SetMoney(Money);
 
-        _soldItemsCount = YandexGame.savesData.SoldItemsCount;
+        _soldItemsCount = SaveLoad.SoldItemsCount;
 
         if (_loadLanguageFromYG)
             LoadLanguage();
@@ -105,8 +105,8 @@ public class GameData : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.LeftControl) && Input.GetKey(KeyCode.LeftShift) && Input.GetKey(KeyCode.Backspace))
         {
-            YandexGame.ResetSaveProgress();
-            YandexGame.SaveProgress();
+            SaveLoad.ResetProgress();
+            SaveLoad.Save();
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }

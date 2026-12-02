@@ -46,8 +46,8 @@ public class DayCycle : MonoBehaviour
         var phaseType = DayCycleType.Day;
         AudioManager.Instanse.PlayLoop(_phasesDict[DayCycleType.Day].EmbientAudio, _audioSource);
         if (SaveLoad.HasDayPhaseSave)
-            phaseType = Enum.Parse<DayCycleType>(YandexGame.savesData.DayPhase);
-        if (YandexGame.savesData.TutorialDone)
+            phaseType = SaveLoad.LoadDayPhase();
+        if (SaveLoad.TutorialDone)
             RunPhase(phaseType);
     }
 

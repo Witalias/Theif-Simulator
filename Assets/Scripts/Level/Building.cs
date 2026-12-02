@@ -170,7 +170,7 @@ public class Building : MonoBehaviour, IIdentifiable
         {
             if (enemy.gameObject.activeInHierarchy)
             {
-                if (!YandexGame.savesData.TutorialEnterBuildingWithEnemyDone)
+                if (!SaveLoad.TutorialEnterBuildingWithEnemyDone)
                     GPlayerInBuildingWithEnemyFirstly?.Invoke();
                 return true;
             }

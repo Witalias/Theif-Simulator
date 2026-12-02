@@ -79,7 +79,7 @@ public class BackpackController
         _resourcesPanel.SetActiveCounter(type, _resources[type] > 0);
         UpdateCapacity();
 
-        if (YandexGame.savesData.TutorialRobHouseDone)
+        if (SaveLoad.TutorialRobHouseDone)
             SaveLoad.SaveResources(_resources);
     }
 

@@ -59,7 +59,7 @@ public class LevelManager : MonoBehaviour
 
     private void SaveBuildings()
     {
-        if (YandexGame.savesData.TutorialRobHouseDone)
+        if (SaveLoad.TutorialRobHouseDone)
             SaveLoad.SaveBuildings(_buildings.Select(building => building.Save()));        
     }
 
@@ -113,7 +113,7 @@ public class LevelManager : MonoBehaviour
         {
             foreach (var chest in _chests)
             {
-                if (YandexGame.savesData.RemovedChestIDs.Contains(chest.ID))
+                if (SaveLoad.IsChestRemoved(chest.ID))
                 {
                     chest.enabled = false;
                     Destroy(chest.gameObject);
@@ -148,7 +148,7 @@ public class LevelManager : MonoBehaviour
 
     private void MoveCameraToNewAvailableArea(CinemachineVirtualCamera toCamera)
     {
-        if (!YandexGame.savesData.TutorialDone)
+        if (!SaveLoad.TutorialDone)
             return;
 
         _newAvailableAreaCameras.Add(toCamera);
@@ -162,7 +162,7 @@ public class LevelManager : MonoBehaviour
 
     private void PlayerInBuildingState(bool value, Building arg)
     {
-        if (value == false && _moveCameraToPointsCoroutine == null && _newAvailableAreaCameras.Count > 0 && YandexGame.savesData.TutorialDone)
+        if (value == false && _moveCameraToPointsCoroutine == null && _newAvailableAreaCameras.Count > 0 && SaveLoad.TutorialDone)
             _moveCameraToPointsCoroutine = StartCoroutine(ProcessMoveCameraToPoints(_newAvailableAreaCameras));
     }
 

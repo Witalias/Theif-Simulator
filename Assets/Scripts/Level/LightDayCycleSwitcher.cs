@@ -25,7 +25,7 @@ public class LightDayCycleSwitcher : MonoBehaviour
 
     private void Start()
     {
-        if (!YandexGame.savesData.TutorialDone)
+        if (!SaveLoad.TutorialDone)
             Switch(DayCycleType.Day);
     }
 

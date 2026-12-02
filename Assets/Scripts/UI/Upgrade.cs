@@ -26,7 +26,7 @@ public class Upgrade : MonoBehaviour
     public void CheckInteractableButtons()
     {
         _buyButton.interactable = !IsMaxLevel && GameData.Instanse.Money >= _values.Data[_level].Cost;
-        _adButton.interactable = !IsMaxLevel && YandexGame.savesData.TutorialDone;
+        _adButton.interactable = !IsMaxLevel && SaveLoad.TutorialDone;
     }
 
     public void CheckInteractableButtons(out bool buyButtonWasNonInteractable)

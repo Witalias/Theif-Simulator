@@ -47,29 +47,29 @@ public class TutorialSystem : MonoBehaviour
 
     private void Start()
     {
-        if (!YandexGame.savesData.TutorialEnterBuildingWithEnemyDone)
+        if (!SaveLoad.TutorialEnterBuildingWithEnemyDone)
             Building.GPlayerInBuildingWithEnemyFirstly += OnEnterBuildingWithEnemy;
 
-        if (!YandexGame.savesData.TutorialLootSafeDone)
+        if (!SaveLoad.TutorialLootSafeDone)
             Safe.Filled += OnSafeFilled;
 
-        //if (!YandexGame.savesData.TutorialBuildingUpgradesDone)
+        //if (!SaveLoad.TutorialBuildingUpgradesDone)
         //    Building.GPlayerInBuilding += OnPlayerEnterBuilding;
 
-        if (YandexGame.savesData.TutorialDone)
+        if (SaveLoad.TutorialDone)
             return;
 
         _upgradePanelButton.interactable = false;
 
-        if (!YandexGame.savesData.TutorialCrackDoorDone)
+        if (!SaveLoad.TutorialCrackDoorDone)
             StartCrackDoorTututial();
-        else if (!YandexGame.savesData.TutorialRobHouseDone)
+        else if (!SaveLoad.TutorialRobHouseDone)
             StartRobHouseTutorial();
-        else if (!YandexGame.savesData.TutorialSellItemsDone)
+        else if (!SaveLoad.TutorialSellItemsDone)
             StartSellItemsTutorial();
-        else if (!YandexGame.savesData.TutorialBuyUpgradeDone)
+        else if (!SaveLoad.TutorialBuyUpgradeDone)
             StartBuyUpgradeTutorial();
-        else if (!YandexGame.savesData.TutorialBuyZoneDone)
+        else if (!SaveLoad.TutorialBuyZoneDone)
             StartBuyZoneTutorial();
     }
 
@@ -261,7 +261,7 @@ public class TutorialSystem : MonoBehaviour
 
     //private void OnPlayerEnterBuilding(bool value, Building _)
     //{
-    //    if (value || !YandexGame.savesData.TutorialDone)
+    //    if (value || !SaveLoad.TutorialDone)
     //        return;
     //    Building.GPlayerInBuilding -= OnPlayerEnterBuilding;
     //    SaveLoad.SaveTutorialBuildingUpgradesDoneBoolean(true);

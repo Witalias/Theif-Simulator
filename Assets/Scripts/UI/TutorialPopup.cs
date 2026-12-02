@@ -38,7 +38,7 @@ public class TutorialPopup : MonoBehaviour
 
     public void OpenVisibility()
     {
-        if (!YandexGame.savesData.TutorialVisibilityDone)
+        if (!SaveLoad.TutorialVisibilityDone)
         {
             Open(TutorialPopupContentType.Visibility);
             SaveLoad.SaveTutorialVisibilityDoneBoolean(true);
@@ -48,7 +48,7 @@ public class TutorialPopup : MonoBehaviour
 
     public void OpenAngryDog()
     {
-        if (!YandexGame.savesData.TutorialAngryDogDone)
+        if (!SaveLoad.TutorialAngryDogDone)
         {
             Open(TutorialPopupContentType.AngryDog);
             SaveLoad.SaveTutorialAngryDogDoneBoolean(true);
@@ -58,7 +58,7 @@ public class TutorialPopup : MonoBehaviour
 
     public void OpenBuildingUpgrades()
     {
-        if (!YandexGame.savesData.TutorialBuildingUpgradesDone)
+        if (!SaveLoad.TutorialBuildingUpgradesDone)
         {
             Open(TutorialPopupContentType.BuildingUpgrades);
             SaveLoad.SaveTutorialBuildingUpgradesDoneBoolean(true);

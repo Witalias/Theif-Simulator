@@ -255,7 +255,7 @@ public class MovementController : MonoBehaviour
 
     private void LoadPosition()
     {
-        if (SaveLoad.HasPlayerPositionSave && YandexGame.savesData.TutorialDone)
+        if (SaveLoad.HasPlayerPositionSave && SaveLoad.TutorialDone)
             transform.position = SaveLoad.LoadPlayerPosition();
         else
             transform.position = GameData.Instanse.InitialPlayerSpawnPoint.position;

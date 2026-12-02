@@ -39,7 +39,7 @@ public class RefreshBuildingTimer : MonoBehaviour
     private IEnumerator Tick()
     {
         var wait = new WaitForSeconds(1.0f);
-        while (!YandexGame.savesData.TutorialDone)
+        while (!SaveLoad.TutorialDone)
         {
             yield return wait;
         }

@@ -176,7 +176,7 @@ public class TaskManager : MonoBehaviour
         _taskPanel.ActiveConfetti();
         _taskIsActive = false;
         _dailyMissionsManager.ProcessTask(TaskType.CompleteTasks, 1);
-        if (YandexGame.savesData.TutorialDone)
+        if (SaveLoad.TutorialDone)
             DOVirtual.DelayedCall(2.0f, StartRandomTask);
     }
 
@@ -193,7 +193,7 @@ public class TaskManager : MonoBehaviour
 
     private void Save()
     {
-        if (!YandexGame.savesData.TutorialDone)
+        if (!SaveLoad.TutorialDone)
             return;
 
         SaveLoad.SaveTask(_currentTask, _requiredResource, _currentCount, _requiredCount, 
@@ -202,16 +202,15 @@ public class TaskManager : MonoBehaviour
 
     private void Load()
     {
-        if (!YandexGame.savesData.TutorialDone)
+        if (!SaveLoad.TutorialDone)
             return;
 
         if (SaveLoad.HasTaskSave)
         {
-            var saves = YandexGame.savesData;
-            var task = Enum.Parse<TaskType>(saves.TaskType);
-            var requiredResource = Enum.Parse<ResourceType>(saves.RequiredResource);
-            _currentCount = saves.CurrentTaskProgress;
-            StartTask(task, saves.TaskRequirement, requiredResource, saves.TaskRewardMoney, saves.TaskRewardXP, false);
+            SaveLoad.LoadTask(out var task, out var requiredResource, out var progress, out var requirement,
+                out var rewardMoney, out var rewardXP);
+            _currentCount = progress;
+            StartTask(task, requirement, requiredResource, rewardMoney, rewardXP, false);
         }
         else
         {

@@ -51,7 +51,7 @@ public class Booster : MonoBehaviour
 
     private void Load()
     {
-        if (YandexGame.savesData.TutorialDone)
+        if (SaveLoad.TutorialDone)
             ShowRandomBooster();
         else
             TutorialSystem.TutorialCompleted += ShowRandomBooster;

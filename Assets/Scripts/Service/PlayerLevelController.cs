@@ -18,8 +18,8 @@ public class PlayerLevelController
         _xpBar = xpBar;
         if (SaveLoad.HasLevelSave)
         {
-            Level = YandexGame.savesData.Level;
-            _xpAmount = YandexGame.savesData.CurrentXP;
+            Level = SaveLoad.Level;
+            _xpAmount = SaveLoad.CurrentXP;
             GNewLevelReached?.Invoke(Level);
         }
         ReadXPRequirenment();

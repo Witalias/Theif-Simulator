@@ -54,7 +54,7 @@ namespace YG.Insides.Utils
 
         static DefineSymbols()
         {
-            AddDefine("YG_PLUGIN_YANDEX_GAME");
+            //AddDefine("YG_PLUGIN_YANDEX_GAME");
         }
     }
 }
