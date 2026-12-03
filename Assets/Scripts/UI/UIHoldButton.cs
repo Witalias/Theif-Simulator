@@ -13,10 +13,10 @@ public class UIHoldButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
     [SerializeField] private Color _positiveColor;
     [SerializeField] private GameObject _content;
     [SerializeField] private Image _filledImage;
-    [SerializeField] private Animation _animation;
     [SerializeField] private CanvasGroup _canvasGroup;
 
     private Image _button;
+    private Tween _pulseTween;
     private Action _actionDone;
     private Action _actionAbort;
     private bool _mouseDown;
@@ -24,13 +24,17 @@ public class UIHoldButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
     public void OnPointerDown(PointerEventData eventData)
     {
         _mouseDown = true;
-        transform.DOScale(0.9f, 0.25f);
+        _pulseTween?.Kill();
+        _pulseTween = transform.DOScale(0.9f, 0.25f);
     }
 
     public void OnPointerUp(PointerEventData eventData)
     {
         _mouseDown = false;
-        transform.DOScale(1.0f, 0.25f);
+        _pulseTween?.Kill();
+
+        if (_content.activeSelf)
+            _pulseTween = BuildPulseAnimation();
     }
 
     private void Awake()
@@ -106,7 +110,8 @@ public class UIHoldButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
             _filledImage.fillAmount = 0.0f;
             _canvasGroup.alpha = 0.0f;
             _canvasGroup.DOFade(1.0f, 0.5f);
-            _animation.Play();
+            _pulseTween?.Kill();
+            _pulseTween = BuildPulseAnimation();
         }
         else
         {
@@ -114,5 +119,15 @@ public class UIHoldButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
             _actionDone = null;
         }
         GHoldButtonActived?.Invoke(value);
+    }
+
+    private Tween BuildPulseAnimation()
+    {
+        return transform
+            .DOScale(1.15f, 0.3f)
+            .From(1.0f)
+            .SetEase(Ease.InOutSine)
+            .SetLoops(-1, LoopType.Yoyo)
+            .SetLink(gameObject);
     }
 }

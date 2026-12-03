@@ -7191,7 +7191,7 @@ MonoBehaviour:
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 1
+  m_MatchWidthOrHeight: 0.88
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -7227,7 +7227,6 @@ GameObject:
   - component: {fileID: 8625799800471950824}
   - component: {fileID: 7266037807424258340}
   - component: {fileID: 2297312258178212157}
-  - component: {fileID: 9200018159334535464}
   - component: {fileID: 3302220757265306345}
   m_Layer: 5
   m_Name: Hold Button
@@ -7351,29 +7350,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5ba16b3151c74d4ebaa50b3f3f013ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _negativeColor: {r: 1, g: 0.4920126, b: 0.39999998, a: 1}
-  _positiveColor: {r: 0.7166193, g: 1, b: 0.3150943, a: 1}
+  _negativeColor: {r: 0.9433962, g: 0.27415377, b: 0.15574935, a: 1}
+  _positiveColor: {r: 0.6203926, g: 0.9339623, b: 0.17181383, a: 1}
   _content: {fileID: 8568055378044745387}
   _filledImage: {fileID: 4922562076955448583}
-  _animation: {fileID: 9200018159334535464}
   _canvasGroup: {fileID: 3302220757265306345}
---- !u!111 &9200018159334535464
-Animation:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4736833903286223029}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Animation: {fileID: 7400000, guid: 08d31d177b684044cbd013220fe63090, type: 2}
-  m_Animations:
-  - {fileID: 7400000, guid: bc7fcd077e451454191fda6a69100921, type: 2}
-  - {fileID: 7400000, guid: 08d31d177b684044cbd013220fe63090, type: 2}
-  m_WrapMode: 0
-  m_PlayAutomatically: 0
-  m_AnimatePhysics: 0
-  m_CullingType: 0
 --- !u!225 &3302220757265306345
 CanvasGroup:
   m_ObjectHideFlags: 0
